@@ -37,7 +37,7 @@ button{cursor:pointer;border:0;background:none}
 .hidden{display:none!important}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 
-/* Ekran atrofi: Fasl & Yangi yil */
+/* Fasl & Yangi yil */
 .season-frame{position:fixed;inset:0;pointer-events:none;z-index:80;box-shadow:inset 0 0 0 2px var(--s-border),inset 0 0 48px var(--s-glow);transition:box-shadow .4s ease}
 .ny-lights{position:fixed;top:0;left:0;right:0;height:18px;pointer-events:none;z-index:82;display:flex;justify-content:space-around;padding:0 8px}
 .ny-bulb{width:8px;height:12px;border-radius:0 0 999px 999px;animation:nyBlink 1.8s infinite alternate ease-in-out;box-shadow:0 2px 10px currentColor}
@@ -60,14 +60,22 @@ header{
 .brand b{display:block;font-size:15.5px;line-height:1.15}
 .brand span{font-size:11.5px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .h-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);font-size:12px;font-weight:700;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);font-size:12px;font-weight:700;white-space:nowrap}
 .pill:hover{border-color:var(--accent)}
 .pill.pro{background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(234,88,12,.14));border-color:rgba(245,158,11,.45);color:var(--warn)}
+.avatar-pill{padding:3px 10px 3px 4px;gap:8px}
+.avatar-mini{width:28px;height:28px;border-radius:50%;object-fit:cover;background:var(--accent-soft);display:grid;place-items:center;font-weight:800;font-size:12px;color:var(--accent);overflow:hidden}
 
-.shell{width:100%;padding:18px clamp(12px,2.2vw,28px) 88px;display:grid;grid-template-columns:305px minmax(0,1fr);gap:20px;align-items:start}
+.shell{width:100%;padding:18px clamp(12px,2.2vw,28px) 88px;display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px;align-items:start}
 .sidebar{position:sticky;top:74px;display:flex;flex-direction:column;gap:14px}
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
 .panel h3{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+
+.profile-card{display:flex;align-items:center;gap:12px;padding:10px;border-radius:15px;background:var(--surface2);border:1px solid var(--border);margin-bottom:10px;cursor:pointer}
+.profile-card:hover{border-color:var(--accent)}
+.avatar-lg{width:56px;height:56px;border-radius:18px;object-fit:cover;background:linear-gradient(135deg,#4f46e5,#8b5cf6);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:800;flex-shrink:0;overflow:hidden;border:2px solid var(--border)}
+.profile-card b{display:block;font-size:14px;line-height:1.25}
+.profile-card small{display:block;font-size:11.5px;color:var(--muted)}
 
 .tool-btn{width:100%;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:14px;text-align:left;background:var(--surface2);border:1px solid transparent;margin-bottom:8px;transition:.14s;position:relative}
 .tool-btn:last-child{margin-bottom:0}
@@ -113,14 +121,20 @@ header{
 .btn-primary{background:linear-gradient(135deg,#4f46e5,#8b5cf6);color:#fff}
 .btn-ok{background:var(--ok);color:#06281d}
 .btn-ghost{background:var(--surface2);border:1px solid var(--border)}
+.btn-bad{background:var(--bad-soft);color:var(--bad)}
 .btn-sm{padding:7px 11px;min-height:34px;font-size:12px;border-radius:10px}
 .btn-block{width:100%}
 .empty{grid-column:1/-1;text-align:center;padding:44px 16px;color:var(--muted);background:var(--surface);border:1px dashed var(--border);border-radius:18px}
 
 .m-nav{display:none}
 .overlay{position:fixed;inset:0;background:rgba(4,7,15,.72);backdrop-filter:blur(7px);z-index:90;display:flex;align-items:center;justify-content:center;padding:14px}
-.modal{background:var(--surface);border:1px solid var(--border);border-radius:22px;width:100%;max-width:580px;max-height:92vh;overflow-y:auto;padding:22px;box-shadow:var(--shadow)}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:22px;width:100%;max-width:600px;max-height:92vh;overflow-y:auto;padding:22px;box-shadow:var(--shadow)}
 .field{margin-bottom:12px}.lbl{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--border);padding-bottom:8px}
+.tab-btn{padding:7px 13px;border-radius:10px;font-weight:700;font-size:12.5px;color:var(--muted)}
+.tab-btn.on{background:var(--accent-soft);color:var(--accent)}
+.switch{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:13px;margin-bottom:10px}
+.switch input{width:18px;height:18px;accent-color:var(--accent)}
 .pay-card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 #toasts{position:fixed;right:16px;bottom:16px;z-index:120;display:flex;flex-direction:column;gap:8px;width:min(92vw,340px)}
 .toast{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:11px 14px;font-size:13px;box-shadow:var(--shadow)}
@@ -161,8 +175,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;paddi
         <i class="fa-solid fa-wand-sparkles"></i> <span class="hide-sm" id="fxLabel">Effekt</span>
       </button>
       <button class="pill hide-sm" onclick="toggleFullscreen()" title="To'liq ekran"><i class="fa-solid fa-expand"></i> Ekran</button>
-      <button class="pill" onclick="toggleTheme()" aria-label="Mavzu"><i class="fa-solid fa-circle-half-stroke"></i></button>
       <button class="pill" onclick="openMyPurchases()"><i class="fa-solid fa-bag-shopping"></i> <span class="hide-sm">Xaridlarim</span></button>
+      <button class="pill avatar-pill" id="hdrProfileBtn" onclick="openProfileModal('info')">
+        <span class="avatar-mini" id="hdrAvatar">?</span>
+        <span class="hide-sm" id="hdrName">Profilim</span>
+      </button>
       <button class="pill" id="aiPill" onclick="openProModal()"><i class="fa-solid fa-sparkles"></i> AI: 5/5</button>
     </div>
   </div>
@@ -170,6 +187,21 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;paddi
 
 <div class="shell">
   <aside class="sidebar">
+    <div class="panel">
+      <h3><i class="fa-solid fa-user-graduate"></i> Profilim</h3>
+      <div class="profile-card" onclick="openProfileModal('info')">
+        <div class="avatar-lg" id="sideAvatar">?</div>
+        <div style="min-width:0;flex:1">
+          <b id="sideName">Mehmon talaba</b>
+          <small id="sideMeta">Profil yaratish uchun bosing</small>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <button class="btn btn-ghost btn-sm" onclick="openProfileModal('edit')"><i class="fa-solid fa-pen"></i> Tahrir</button>
+        <button class="btn btn-ghost btn-sm" onclick="openProfileModal('settings')"><i class="fa-solid fa-gear"></i> Nastroyka</button>
+      </div>
+    </div>
+
     <div class="panel">
       <h3><i class="fa-solid fa-wand-magic-sparkles"></i> AI Vositalar</h3>
       <button class="tool-btn" onclick="openAiTool('agent')"><div class="tool-ic" style="background:#4f46e5"><i class="fa-solid fa-robot"></i></div><div><b>AI Super Agent</b><small>Savol-javob va tahlil</small></div></button>
@@ -179,7 +211,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;paddi
     </div>
 
     <div class="panel">
-      <h3><i class="fa-solid fa-chart-simple"></i> Profil holati</h3>
+      <h3><i class="fa-solid fa-chart-simple"></i> Statistika</h3>
       <div class="stat-mini" style="margin-bottom:10px">
         <div class="stat-box"><b id="stCount">0</b><span>Loyihalar</span></div>
         <div class="stat-box"><b id="stFav">0</b><span>Sevimlilar</span></div>
@@ -219,7 +251,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;paddi
   <button class="on" onclick="scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-house"></i>Katalog</button>
   <button onclick="openAiTool('agent')"><i class="fa-solid fa-robot"></i>AI</button>
   <button onclick="openMyPurchases()"><i class="fa-solid fa-bag-shopping"></i>Xarid</button>
-  <button onclick="toggleFullscreen()"><i class="fa-solid fa-expand"></i>Ekran</button>
+  <button onclick="openProfileModal('info')"><i class="fa-solid fa-user"></i>Profilim</button>
 </nav>
 
 <div id="toasts" aria-live="polite"></div>
@@ -246,6 +278,180 @@ const ls = {
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 };
 const DEV_ID = ls.get('edu_dev_id', '') || (id => (ls.set('edu_dev_id', id), id))('dev_' + Math.random().toString(36).slice(2, 11));
+
+/* ===== PROFIL TIZIMI ===== */
+const DEFAULT_PROFILE = {
+  name: '',
+  contact: '',
+  faculty: 'Kompyuter injiniringi',
+  course: '2-kurs',
+  avatar: '',
+  pin: '',
+  createdAt: 0
+};
+let profile = { ...DEFAULT_PROFILE, ...JSON.parse(ls.get('edu_profile', '{}')) };
+
+function avatarHtml(p, size = 'mini') {
+  if (p.avatar) return `<img src="${esc(p.avatar)}" alt="${esc(p.name || 'Profil')}" style="width:100%;height:100%;object-fit:cover;display:block">`;
+  const letter = (p.name || 'T').trim().charAt(0).toUpperCase();
+  return size === 'lg' ? letter : letter;
+}
+
+function syncProfileUI() {
+  const has = !!(profile.name && profile.name.trim());
+  $('hdrName').textContent = has ? profile.name.split(' ')[0] : 'Kirish / Profil';
+  $('sideName').textContent = has ? profile.name : 'Mehmon talaba';
+  $('sideMeta').textContent = has ? `${profile.course || ''} · ${profile.faculty || ''}` : 'Profil yaratish uchun bosing';
+  $('hdrAvatar').innerHTML = avatarHtml(profile, 'mini');
+  $('sideAvatar').innerHTML = avatarHtml(profile, 'lg');
+}
+
+function compressAvatar(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        const max = 256;
+        let w = img.width, h = img.height;
+        if (w > h) { if (w > max) { h = Math.round(h * max / w); w = max; } }
+        else { if (h > max) { w = Math.round(w * max / h); h = max; } }
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        res(c.toDataURL('image/jpeg', 0.78));
+      };
+      img.onerror = rej;
+      img.src = r.result;
+    };
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+}
+
+async function saveProfileData(next, showToast = true) {
+  profile = { ...DEFAULT_PROFILE, ...profile, ...next, updatedAt: Date.now() };
+  if (!profile.createdAt) profile.createdAt = Date.now();
+  ls.set('edu_profile', JSON.stringify(profile));
+  ls.set('edu_name', profile.name || '');
+  ls.set('edu_contact', profile.contact || '');
+  syncProfileUI();
+  try {
+    await db.ref('profiles/' + DEV_ID).update({
+      name: profile.name || '',
+      contact: profile.contact || '',
+      faculty: profile.faculty || '',
+      course: profile.course || '',
+      avatar: profile.avatar || '',
+      updatedAt: profile.updatedAt
+    });
+  } catch (e) {}
+  if (showToast) toast('Profil saqlandi ✅', 'ok');
+}
+
+function openProfileModal(initialTab = 'info') {
+  let tab = initialTab;
+  let draftAvatar = profile.avatar || '';
+  const m = modal(`<div id="pmBody"></div>`);
+
+  const draw = () => {
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    const fxOff = ls.get('edu_season_fx', 'on') === 'off';
+    m.el.innerHTML = `
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+        <div class="avatar-lg" id="pmAvatar">${draftAvatar ? `<img src="${esc(draftAvatar)}" style="width:100%;height:100%;object-fit:cover">` : esc((profile.name || 'T').charAt(0).toUpperCase())}</div>
+        <div style="flex:1;min-width:0">
+          <h3 style="font-size:18px">${esc(profile.name || 'Profil yaratish')}</h3>
+          <div style="font-size:12px;color:var(--muted)">${esc(profile.contact || 'Kontakt kiritilmagan')} · <span class="mono">${DEV_ID}</span></div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn ${tab === 'info' ? 'on' : ''}" data-tab="info">Profilim</button>
+        <button class="tab-btn ${tab === 'edit' ? 'on' : ''}" data-tab="edit">Rasm va ma'lumot</button>
+        <button class="tab-btn ${tab === 'settings' ? 'on' : ''}" data-tab="settings">Nastroyka</button>
+      </div>
+
+      <div id="tabInfo" class="${tab === 'info' ? '' : 'hidden'}">
+        <div class="stat-mini" style="margin-bottom:12px">
+          <div class="stat-box"><b>${myPurchases().length}</b><span>Jami xaridlar</span></div>
+          <div class="stat-box"><b>${favs.size}</b><span>Sevimlilar</span></div>
+        </div>
+        <div class="status-box st-ok">Yo'nalish: ${esc(profile.faculty || '—')} · ${esc(profile.course || '—')}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="document.querySelector('[data-tab=edit]').click()"><i class="fa-solid fa-camera"></i> Rasm / Ma'lumotni o'zgartirish</button>
+          <button class="btn btn-ghost" onclick="openMyPurchases()"><i class="fa-solid fa-bag-shopping"></i> Xaridlarim</button>
+        </div>
+      </div>
+
+      <form id="tabEdit" class="${tab === 'edit' ? '' : 'hidden'}">
+        <div class="field">
+          <label class="lbl">Profil rasmi (telefon/kompyuterdan)</label>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <input type="file" id="avFile" accept="image/*" class="inp" style="flex:1">
+            ${draftAvatar ? `<button type="button" class="btn btn-bad btn-sm" id="avClear">O'chirish</button>` : ''}
+          </div>
+        </div>
+        <div class="field"><label class="lbl">To'liq ism-familiya</label><input class="inp" id="pName" required value="${esc(profile.name)}" placeholder="Masalan: Fattoxov Abdulloh"></div>
+        <div class="field"><label class="lbl">Telegram (@username) yoki Telefon</label><input class="inp" id="pContact" required value="${esc(profile.contact)}" placeholder="@username yoki +998..."></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="field"><label class="lbl">Kurs</label><select class="inp" id="pCourse">${['1-kurs','2-kurs','3-kurs','4-kurs','Magistr'].map(c => `<option ${profile.course===c?'selected':''}>${c}</option>`).join('')}</select></div>
+          <div class="field"><label class="lbl">Yo'nalish</label><input class="inp" id="pFaculty" value="${esc(profile.faculty)}" placeholder="Kompyuter injiniringi"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-floppy-disk"></i> Profilni saqlash</button>
+      </form>
+
+      <div id="tabSettings" class="${tab === 'settings' ? '' : 'hidden'}">
+        <label class="switch"><input type="checkbox" id="stDark" ${isDark ? 'checked' : ''}> Tungi rejim (Dark mode)</label>
+        <label class="switch"><input type="checkbox" id="stFx" ${!fxOff ? 'checked' : ''}> Fasl va Yangi yil atmosferasi (ramka, chiroq, qor)</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn btn-ghost btn-sm" id="clrAiHist"><i class="fa-solid fa-trash"></i> AI tarixni tozalash</button>
+          <button class="btn btn-bad btn-sm" id="logoutProfile"><i class="fa-solid fa-right-from-bracket"></i> Profildan chiqish</button>
+        </div>
+      </div>
+    `;
+
+    m.el.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); });
+
+    const avFile = m.el.querySelector('#avFile');
+    if (avFile) avFile.onchange = async e => {
+      const f = e.target.files[0]; if (!f) return;
+      draftAvatar = await compressAvatar(f);
+      draw();
+    };
+    const avClear = m.el.querySelector('#avClear');
+    if (avClear) avClear.onclick = () => { draftAvatar = ''; draw(); };
+
+    const editForm = m.el.querySelector('#tabEdit');
+    if (editForm) editForm.onsubmit = async e => {
+      e.preventDefault();
+      await saveProfileData({
+        name: m.el.querySelector('#pName').value.trim(),
+        contact: m.el.querySelector('#pContact').value.trim(),
+        course: m.el.querySelector('#pCourse').value,
+        faculty: m.el.querySelector('#pFaculty').value.trim(),
+        avatar: draftAvatar
+      });
+      m.close();
+    };
+
+    const stDark = m.el.querySelector('#stDark');
+    if (stDark) stDark.onchange = () => { applyTheme(stDark.checked ? 'dark' : 'light'); ls.set('edu_theme', stDark.checked ? 'dark' : 'light'); };
+    const stFx = m.el.querySelector('#stFx');
+    if (stFx) stFx.onchange = () => { ls.set('edu_season_fx', stFx.checked ? 'on' : 'off'); initSeasonAtmosphere(); };
+    const clrAi = m.el.querySelector('#clrAiHist');
+    if (clrAi) clrAi.onclick = () => { ls.set('edu_ai_history', '[]'); toast('AI tarix tozalandi', 'ok'); };
+    const logoutBtn = m.el.querySelector('#logoutProfile');
+    if (logoutBtn) logoutBtn.onclick = async () => {
+      profile = { ...DEFAULT_PROFILE };
+      ls.set('edu_profile', JSON.stringify(profile));
+      syncProfileUI();
+      toast('Profildan chiqildi', 'warn');
+      m.close();
+    };
+  };
+  draw();
+}
 
 function toggleFullscreen() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
@@ -457,8 +663,8 @@ function openPayModal(pid, isAi = false) {
     ${cards.length ? cards.map(c => `<div class="pay-card"><div><div class="mono" style="font-weight:800">${esc(c.number)}</div><div style="font-size:12px;color:var(--muted)">${esc(c.holder)} · ${esc(c.bank || '')}</div></div><button class="btn btn-ghost btn-sm" onclick="navigator.clipboard.writeText('${esc(c.number.replace(/\s/g,''))}');toast('Nusxalandi','ok')">Nusxa</button></div>`).join('') : '<div class="status-box st-warn">Karta kiritilmagan.</div>'}
     <form id="payForm">
       <div class="field"><label class="lbl">Promo-kod</label><div style="display:flex;gap:8px"><input class="inp" id="promoInp" placeholder="MASALAN: TALABA20"><button type="button" class="btn btn-ghost" id="promoBtn">Qo'llash</button></div><div id="promoMsg" style="font-size:12px;margin-top:4px"></div></div>
-      <div class="field"><label class="lbl">Ismingiz</label><input class="inp" id="stName" required value="${esc(ls.get('edu_name',''))}"></div>
-      <div class="field"><label class="lbl">Telegram / Telefon</label><input class="inp" id="stContact" required value="${esc(ls.get('edu_contact',''))}"></div>
+      <div class="field"><label class="lbl">Ismingiz</label><input class="inp" id="stName" required value="${esc(profile.name || ls.get('edu_name',''))}"></div>
+      <div class="field"><label class="lbl">Telegram / Telefon</label><input class="inp" id="stContact" required value="${esc(profile.contact || ls.get('edu_contact',''))}"></div>
       <div class="field"><label class="lbl">Summa (UZS)</label><input class="inp" id="paidAmt" type="number" required value="${base}"></div>
       <div class="field"><label class="lbl">Chek rasmi</label><input class="inp" id="rcFile" type="file" accept="image/*" required></div>
       <button type="submit" class="btn btn-primary btn-block" id="paySubmit">Yuborish</button>
@@ -476,7 +682,7 @@ function openPayModal(pid, isAi = false) {
     const btn = g('paySubmit'); btn.disabled = true; btn.textContent = 'Yuborilmoqda...';
     const dataUrl = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
     const name = g('stName').value.trim(), contact = g('stContact').value.trim();
-    ls.set('edu_name', name); ls.set('edu_contact', contact);
+    if (!profile.name) await saveProfileData({ name, contact }, false);
     const id = db.ref('purchases').push().key;
     await db.ref().update({
       ['purchases/' + id]: { deviceId: DEV_ID, projectId: isAi ? null : pid, isAiPremium: isAi, studentName: name, studentContact: contact, paidAmount: Number(g('paidAmt').value), status: 'pending', createdAt: Date.now() },
@@ -502,7 +708,7 @@ function openMyPurchases() {
 }
 
 function openOrderModal() {
-  const m = modal(`<h3 style="font-size:18px;margin-bottom:10px">Shaxsiy zakaz</h3><form id="ordForm"><div class="field"><label class="lbl">Ism</label><input class="inp" id="oName" required value="${esc(ls.get('edu_name',''))}"></div><div class="field"><label class="lbl">Kontakt</label><input class="inp" id="oCont" required value="${esc(ls.get('edu_contact',''))}"></div><div class="field"><label class="lbl">Mavzu</label><textarea class="inp" id="oTopic" rows="3" required></textarea></div><button class="btn btn-primary btn-block">Yuborish</button></form>`);
+  const m = modal(`<h3 style="font-size:18px;margin-bottom:10px">Shaxsiy zakaz</h3><form id="ordForm"><div class="field"><label class="lbl">Ism</label><input class="inp" id="oName" required value="${esc(profile.name || ls.get('edu_name',''))}"></div><div class="field"><label class="lbl">Kontakt</label><input class="inp" id="oCont" required value="${esc(profile.contact || ls.get('edu_contact',''))}"></div><div class="field"><label class="lbl">Mavzu</label><textarea class="inp" id="oTopic" rows="3" required></textarea></div><button type="submit" class="btn btn-primary btn-block">Yuborish</button></form>`);
   m.el.querySelector('#ordForm').onsubmit = async e => { e.preventDefault(); await db.ref('orders').push({ studentName: m.el.querySelector('#oName').value.trim(), studentContact: m.el.querySelector('#oCont').value.trim(), topic: m.el.querySelector('#oTopic').value.trim(), createdAt: Date.now() }); toast('Zakaz yuborildi ✅', 'ok'); m.close(); };
 }
 
@@ -526,7 +732,10 @@ async function runAi(tool) {
   } catch (e) { out.textContent = '/api/ai bilan bog\'lanib bo\'lmadi.'; }
 }
 
+syncProfileUI();
 initSeasonAtmosphere();
+if (!profile.name) setTimeout(() => openProfileModal('edit'), 500);
+
 db.ref('projects').on('value', s => { S.projects = s.val() || {}; renderChips(); renderProjects(); }, () => { $('projGrid').innerHTML = `<div class="empty" style="color:var(--bad)">Loyihalarni yuklab bo'lmadi.</div>`; });
 db.ref('purchases').on('value', s => { S.purchases = s.val() || {}; updateHeader(); renderProjects(); });
 db.ref('settings').on('value', s => { S.settings = s.val() || {}; S.cards = S.settings.cards || {}; S.promos = S.settings.promos || {}; updateHeader(); });
