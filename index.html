@@ -1,1009 +1,532 @@
 <!DOCTYPE html>
-<html lang="uz" class="dark">
+<html lang="uz" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="EduProjects PRO: talabalar uchun tayyor ishlar, AI yordamchi, referat, test va rezyume yaratish.">
-  <meta name="theme-color" content="#070a13">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
-  <title>EduProjects PRO - AI Akademik Ekotizim</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config = { darkMode: 'class' }</script>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-  <style>
-    body { font-family: system-ui, -apple-system, sans-serif; transition: background-color .3s, color .3s; }
-    .dark body { background: #070a13; color: #f8fafc; }
-    .light body { background: #f1f5f9; color: #0f172a; }
-    .glass-card { backdrop-filter: blur(16px); }
-    .dark .glass-card { background: rgba(15,23,42,.85); border: 1px solid rgba(255,255,255,.08); }
-    .light .glass-card { background: rgba(255,255,255,.9); border: 1px solid rgba(0,0,0,.08); }
-    .tool-card { transition: all .2s ease; }
-    .tool-card:hover { transform: translateY(-3px); }
-    .inp { width: 100%; background: #0f172a; border: 1px solid #334155; border-radius: .75rem; padding: .6rem .75rem; font-size: .75rem; color: #fff; outline: none; }
-    .inp:focus { border-color: #6366f1; }
-    .inp::placeholder { color: #64748b; }
-    .light .inp { background: #fff; color: #0f172a; border-color: #cbd5e1; }
-    .panel { background: #020617; border: 1px solid #1e293b; border-radius: 1rem; padding: .9rem; font-size: .75rem; line-height: 1.6; color: #cbd5e1; }
-    .light .panel { background: #fff; color: #334155; border-color: #e2e8f0; }
-    .panel h3 { font-weight: 700; font-size: .85rem; margin: .8rem 0 .2rem; color: #a5b4fc; }
-    .light .panel h3 { color: #4338ca; }
-    .panel h4 { font-weight: 700; margin: .5rem 0 .1rem; }
-    .panel pre.code { background: #0b1220; color: #e2e8f0; border-radius: .6rem; padding: .6rem; overflow-x: auto; white-space: pre; font-size: .7rem; margin: .4rem 0; }
-    .panel code { background: rgba(99,102,241,.15); padding: 0 .25rem; border-radius: .25rem; }
-    .md { white-space: pre-line; }
-    .bubble-user { background: #4338ca; color: #fff; margin-left: auto; max-width: 88%; border-radius: 1rem 1rem .25rem 1rem; padding: .55rem .8rem; }
-    .bubble-ai { background: #111a33; border: 1px solid rgba(99,102,241,.3); color: #dbe4ff; max-width: 96%; border-radius: 1rem 1rem 1rem .25rem; padding: .6rem .8rem; }
-    .light .bubble-ai { background: #eef2ff; color: #1e293b; }
-    .tbtn { background: rgba(99,102,241,.2); color: #a5b4fc; border-radius: .5rem; padding: .2rem .55rem; font-size: .65rem; }
-    .tbtn:hover { background: #4f46e5; color: #fff; }
-    .chip { border: 1px solid #334155; border-radius: 999px; padding: .25rem .7rem; font-size: .68rem; color: #94a3b8; white-space: nowrap; }
-    .chip.on { background: #4f46e5; border-color: #4f46e5; color: #fff; }
-    .bar { height: .5rem; border-radius: 999px; background: #1e293b; overflow: hidden; }
-    .light .bar { background: #e2e8f0; }
-    .bar > i { display: block; height: 100%; border-radius: 999px; transition: width .6s; }
-    .flip { perspective: 800px; }
-    .flip-in { position: relative; transition: transform .5s; transform-style: preserve-3d; min-height: 9rem; }
-    .flip.on .flip-in { transform: rotateY(180deg); }
-    .face { position: absolute; inset: 0; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem; border-radius: 1rem; font-size: .8rem; }
-    .face.back { transform: rotateY(180deg); background: #312e81; color: #fff; }
-    .face.front { background: #0f172a; border: 1px solid #334155; color: #e2e8f0; }
-    .light .face.front { background: #fff; color: #0f172a; }
-    #toasts { position: fixed; z-index: 100; left: 50%; transform: translateX(-50%); bottom: 1.2rem; display: flex; flex-direction: column; gap: .4rem; width: min(92vw, 380px); }
-    .toast { background: #1e293b; color: #fff; padding: .6rem .9rem; border-radius: .8rem; font-size: .75rem; box-shadow: 0 8px 24px rgba(0,0,0,.4); transition: opacity .3s; border-left: 4px solid #6366f1; }
-    .toast-ok { border-color: #10b981; } .toast-warn { border-color: #f59e0b; } .toast-err { border-color: #ef4444; }
-    .dots span { display: inline-block; width: 6px; height: 6px; margin: 0 2px; background: #818cf8; border-radius: 50%; animation: b 1s infinite; }
-    .dots span:nth-child(2) { animation-delay: .15s; } .dots span:nth-child(3) { animation-delay: .3s; }
-    @keyframes b { 0%,80%,100% { transform: translateY(0); opacity: .4 } 40% { transform: translateY(-5px); opacity: 1 } }
-    .noscroll::-webkit-scrollbar { display: none; }
-    :focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
-    button, .tbtn, .chip { cursor: pointer; }
-    button:disabled { opacity: .6; cursor: not-allowed; }
-    .skel { border-radius: 1rem; height: 7.5rem; background: linear-gradient(90deg, rgba(100,116,139,.12), rgba(100,116,139,.24), rgba(100,116,139,.12)); background-size: 200% 100%; animation: sk 1.3s infinite; }
-    @keyframes sk { 0% { background-position: 200% 0 } 100% { background-position: -200% 0 } }
-    .banner { border-radius: .9rem; padding: .6rem .85rem; font-size: .72rem; display: flex; gap: .5rem; align-items: flex-start; }
-    .banner.info { background: rgba(99,102,241,.14); border: 1px solid rgba(99,102,241,.35); color: #c7d2fe; }
-    .banner.warn { background: rgba(245,158,11,.13); border: 1px solid rgba(245,158,11,.4); color: #fcd34d; }
-    .light .banner.info { color: #3730a3; } .light .banner.warn { color: #92400e; }
-    .light .bg-slate-900\/70, .light .bg-slate-900\/60, .light .bg-slate-800 { background: #eef2f7 !important; }
-    .light .border-slate-800, .light .border-slate-700 { border-color: #d5dde8 !important; }
-    .light .text-slate-400 { color: #64748b; }
-    .light .tbtn { background: rgba(79,70,229,.1); color: #4338ca; }
-    .sel { background: #0f172a; border: 1px solid #334155; border-radius: .75rem; padding: .45rem .6rem; font-size: .7rem; color: #cbd5e1; outline: none; }
-    .light .sel { background: #fff; color: #0f172a; border-color: #cbd5e1; }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f1a">
+<title>EduProjects · Talaba portali</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+  --bg:#f4f6fb;--surface:#ffffff;--surface2:#f1f4fa;--border:#e2e8f2;--text:#0f172a;--muted:#64748b;
+  --accent:#4f46e5;--accent-soft:rgba(79,70,229,.1);--ok:#059669;--ok-soft:rgba(5,150,105,.12);
+  --warn:#b45309;--warn-soft:rgba(217,119,6,.14);--bad:#dc2626;--bad-soft:rgba(220,38,38,.1);
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
+}
+:root[data-theme="dark"]{
+  --bg:#0b0f1a;--surface:#121829;--surface2:#182036;--border:#243050;--text:#e8edf8;--muted:#8a97b5;
+  --accent:#818cf8;--accent-soft:rgba(129,140,248,.14);--ok:#34d399;--ok-soft:rgba(52,211,153,.13);
+  --warn:#fbbf24;--warn-soft:rgba(251,191,36,.13);--bad:#f87171;--bad-soft:rgba(248,113,113,.13);
+  --shadow:0 8px 28px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hidden{display:none!important}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.muted{color:var(--muted)}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.empty{text-align:center;padding:34px 14px;color:var(--muted)}
+.empty i{font-size:28px;display:block;margin-bottom:10px;opacity:.65}
+/* ---------- Umumiy ---------- */
+.inp{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:11px 13px;outline:none;transition:border-color .15s}
+.inp:focus{border-color:var(--accent)}
+textarea.inp{resize:vertical;min-height:92px}
+label.lbl{display:block;font-size:12px;color:var(--muted);margin:0 0 6px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;border-radius:12px;font-weight:600;font-size:13px;min-height:42px;transition:filter .15s,transform .05s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-primary{background:var(--accent);color:#fff}
+[data-theme="dark"] .btn-primary{color:#0b0f1a}
+.btn-ghost{background:var(--surface2);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--accent)}
+.btn-ok{background:var(--ok);color:#fff}
+[data-theme="dark"] .btn-ok{color:#06281d}
+.btn-sm{padding:7px 11px;min-height:34px;font-size:12px;border-radius:10px}
+.btn-block{width:100%}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}
+.b-ok{background:var(--ok-soft);color:var(--ok)}
+.b-warn{background:var(--warn-soft);color:var(--warn)}
+.b-bad{background:var(--bad-soft);color:var(--bad)}
+.b-acc{background:var(--accent-soft);color:var(--accent)}
+.b-mut{background:var(--surface2);color:var(--muted)}
+.ann{background:linear-gradient(135deg,rgba(79,70,229,.18),rgba(139,92,246,.14));border:1px solid rgba(129,140,248,.35);border-radius:14px;padding:11px 16px;margin-bottom:16px;font-size:13px;display:flex;align-items:center;gap:10px}
+.maint{background:var(--warn-soft);border:1px solid var(--warn);color:var(--warn);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:13px;display:flex;align-items:center;gap:10px;font-weight:600}
+/* ---------- Karkas ---------- */
+header.top{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--border);backdrop-filter:blur(10px)}
+.top-in{max-width:1160px;margin:0 auto;padding:12px clamp(14px,3vw,28px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#4f46e5,#8b5cf6);display:grid;place-items:center;color:#fff;font-size:18px}
+.brand b{display:block;font-size:15px;line-height:1.2}
+.brand span{font-size:11px;color:var(--muted)}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{padding:8px 14px;border-radius:11px;font-weight:600;font-size:13px;color:var(--muted);position:relative}
+.tab:hover{background:var(--surface2);color:var(--text)}
+.tab.on{background:var(--accent-soft);color:var(--accent)}
+.cnt{background:var(--accent);color:#fff;border-radius:999px;font-size:10.5px;padding:0 6px;margin-left:5px}
+[data-theme="dark"] .cnt{color:#0b0f1a}
+main{max-width:1160px;margin:0 auto;padding:22px clamp(14px,3vw,28px) 84px}
+.view{display:none}.view.on{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* ---------- Katalog ---------- */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin-bottom:14px}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .chip.on{color:#0b0f1a}
+.pgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(285px,1fr))}
+.pcard{display:flex;flex-direction:column;gap:10px}
+.price{font-size:20px;font-weight:800}
+/* ---------- AI & Xaridlar ---------- */
+.chat-box{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:14px;height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.msg{max-width:86%;padding:10px 14px;border-radius:14px;font-size:13.5px;white-space:pre-wrap;word-break:break-word}
+.msg.u{align-self:flex-end;background:var(--accent);color:#fff}
+[data-theme="dark"] .msg.u{color:#0b0f1a}
+.msg.a{align-self:flex-start;background:var(--surface);border:1px solid var(--border)}
+.list{display:grid;gap:12px}
+.card-box{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.drop{border:2px dashed var(--border);border-radius:16px;padding:18px;text-align:center;cursor:pointer;position:relative;background:var(--surface2)}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+/* ---------- Modal & Toast ---------- */
+.overlay{position:fixed;inset:0;background:rgba(5,8,16,.65);backdrop-filter:blur(6px);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:22px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;padding:22px;box-shadow:var(--shadow)}
+.field{margin-bottom:13px}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:120;display:flex;flex-direction:column;gap:8px;width:min(92vw,360px)}
+.toast{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:11px 14px;font-size:13px;box-shadow:var(--shadow)}
+.toast.ok{border-left-color:var(--ok)}.toast.err{border-left-color:var(--bad)}.toast.warn{border-left-color:var(--warn)}
+.spin{width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:760px){
+  .top-in{flex-wrap:wrap}
+  nav.tabs{width:100%;order:3;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  nav.tabs::-webkit-scrollbar{display:none}
+  .tab{white-space:nowrap;padding:7px 11px;font-size:12.5px}
+}
+</style>
 </head>
-<body class="pb-24">
-
-  <!-- HEADER -->
-  <header class="sticky top-0 z-40 glass-card px-4 py-3 flex justify-between items-center border-b border-slate-800">
-    <div class="flex items-center space-x-3">
-      <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white text-xl shadow-lg shadow-indigo-500/30"><i class="fa-solid fa-graduation-cap"></i></div>
-      <div>
-        <h1 class="text-base font-bold dark:text-white text-slate-800 leading-tight">EduProjects PRO</h1>
-        <p class="text-[11px] text-indigo-400 font-medium">AI Akademik Ekotizim</p>
-      </div>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="logo"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div><b>EduProjects</b><span>Talaba portali</span></div>
     </div>
-    <div class="flex items-center gap-2">
-      <button onclick="toggleTheme()" aria-label="Mavzuni almashtirish" class="p-2 rounded-xl bg-slate-800 text-amber-400 border border-slate-700 text-xs"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
-      <button onclick="openCabinet()" class="bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5">
-        <i class="fa-solid fa-user"></i> <span id="quotaBadge">Kabinet</span>
-      </button>
-    </div>
-  </header>
-
-  <main class="max-w-md mx-auto px-4 mt-5 space-y-6">
-    <div id="netBanner" class="banner warn hidden" role="alert"><i class="fa-solid fa-wifi"></i><span>Internet aloqasi yo'q. Aloqa tiklangach sayt avtomatik yangilanadi.</span></div>
-    <div id="maintBanner" class="banner warn hidden" role="status"><i class="fa-solid fa-screwdriver-wrench"></i><span>Texnik ishlar olib borilmoqda: to'lov va AI vaqtincha yopiq.</span></div>
-    <div id="annBanner" class="banner info hidden" role="status"><i class="fa-solid fa-bullhorn"></i><span id="annText"></span></div>
-
-    <!-- AI VOSITALAR -->
-    <section class="space-y-3">
-      <h2 class="text-xs font-bold dark:text-white text-slate-800 uppercase tracking-wider flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-indigo-400"></i> Akademik AI Vositalari</h2>
-      <div id="toolsGrid" class="grid grid-cols-2 gap-3"></div>
-    </section>
-
-    <!-- KATALOG -->
-    <section class="space-y-3">
-      <h2 class="text-xs font-bold dark:text-white text-slate-800 uppercase tracking-wider flex items-center gap-2"><i class="fa-solid fa-folder-open text-indigo-400"></i> Tayyor Ishlar va Loyihalar</h2>
-
-      <!-- AI maslahatchi -->
-      <div class="glass-card rounded-2xl p-3 space-y-2 border border-violet-500/30">
-        <div class="text-[11px] font-bold text-violet-400"><i class="fa-solid fa-robot"></i> AI Maslahatchi — sizga mos ishni topadi</div>
-        <div class="flex gap-2">
-          <input id="recQuery" class="inp" placeholder="Masalan: 2-kurs dasturlashdan mustaqil ish" onkeydown="if(event.key==='Enter')aiRecommend()">
-          <button onclick="aiRecommend()" id="recBtn" class="bg-violet-600 hover:bg-violet-500 text-white px-3 rounded-xl text-xs font-bold"><i class="fa-solid fa-magnifying-glass"></i></button>
-        </div>
-        <div id="recResult" class="text-[11px] text-violet-300 hidden"></div>
-      </div>
-
-      <div class="relative">
-        <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400 text-xs"></i>
-        <input type="text" id="searchInput" oninput="renderProjects()" placeholder="Loyiha nomini kiriting..." class="inp" style="padding-left:2.4rem;padding-top:.75rem;padding-bottom:.75rem;border-radius:1rem">
-      </div>
-      <div class="flex items-center gap-2">
-        <div id="catChips" class="flex gap-2 overflow-x-auto noscroll flex-1"></div>
-        <select id="sortSel" class="sel" onchange="renderProjects()" aria-label="Saralash"><option value="new">Yangi</option><option value="cheap">Arzon</option><option value="exp">Qimmat</option></select>
-      </div>
-      <div id="projectsList" class="space-y-3"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
-    </section>
-
-    <footer class="text-center text-[10px] text-slate-500 pt-4">© EduProjects · Muallif: <b>Fattoxov Abdulloh</b> · Toshkent menejment va iqtisodiyot instituti</footer>
-  </main>
-
-  <!-- TO'LIQ EKRAN VOSITA -->
-  <div id="fullscreenModal" class="fixed inset-0 dark:bg-[#070a13] bg-slate-100 z-50 hidden flex flex-col">
-    <div class="glass-card px-4 py-3 flex justify-between items-center border-b border-slate-800">
-      <div class="flex items-center space-x-2">
-        <button onclick="closeFullscreenTool()" class="text-slate-400 hover:text-white px-2 py-1 text-sm"><i class="fa-solid fa-arrow-left"></i> Orqaga</button>
-        <h2 id="modalTitle" class="text-xs font-bold dark:text-white text-slate-800 uppercase tracking-wider">Vosita</h2>
-      </div>
-      <span id="toolQuota" class="text-[10px] text-slate-400"></span>
-    </div>
-
-    <div class="flex-1 overflow-y-auto p-4 max-w-lg mx-auto w-full space-y-4">
-
-      <!-- AI SUPER AGENT -->
-      <div id="tool-view-ai" class="tool-view space-y-3 hidden">
-        <div class="grid grid-cols-2 gap-2">
-          <select id="aiMode" class="inp">
-            <option value="universal">🧠 Universal yordamchi</option>
-            <option value="math">📐 Matematika / Fizika (qadamma-qadam)</option>
-            <option value="code">💻 Dasturlash ustozi</option>
-            <option value="teacher">🎓 Oddiy tilda tushuntir</option>
-            <option value="translate">🌐 Tarjimon (UZ·RU·EN)</option>
-            <option value="exam">📝 Imtihon tayyorlovchi</option>
-          </select>
-          <select id="aiSubject" class="inp">
-            <option>Kompyuter injiniringi</option><option>Dasturlash</option><option>Matematika</option><option>Fizika</option>
-            <option>Elektronika</option><option>Iqtisodiyot</option><option>Menejment</option><option>Ingliz tili</option><option>Boshqa fan</option>
-          </select>
-        </div>
-        <div id="aiChatBox" class="panel h-[46vh] overflow-y-auto space-y-3">
-          <div class="bubble-ai">🤖 Salom! Savol yozing, rasm yuboring (masalan, misol yoki chizma) yoki mikrofon orqali gapiring.</div>
-        </div>
-        <div id="aiImgPrev" class="hidden flex items-center gap-2 text-[11px] text-slate-400">
-          <img id="aiImgThumb" class="w-12 h-12 object-cover rounded-lg border border-slate-700"> <span>Rasm biriktirildi</span>
-          <button onclick="clearAiImage()" class="text-rose-400"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div class="flex gap-2 items-center">
-          <label class="bg-slate-800 hover:bg-slate-700 text-indigo-400 px-3 py-2.5 rounded-xl text-xs cursor-pointer"><i class="fa-solid fa-image"></i><input type="file" accept="image/*" class="hidden" onchange="attachAiImage(this)"></label>
-          <button onclick="startVoiceInput('aiPrompt')" class="bg-slate-800 hover:bg-slate-700 text-indigo-400 px-3 py-2.5 rounded-xl text-xs"><i class="fa-solid fa-microphone"></i></button>
-          <input type="text" id="aiPrompt" placeholder="Savol yozing..." class="inp" onkeydown="if(event.key==='Enter')sendAiMessage()">
-          <button onclick="sendAiMessage()" id="aiSendBtn" class="bg-indigo-600 hover:bg-indigo-500 px-4 py-2.5 rounded-xl text-xs font-bold text-white"><i class="fa-solid fa-paper-plane"></i></button>
-        </div>
-        <button onclick="newAiChat()" class="text-[11px] text-slate-500 hover:text-slate-300"><i class="fa-solid fa-rotate-left"></i> Yangi suhbat</button>
-      </div>
-
-      <!-- REFERAT / ILMIY ISH -->
-      <div id="tool-view-writer" class="tool-view space-y-3 hidden">
-        <div class="bg-emerald-950/30 border border-emerald-500/30 p-3 rounded-xl text-[11px] text-emerald-300"><i class="fa-solid fa-crown text-amber-400 mr-1"></i> PRO xizmat — bo'limma-bo'lim yoziladi, Word (.doc) ga yuklab olinadi.</div>
-        <input id="writerTopic" class="inp" placeholder="Mavzu (masalan: Sun'iy intellektning ta'limdagi o'rni)">
-        <div class="grid grid-cols-3 gap-2">
-          <select id="writerType" class="inp"><option value="referat">Referat</option><option value="mustaqil">Mustaqil ish</option><option value="kurs">Kurs ishi</option><option value="slayd">Taqdimot rejasi</option><option value="tezis">Tezis</option></select>
-          <select id="writerLen" class="inp"><option value="s">Qisqa</option><option value="m" selected>O'rta</option><option value="l">Katta</option></select>
-          <select id="writerLang" class="inp"><option value="o'zbek">UZ</option><option value="rus">RU</option><option value="ingliz">EN</option></select>
-        </div>
-        <textarea id="writerNotes" rows="2" class="inp" placeholder="Qo'shimcha talab (ixtiyoriy): fan, o'qituvchi talablari, aynan qaysi jihatlar..."></textarea>
-        <div class="flex gap-2">
-          <button onclick="runWriter()" id="writerBtn" class="flex-1 bg-emerald-600 hover:bg-emerald-500 py-2.5 rounded-xl text-xs font-bold text-white">Yozishni boshlash</button>
-          <button onclick="writerAbort=true" id="writerStop" class="hidden bg-rose-600 px-4 rounded-xl text-xs font-bold text-white">To'xtatish</button>
-        </div>
-        <div id="writerProg" class="hidden space-y-1"><div class="bar"><i id="writerBar" class="bg-emerald-500" style="width:0"></i></div><div id="writerProgTxt" class="text-[10px] text-slate-400"></div></div>
-        <div id="writerOutput" class="panel md hidden max-h-[55vh] overflow-y-auto"></div>
-        <div id="writerActions" class="hidden flex gap-2 flex-wrap"></div>
-      </div>
-
-      <!-- KONSPEKT -->
-      <div id="tool-view-summary" class="tool-view space-y-3 hidden">
-        <textarea id="sumText" rows="7" class="inp" placeholder="Matn, ma'ruza yoki darslikdan parchani joylang (yoki .txt fayl tanlang)..."></textarea>
-        <div class="flex gap-2">
-          <select id="sumMode" class="inp">
-            <option value="konspekt">📒 Konspekt</option><option value="tezis">⚡ Qisqa xulosa (5 jumla)</option>
-            <option value="cards">🃏 Flesh-kartalar</option><option value="savol">❓ O'zini tekshirish savollari</option>
-          </select>
-          <label class="bg-slate-800 text-indigo-300 px-3 py-2.5 rounded-xl text-xs cursor-pointer whitespace-nowrap"><i class="fa-solid fa-file-lines"></i> .txt<input type="file" accept=".txt,text/plain" class="hidden" onchange="loadTxt(this,'sumText')"></label>
-        </div>
-        <button onclick="runSummary()" class="w-full bg-sky-600 hover:bg-sky-500 py-2.5 rounded-xl text-xs font-bold text-white">Tayyorlash</button>
-        <div id="sumOut" class="space-y-2"></div>
-      </div>
-
-      <!-- TEST MARKAZI -->
-      <div id="tool-view-quiz" class="tool-view space-y-3 hidden">
-        <input id="quizSubject" class="inp" placeholder="Fan yoki mavzu (masalan: Operatsion tizimlar — jarayonlar)">
-        <div class="grid grid-cols-2 gap-2">
-          <select id="quizCount" class="inp"><option value="5">5 ta savol</option><option value="10" selected>10 ta savol</option><option value="15">15 ta savol</option></select>
-          <select id="quizLevel" class="inp"><option>Oson</option><option selected>O'rta</option><option>Qiyin</option></select>
-        </div>
-        <button onclick="startQuiz()" class="w-full bg-amber-600 hover:bg-amber-500 py-2.5 rounded-xl text-xs font-bold text-white">Test tuzish</button>
-        <div id="quizContainer" class="space-y-3 pt-1"></div>
-      </div>
-
-      <!-- PLAGIAT / AI TAHLIL -->
-      <div id="tool-view-plagiarism" class="tool-view space-y-3 hidden">
-        <textarea id="plagiarismText" rows="7" class="inp" style="font-family:monospace" placeholder="Tekshiriladigan matnni kiriting (kamida 80 so'z)..."></textarea>
-        <button onclick="checkPlagiarism()" id="plagBtn" class="w-full bg-orange-600 hover:bg-orange-500 py-2.5 rounded-xl text-xs font-bold text-white">Matnni tahlil qilish</button>
-        <div id="plagiarismOutput" class="hidden space-y-3"></div>
-      </div>
-
-      <!-- REZYUME -->
-      <div id="tool-view-cv" class="tool-view space-y-3 hidden">
-        <input id="cvFullName" class="inp" placeholder="To'liq ism-familiya">
-        <input id="cvField" class="inp" placeholder="Mutaxassislik / lavozim (masalan: Junior Frontend Developer)">
-        <textarea id="cvEdu" rows="2" class="inp" placeholder="Ta'lim (universitet, kurs, yillar)"></textarea>
-        <textarea id="cvSkills" rows="3" class="inp" placeholder="Ko'nikmalar, texnologiyalar, tillar, loyihalar, tajriba..."></textarea>
-        <div class="grid grid-cols-2 gap-2">
-          <select id="cvLang" class="inp"><option value="o'zbek">O'zbekcha</option><option value="ingliz">English</option><option value="rus">Русский</option></select>
-          <select id="cvStyle" class="inp"><option>Klassik</option><option>Zamonaviy</option><option>Qisqa (1 bet)</option></select>
-        </div>
-        <button onclick="generateCV()" class="w-full bg-blue-600 hover:bg-blue-500 py-2.5 rounded-xl text-xs font-bold text-white">Professional CV yaratish</button>
-        <div id="cvOutput" class="space-y-2"></div>
-      </div>
-
-      <!-- O'QISH REJASI -->
-      <div id="tool-view-planner" class="tool-view space-y-3 hidden">
-        <input id="plSubject" class="inp" placeholder="Fan / imtihon nomi">
-        <div class="grid grid-cols-2 gap-2">
-          <input id="plDate" type="date" class="inp">
-          <input id="plHours" type="number" min="1" max="12" value="2" class="inp" placeholder="Kuniga soat">
-        </div>
-        <textarea id="plTopics" rows="3" class="inp" placeholder="Mavzular ro'yxati va qaysilari qiyin (ixtiyoriy)..."></textarea>
-        <button onclick="runPlanner()" class="w-full bg-teal-600 hover:bg-teal-500 py-2.5 rounded-xl text-xs font-bold text-white">Reja tuzish</button>
-        <div id="plOut" class="space-y-2"></div>
-      </div>
-
-      <!-- FORUM -->
-      <div id="tool-view-forum" class="tool-view space-y-3 hidden">
-        <div class="text-[11px] text-pink-300">💡 Xabarni <b>@ai</b> bilan boshlasangiz, AI Assistent hammaga javob beradi.</div>
-        <div id="forumChatBox" class="panel h-[48vh] overflow-y-auto space-y-2"><div class="text-center text-slate-500">Yuklanmoqda...</div></div>
-        <div class="flex gap-2">
-          <input id="forumAuthor" placeholder="Ism" class="inp" style="width:32%">
-          <input id="forumMsg" placeholder="Fikr yoki savol..." maxlength="500" class="inp" onkeydown="if(event.key==='Enter')sendForumMessage()">
-          <button onclick="sendForumMessage()" class="bg-pink-600 hover:bg-pink-500 px-4 rounded-xl text-xs font-bold text-white"><i class="fa-solid fa-paper-plane"></i></button>
-        </div>
-      </div>
-    </div>
+    <nav class="tabs" id="navTabs">
+      <button class="tab on" data-v="catalog" onclick="go('catalog')"><i class="fa-solid fa-store"></i> Katalog</button>
+      <button class="tab" data-v="ai" onclick="go('ai')"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Yordamchi</button>
+      <button class="tab" data-v="purchases" onclick="go('purchases')"><i class="fa-solid fa-bag-shopping"></i> Xaridlar <span class="cnt hidden" id="purCount">0</span></button>
+      <button class="tab" data-v="order" onclick="go('order')"><i class="fa-solid fa-pen-to-square"></i> Zakaz</button>
+    </nav>
+    <button class="btn btn-ghost btn-sm" onclick="toggleTheme()" aria-label="Mavzu"><i class="fa-solid fa-circle-half-stroke"></i></button>
   </div>
+</header>
 
-  <!-- KABINET -->
-  <div id="cabinetModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
-    <div class="glass-card w-full max-w-sm rounded-3xl p-6 relative border border-slate-700/60 max-h-[88vh] overflow-y-auto">
-      <button onclick="closeCabinet()" aria-label="Yopish" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2"><i class="fa-solid fa-xmark text-lg"></i></button>
-      <h3 class="text-base font-bold dark:text-white text-slate-800 mb-1">Mening Kabinetim</h3>
-      <div id="aiStatusBadge" class="text-[11px] text-indigo-300 mb-1">Status: Oddiy foydalanuvchi</div>
-      <div id="quotaLine" class="text-[11px] text-slate-400 mb-3"></div>
-      <button onclick="openAiPayment()" class="w-full bg-amber-600 hover:bg-amber-500 text-white font-bold py-2.5 rounded-xl text-xs mb-4">👑 AI PRO obuna sotib olish</button>
-      <a id="tgLink" href="#" target="_blank" rel="noopener" class="hidden w-full bg-sky-600 hover:bg-sky-500 text-white font-bold py-2.5 rounded-xl text-xs mb-1 text-center"><i class="fa-brands fa-telegram"></i> Telegramga ulash (xarid, chek va fayllar botda)</a>
-      <p id="tgHint" class="hidden text-[10px] text-slate-500 mb-4">Ulangach bot xaridlaringiz va cheklaringizni ko'rsatadi, to'lov tasdiqlanganda faylni o'zi yuboradi.</p>
-      <h4 class="text-xs font-bold text-indigo-300 mb-2 uppercase">Mening xaridlarim</h4>
-      <div id="myPurchasesList" class="space-y-2 text-xs mb-4"></div>
-      <details class="text-[11px] text-slate-400">
-        <summary class="cursor-pointer">🔑 Qurilma kodi (xaridlarni tiklash)</summary>
-        <div class="mt-2 space-y-2">
-          <div>Sizning kodingiz: <b id="devCode" class="font-mono text-indigo-300"></b></div>
-          <div class="flex gap-2"><input id="restoreCode" class="inp" placeholder="Boshqa qurilmadagi kod"><button onclick="restoreDevice()" class="tbtn">Tiklash</button></div>
-          <div class="text-[10px] text-slate-500">Brauzer ma'lumoti tozalansa yoki boshqa telefondan kirsangiz, kodni kiritib xaridlaringizni qaytaring.</div>
-        </div>
-      </details>
+<main>
+  <div class="ann hidden" id="annBox"><i class="fa-solid fa-bullhorn" style="color:var(--accent)"></i><span id="annText"></span></div>
+  <div class="maint hidden" id="maintBox"><i class="fa-solid fa-screwdriver-wrench"></i><span>Texnik ishlar ketmoqda. To'lov va AI vaqtincha cheklangan bo'lishi mumkin.</span></div>
+
+  <!-- Katalog -->
+  <section class="view on" id="v-catalog">
+    <div class="row wrap" style="margin-bottom:12px">
+      <input class="inp grow" id="qProj" placeholder="Loyiha nomi yoki tavsifi bo'yicha qidirish..." oninput="renderCatalog()" style="max-width:420px">
+      <div class="muted" style="font-size:12.5px">Qurilma kodi: <span class="mono" id="devCode"></span></div>
     </div>
-  </div>
+    <div class="chips" id="catChips"></div>
+    <div class="pgrid" id="projGrid"></div>
+  </section>
 
-  <!-- TO'LOV -->
-  <div id="paymentModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[60] hidden flex items-center justify-center p-4">
-    <div class="glass-card w-full max-w-sm rounded-3xl p-6 relative border border-slate-700/60 max-h-[90vh] overflow-y-auto">
-      <button onclick="closeModal()" aria-label="Yopish" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2"><i class="fa-solid fa-xmark text-lg"></i></button>
-      <h3 class="text-base font-bold dark:text-white text-slate-800 mb-1" id="paymentModalTitle">To'lov qilish</h3>
-      <p class="text-xs text-slate-400 mb-4">Kartaga pul o'tkazing va chek rasmini yuboring</p>
-      <div id="cardsContainer" class="space-y-2 mb-4"></div>
-      <div class="bg-indigo-950/40 border border-indigo-500/20 p-3 rounded-2xl mb-4 text-center">
-        <div class="text-[10px] text-slate-400 uppercase">Summa</div>
-        <div class="text-indigo-400 font-extrabold text-lg" id="modalPrice">0 UZS</div>
+  <!-- AI Yordamchi -->
+  <section class="view" id="v-ai">
+    <div class="card">
+      <div class="row between wrap" style="margin-bottom:12px">
+        <div>
+          <h2 style="font-size:17px">AI Yordamchi</h2>
+          <div class="muted" style="font-size:12.5px" id="aiQuota">Tekshirilmoqda...</div>
+        </div>
+        <div class="row wrap">
+          <select class="inp" id="aiTool" style="width:auto;min-width:150px" aria-label="AI vosita">
+            <option value="chat">AI Agent</option>
+            <option value="writer">Referat / Mustaqil ish</option>
+            <option value="summary">Konspekt</option>
+            <option value="quiz">Test tuzish</option>
+            <option value="cv">Rezyume</option>
+            <option value="planner">Reja</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="openPayModal(null, true)"><i class="fa-solid fa-crown"></i> PRO olish</button>
+        </div>
       </div>
-      <form onsubmit="submitPayment(event)" class="space-y-3">
-        <input type="hidden" id="modalProjectId"><input type="hidden" id="isAiSub" value="false">
-        <input type="text" id="studentName" required placeholder="Ism Familiyangiz" class="inp">
-        <input type="text" id="studentContact" required placeholder="Telegram / Telefon" class="inp">
-        <input type="number" id="paidAmount" required placeholder="O'tkazilgan summa" class="inp">
-        <input type="file" id="receiptImg" accept="image/*" required onchange="onReceipt(this)" class="w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-indigo-600 file:text-white">
-        <img id="receiptPrev" class="hidden w-full max-h-40 object-contain rounded-xl border border-slate-700">
-        <button type="submit" id="paySubmit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl text-xs">Chekni yuborish</button>
+      <div class="chat-box" id="chatBox">
+        <div class="msg a">Assalomu alaykum! Mavzu, reja, referat yoki test bo'yicha savol bering.</div>
+      </div>
+      <form class="row" onsubmit="sendAi(event)">
+        <input class="inp grow" id="aiInput" placeholder="Savol yoki mavzuni yozing..." required>
+        <button class="btn btn-primary" id="aiBtn" type="submit"><i class="fa-solid fa-paper-plane"></i></button>
       </form>
     </div>
-  </div>
+  </section>
 
-  <script>
-/* ===== EduProjects CORE (ikkala sahifa uchun umumiy) ===== */
-const firebaseConfig = {
-  apiKey: "AIzaSyDMmB0tW-JGizWSOdlFJJd68p6sksrlS_8",
-  authDomain: "mustaqil-ish-63c2c.firebaseapp.com",
-  projectId: "mustaqil-ish-63c2c",
-  databaseURL: "https://mustaqil-ish-63c2c-default-rtdb.firebaseio.com",
-  storageBucket: "mustaqil-ish-63c2c.firebasestorage.app",
-  messagingSenderId: "577427329404",
-  appId: "1:577427329404:web:e3ac004474ff1c9d5454f9"
-};
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
+  <!-- Xaridlar -->
+  <section class="view" id="v-purchases">
+    <div class="list" id="purList"></div>
+  </section>
 
-/* ---------- Yordamchilar ---------- */
+  <!-- Zakaz -->
+  <section class="view" id="v-order">
+    <form class="card" style="max-width:620px" onsubmit="submitOrder(event)">
+      <h2 style="font-size:17px;margin-bottom:4px">Individual zakaz berish</h2>
+      <p class="muted" style="font-size:13px;margin-bottom:16px">Kerakli mustaqil ish, kurs ishi yoki taqdimot mavzusini yuboring.</p>
+      <div class="field"><label class="lbl" for="oName">Ism va familiya</label><input class="inp" id="oName" required placeholder="Masalan: Abdulloh Fattoxov"></div>
+      <div class="field"><label class="lbl" for="oContact">Telegram username yoki telefon</label><input class="inp" id="oContact" required placeholder="@username yoki +998..."></div>
+      <div class="field"><label class="lbl" for="oTopic">Mavzu va talablar</label><textarea class="inp" id="oTopic" required placeholder="Fan nomi, sahifalar soni, til va topshirish muddati..."></textarea></div>
+      <button class="btn btn-primary" id="oBtn" type="submit"><i class="fa-solid fa-paper-plane"></i> Zakaz yuborish</button>
+    </form>
+  </section>
+</main>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+const SUPABASE_URL = 'https://ejnihdgcvwpcvlwunbyy.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_pzUUAM0lI2MY4yVD9065iQ_HefGh6eg';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
 const $ = id => document.getElementById(id);
-const ls = {
-  get(k, d = null) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-};
-function esc(s) {
-  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-// Xavfsiz mini-markdown (avval escape, keyin belgilash)
-function md(t) {
-  let h = esc(t);
-  h = h.replace(/```(\w*)\n?([\s\S]*?)```/g, (m, l, c) => `<pre class="code">${c}</pre>`);
-  h = h.replace(/`([^`\n]+)`/g, '<code>$1</code>');
-  h = h.replace(/^#{1,2} (.*)$/gm, '<h3>$1</h3>').replace(/^#{3,4} (.*)$/gm, '<h4>$1</h4>');
-  h = h.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
-  h = h.replace(/(^|\n)[-*] /g, '$1• ');
-  return h;
-}
-const STORE = [];                       // matnlarni inline-handlerlarga xavfsiz uzatish uchun
-const keep = t => STORE.push(String(t)) - 1;
-const fmt = n => Number(n || 0).toLocaleString('ru-RU').replace(/ /g, ' ');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n || 0).toLocaleString('ru-RU');
+const DAY = 864e5;
+const uid = (p='id') => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,8)}`;
+const dkey = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
 const dmy = t => { const d = new Date(t); return String(d.getDate()).padStart(2,'0') + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + d.getFullYear(); };
-const todayKey = () => new Date().toISOString().slice(0, 10);
+const ls = { get(k,d){ try{ const v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
 
-function toast(msg, type = 'info') {
-  let box = $('toasts');
-  if (!box) { box = document.createElement('div'); box.id = 'toasts'; document.body.appendChild(box); }
-  const el = document.createElement('div');
-  el.className = 'toast toast-' + type;
-  el.textContent = msg;
-  box.appendChild(el);
-  setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3800);
+const DEVICE_ID = (() => {
+  let id = ls.get('edu_dev_id', '');
+  if (!/^dev_[a-z0-9]{5,}$/i.test(id)) {
+    id = 'dev_' + Math.random().toString(36).slice(2, 12);
+    ls.set('edu_dev_id', id);
+  }
+  return id;
+})();
+$('devCode').textContent = DEVICE_ID;
+
+function toast(msg, type='') {
+  const el = document.createElement('div'); el.className = 'toast ' + type; el.textContent = msg;
+  $('toasts').appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3600);
 }
-function copyText(i) {
-  const t = STORE[i];
-  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
-    () => toast('Nusxa olindi', 'ok'),
-    () => { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); toast('Nusxa olindi', 'ok'); } catch (e) {} a.remove(); }
-  );
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0b0f1a' : '#f4f6fb';
 }
-function speakIdx(i, lang = 'uz-UZ') {
-  if (!('speechSynthesis' in window)) return toast("Brauzer ovozli o'qishni qo'llamaydi", 'warn');
-  const s = window.speechSynthesis;
-  if (s.speaking) { s.cancel(); return; }
-  const u = new SpeechSynthesisUtterance(STORE[i].replace(/[*#`]/g, ''));
-  u.lang = lang;
-  const v = s.getVoices();
-  if (v.length && !v.some(x => x.lang.toLowerCase().startsWith(lang.slice(0, 2)))) toast("Qurilmada bu til uchun ovoz topilmadi", 'warn');
-  s.speak(u);
+function toggleTheme() {
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(t); ls.set('edu_theme', t);
 }
-function printHTML(title, html) {
-  const f = document.createElement('iframe');
-  f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
-  document.body.appendChild(f);
-  const d = f.contentWindow.document;
-  d.open();
-  d.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Arial,sans-serif;font-size:12pt;line-height:1.5;color:#111;padding:24px}h3{margin:14px 0 4px;border-bottom:1px solid #ccc;padding-bottom:2px}</style></head><body>${html}</body></html>`);
-  d.close();
-  setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 2000); }, 300);
+applyTheme(ls.get('edu_theme', 'dark'));
+
+function modal(html) {
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  ov.innerHTML = `<div class="modal" role="dialog" aria-modal="true">${html}</div>`;
+  const close = () => { ov.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  ov.addEventListener('mousedown', e => { if (e.target === ov) close(); });
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(ov);
+  return { el: ov.firstChild, close };
 }
-function downloadDoc(title, bodyHtml) {
-  const html = '﻿<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>' + esc(title) +
-    '</title><style>body{font-family:"Times New Roman";font-size:14pt;line-height:1.5}h1{text-align:center;font-size:18pt}h2{font-size:15pt;margin-top:18pt}p{text-align:justify;text-indent:1.25cm;margin:0 0 6pt}</style></head><body>' + bodyHtml + '</body></html>';
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([html], { type: 'application/msword' }));
-  a.download = title.replace(/[^\p{L}\p{N} _-]/gu, '').slice(0, 60).trim() + '.doc';
-  document.body.appendChild(a); a.click(); a.remove();
+
+const S = { projects: {}, purchases: {}, settings: {}, cards: {} };
+let activeCat = 'Hammasi';
+
+function go(view) {
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + view));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.v === view));
+  if (view === 'purchases') renderPurchases();
+  if (view === 'ai') renderAiQuota();
 }
-// Rasmni kichraytirish (chek, AI uchun rasm) -> dataURL
-function compressImage(file, maxDim = 1000, q = 0.75) {
-  return new Promise((res, rej) => {
-    const r = new FileReader();
-    r.onerror = () => rej(new Error("Faylni o'qib bo'lmadi"));
-    r.onload = () => {
-      const img = new Image();
-      img.onerror = () => rej(new Error("Rasm formati noto'g'ri"));
-      img.onload = () => {
-        const k = Math.min(1, maxDim / Math.max(img.width, img.height));
-        const c = document.createElement('canvas');
-        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        res(c.toDataURL('image/jpeg', q));
-      };
-      img.src = r.result;
-    };
-    r.readAsDataURL(file);
+
+async function syncStudent() {
+  const [proj, pur, sets, cards] = await Promise.all([
+    sb.from('projects').select('*').eq('hidden', false),
+    sb.from('purchases').select('*').eq('device_id', DEVICE_ID).order('created_at', { ascending: false }),
+    sb.from('app_settings').select('*'),
+    sb.from('cards').select('*')
+  ]);
+  if (proj.error) throw proj.error;
+  if (pur.error) throw pur.error;
+  if (sets.error) throw sets.error;
+  if (cards.error) throw cards.error;
+
+  S.projects = Object.fromEntries((proj.data || []).map(r => [r.id, {
+    id: r.id, title: r.title, category: r.category, price: r.price, description: r.description,
+    demoUrl: r.demo_url, hasFile: r.has_file, fileName: r.file_name, fileSize: r.file_size, createdAt: r.created_at
+  }]));
+  S.purchases = Object.fromEntries((pur.data || []).map(r => [r.id, {
+    id: r.id, projectId: r.project_id, isAiPremium: r.is_ai_premium, paidAmount: r.paid_amount,
+    status: r.status, rejectReason: r.reject_reason, createdAt: r.created_at, expiresAt: r.expires_at
+  }]));
+  const obj = {}; (sets.data || []).forEach(r => { obj[r.key] = r.value; }); S.settings = obj;
+  S.cards = Object.fromEntries((cards.data || []).map(r => [r.id, r]));
+
+  const ann = S.settings.announcement;
+  $('annBox').classList.toggle('hidden', !ann);
+  if (ann) $('annText').textContent = ann;
+  $('maintBox').classList.toggle('hidden', !S.settings.maintenance);
+
+  const purArr = Object.values(S.purchases);
+  $('purCount').textContent = purArr.length;
+  $('purCount').classList.toggle('hidden', !purArr.length);
+
+  renderCatalog();
+  renderPurchases();
+  renderAiQuota();
+}
+
+function getApprovedProjectIds() {
+  const set = new Set();
+  Object.values(S.purchases).forEach(p => {
+    if (!p.isAiPremium && p.status === 'approved' && p.projectId) set.add(p.projectId);
   });
+  return set;
 }
-function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i += 7) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + s.length.toString(36); }
-function dataUrlParts(u) { const m = /^data:([^;]+);base64,(.*)$/.exec(u || ''); return m ? { mime: m[1], data: m[2] } : null; }
-
-/* ---------- AI yadro (Gemini) ----------
-   Barcha so'rovlar /api/ai (Vercel serverless) orqali o'tadi. API kalit serverda, brauzerga chiqmaydi. */
-const AI = { model: 'gemini-3.8-flash', fallback: ['gemini-3.5-flash-lite', 'gemini-2.5-flash'] };
-db.ref('settings/gemini_model').on('value', s => { if (s.val()) AI.model = String(s.val()).trim(); });
-
-async function aiRaw(model, payload) {
-  let r;
-  try { r = await fetch('/api/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model, ...payload }) }); }
-  catch (e) { throw new Error('Tarmoq xatosi. Internetni tekshiring.'); }
-  const d = await r.json().catch(() => ({}));
-  if (r.status === 404 || r.status === 405) return { status: 0, data: { error: { message: "AI xizmati hozircha mavjud emas (server sozlanmagan)." } } };
-  if (d?.error?.code === 'NO_SERVER_KEY') return { status: 0, data: { error: { message: "AI xizmati hali sozlanmagan. Admin bilan bog'laning." } } };
-  return { status: r.status, data: d };
+function getActiveProUntil() {
+  const now = Date.now();
+  return Object.values(S.purchases)
+    .filter(p => p.isAiPremium && p.status === 'approved' && (!p.expiresAt || p.expiresAt > now))
+    .reduce((m, p) => Math.max(m, p.expiresAt || 1e15), 0);
 }
-async function ai({ system, contents, prompt, json = false, temperature = 0.7 }) {
-  const payload = { contents: contents || [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature } };
-  if (system) payload.systemInstruction = { parts: [{ text: system }] };
-  if (json) payload.generationConfig.responseMimeType = 'application/json';
-  const models = [AI.model, ...AI.fallback.filter(m => m !== AI.model)];
-  let lastErr = '';
-  for (const m of models) {
-    let out;
-    try { out = await aiRaw(m, payload); } catch (e) { throw new Error('Tarmoq xatosi. Internetni tekshiring.'); }
-    const { status, data } = out;
-    if (data.error) {
-      lastErr = data.error.message || ('Xato ' + status);
-      if (status === 0) throw new Error(lastErr);
-      if (status === 404 || /not found|no longer available|not supported/i.test(lastErr)) continue; // keyingi model
-      if (status === 429) throw new Error("AI limiti (kvota) tugadi. Birozdan so'ng urinib ko'ring.");
-      if (status === 400 && /API key/i.test(lastErr)) throw new Error("AI xizmatida sozlama xatosi. Admin bilan bog'laning.");
-      throw new Error(lastErr);
-    }
-    const parts = data.candidates?.[0]?.content?.parts || [];
-    const text = parts.filter(p => p.text && !p.thought).map(p => p.text).join('');
-    if (!text) {
-      if (data.promptFeedback?.blockReason) throw new Error("So'rov xavfsizlik filtri tomonidan to'xtatildi.");
-      throw new Error("AI javob qaytarmadi. Qayta urinib ko'ring.");
-    }
-    return text;
-  }
-  throw new Error(lastErr || 'AI modeli topilmadi');
+
+function renderCatalog() {
+  const list = Object.values(S.projects).sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+  const cats = ['Hammasi', ...new Set(list.map(p => p.category).filter(Boolean))];
+  $('catChips').innerHTML = cats.map(c => `<button class="chip ${c === activeCat ? 'on' : ''}" onclick="activeCat='${esc(c)}';renderCatalog()">${esc(c)}</button>`).join('');
+
+  const q = ($('qProj').value || '').trim().toLowerCase();
+  const owned = getApprovedProjectIds();
+  const filtered = list.filter(p =>
+    (activeCat === 'Hammasi' || p.category === activeCat) &&
+    (`${p.title} ${p.description || ''} ${p.category || ''}`).toLowerCase().includes(q)
+  );
+
+  $('projGrid').innerHTML = filtered.length ? filtered.map(p => {
+    const isOwned = owned.has(p.id);
+    return `<div class="card pcard">
+      <div class="row between">
+        <span class="badge b-acc">${esc(p.category || 'Loyiha')}</span>
+        ${isOwned ? '<span class="badge b-ok"><i class="fa-solid fa-check"></i> Sotib olingan</span>' : ''}
+      </div>
+      <div style="font-weight:700;font-size:15.5px">${esc(p.title)}</div>
+      <div class="muted" style="font-size:13px;flex:1">${esc(p.description || 'Tavsif kiritilmagan.')}</div>
+      <div class="price">${fmt(p.price)} <small class="muted" style="font-size:12px;font-weight:600">UZS</small></div>
+      <div class="row wrap">
+        ${p.demoUrl ? `<a class="btn btn-ghost btn-sm" href="${esc(p.demoUrl)}" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i> Demo</a>` : ''}
+        ${isOwned
+          ? `<button class="btn btn-ok btn-sm grow" onclick="downloadProject('${p.id}')"><i class="fa-solid fa-download"></i> Yuklab olish</button>`
+          : `<button class="btn btn-primary btn-sm grow" onclick="openPayModal('${p.id}', false)"><i class="fa-solid fa-cart-shopping"></i> Sotib olish</button>`
+        }
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty" style="grid-column:1/-1"><i class="fa-regular fa-folder-open"></i>Loyihalar topilmadi</div>';
 }
-async function aiJSON(opts) {
-  const t = await ai({ ...opts, json: true });
-  try { return JSON.parse(t); } catch (e) {
-    const a = t.search(/[\[{]/), b = Math.max(t.lastIndexOf('}'), t.lastIndexOf(']'));
-    if (a >= 0 && b > a) { try { return JSON.parse(t.slice(a, b + 1)); } catch (e2) {} }
-    throw new Error("AI javobi tushunarsiz formatda keldi. Qayta urinib ko'ring.");
-  }
+
+async function downloadProject(projId) {
+  try {
+    const { data, error } = await sb.from('project_files').select('*').eq('project_id', projId).maybeSingle();
+    if (error) throw error;
+    if (!data) return toast('Fayl topilmadi', 'err');
+    if (data.url) { window.open(data.url, '_blank', 'noopener'); return; }
+    if (data.data) {
+      const a = document.createElement('a');
+      a.href = data.data;
+      a.download = data.name || 'loyiha';
+      a.click();
+      return;
+    }
+    toast('Fayl hali biriktirilmagan', 'warn');
+  } catch (e) { toast('Xato: ' + e.message, 'err'); }
 }
-const SYS_BASE = "Sen EduProjects platformasining AI yordamchisisan (muallif: Fattoxov Abdulloh). Foydalanuvchi o'zbek tilida yozsa, o'zbek (lotin) tilida javob ber; boshqa tilda yozsa, o'sha tilda. Aniq, tuzilgan, xatosiz yoz. Bilmagan narsangni to'qima; manba, statistika yoki iqtibosni o'ylab topma.";
 
+function openPayModal(projId, isAiPremium) {
+  if (S.settings.maintenance) return toast("Texnik ishlar sabab to'lov vaqtincha yopiq", 'warn');
+  const proj = projId ? S.projects[projId] : null;
+  const price = isAiPremium ? Number(S.settings.ai_price || 25000) : Number(proj?.price || 0);
+  const title = isAiPremium ? '👑 AI PRO obuna (30 kun)' : (proj?.title || 'Loyiha');
+  const cards = Object.values(S.cards);
 
-    /* ======================= SOZLAMALAR ======================= */
-    let FREE_LIMIT = 5;
-    db.ref('settings/free_limit').on('value', s => { if (s.val() !== null) FREE_LIMIT = Number(s.val()); updateQuota(); });
-    let aiSubscriptionPrice = 25000;
-    db.ref('settings/ai_price').on('value', s => { if (s.val()) aiSubscriptionPrice = Number(s.val()); });
-    let MAINT = false, BOT = '';
-    db.ref('settings/maintenance').on('value', s => { MAINT = !!s.val(); $('maintBanner').classList.toggle('hidden', !MAINT); });
-    db.ref('settings/announcement').on('value', s => { const v = s.val(); $('annText').textContent = v || ''; $('annBanner').classList.toggle('hidden', !v); });
-    db.ref('settings/bot_username').on('value', s => { BOT = (s.val() || '').replace(/^@/, ''); updateTg(); });
-    function updateTg() {
-      const a = $('tgLink'); if (!a) return;
-      a.classList.toggle('hidden', !BOT); $('tgHint').classList.toggle('hidden', !BOT);
-      if (BOT) a.href = `https://t.me/${BOT}?start=${getDeviceId()}`;
-    }
-    window.addEventListener('online', () => $('netBanner').classList.add('hidden'));
-    window.addEventListener('offline', () => $('netBanner').classList.remove('hidden'));
-    if (!navigator.onLine) $('netBanner').classList.remove('hidden');
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeCabinet(); if (!$('fullscreenModal').classList.contains('hidden')) closeFullscreenTool(); } });
-    let adminCards = [];
-    db.ref('settings/cards').on('value', s => { const d = s.val(); adminCards = d ? Object.keys(d).map(k => ({ id: k, ...d[k] })) : []; });
+  const m = modal(`
+    <h3>To'lov yuborish</h3>
+    <div class="muted" style="font-size:13px;margin-bottom:14px">${esc(title)} · <b>${fmt(price)} UZS</b></div>
+    <div style="margin-bottom:14px">
+      ${cards.length ? cards.map(c => `<div class="card-box">
+        <div><div class="mono" style="font-weight:700">${esc(c.number)}</div><div class="muted" style="font-size:12px">${esc(c.holder)} · ${esc(c.bank || '')}</div></div>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="navigator.clipboard?.writeText('${esc(c.number)}');toast('Karta nusxalandi','ok')"><i class="fa-regular fa-copy"></i></button>
+      </div>`).join('') : '<div class="muted" style="font-size:13px">Karta ma\'lumotlari hali kiritilmagan.</div>'}
+    </div>
+    <form id="payForm">
+      <div class="field"><label class="lbl">Ism va familiya</label><input class="inp" id="pName" required placeholder="Ismingiz"></div>
+      <div class="field"><label class="lbl">Telegram (@username) yoki telefon</label><input class="inp" id="pContact" required placeholder="@username"></div>
+      <div class="field"><label class="lbl">To'langan summa (UZS)</label><input class="inp" id="pAmount" type="number" required value="${price}"></div>
+      <div class="field"><label class="lbl">Chek rasmi</label>
+        <div class="drop"><i class="fa-solid fa-cloud-arrow-up" style="font-size:20px;color:var(--accent)"></i><div id="pFileLbl" style="margin-top:6px;font-size:12.5px;font-weight:600">Rasm tanlang</div><input type="file" id="pFile" accept="image/*" required></div>
+      </div>
+      <div class="row" style="justify-content:flex-end;margin-top:16px">
+        <button class="btn btn-ghost" type="button" id="pCancel">Bekor qilish</button>
+        <button class="btn btn-ok" type="submit" id="pSubmit"><i class="fa-solid fa-check"></i> Yuborish</button>
+      </div>
+    </form>
+  `);
 
-    /* ---- Tema ---- */
-    function applyTheme(t) {
-      const h = document.documentElement; h.classList.remove('dark', 'light'); h.classList.add(t);
-      $('themeIcon').className = t === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
-    }
-    function toggleTheme() { const t = document.documentElement.classList.contains('dark') ? 'light' : 'dark'; applyTheme(t); ls.set('theme', t); }
-    applyTheme(ls.get('theme', 'dark'));
+  let fileData = null, fileHash = '';
+  m.el.querySelector('#pCancel').onclick = m.close;
+  m.el.querySelector('#pFile').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const buf = await f.arrayBuffer();
+    const digest = await crypto.subtle.digest('SHA-256', buf);
+    fileHash = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2,'0')).join('');
+    fileData = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
+    m.el.querySelector('#pFileLbl').textContent = f.name;
+  };
 
-    /* ---- Qurilma identifikatori ---- */
-    function getDeviceId() {
-      let id = ls.get('app_device_id');
-      if (!id) { id = 'dev_' + Math.random().toString(36).substring(2, 11); ls.set('app_device_id', id); }
-      return id;
-    }
-    function restoreDevice() {
-      const c = $('restoreCode').value.trim();
-      if (!/^dev_[a-z0-9]{5,}$/i.test(c)) return toast("Kod noto'g'ri", 'err');
-      ls.set('app_device_id', c); toast('Tiklandi', 'ok'); listenPurchases(); $('devCode').textContent = c;
-    }
-
-    /* ---- Xaridlar (faqat o'zimnikini yuklaymiz) ---- */
-    let allProjects = [], allPurchases = [], purchasesRef = null;
-    function listenPurchases() {
-      if (purchasesRef) purchasesRef.off();
-      purchasesRef = db.ref('purchases').orderByChild('deviceId').equalTo(getDeviceId());
-      purchasesRef.on('value', s => {
-        const d = s.val();
-        allPurchases = d ? Object.keys(d).map(k => ({ id: k, ...d[k] })) : [];
-        renderProjects(); renderCabinet(); updateQuota();
+  m.el.querySelector('#payForm').onsubmit = async e => {
+    e.preventDefault();
+    if (!fileData) return toast('Chek rasmini tanlang', 'err');
+    const btn = m.el.querySelector('#pSubmit'); btn.disabled = true;
+    try {
+      const id = uid('pur'), now = Date.now();
+      const { error: pErr } = await sb.from('purchases').insert({
+        id, device_id: DEVICE_ID,
+        student_name: m.el.querySelector('#pName').value.trim(),
+        student_contact: m.el.querySelector('#pContact').value.trim(),
+        project_id: isAiPremium ? null : projId,
+        is_ai_premium: isAiPremium,
+        manual: false,
+        paid_amount: Number(m.el.querySelector('#pAmount').value),
+        status: 'pending',
+        receipt_hash: fileHash,
+        created_at: now
       });
-    }
-    listenPurchases();
-    function isPro() {
-      const now = Date.now();
-      return allPurchases.some(p => p.isAiPremium && p.status === 'approved' && (!p.expiresAt || p.expiresAt > now));
-    }
-    function proUntil() {
-      const l = allPurchases.filter(p => p.isAiPremium && p.status === 'approved' && p.expiresAt).map(p => p.expiresAt);
-      return l.length ? Math.max(...l) : 0;
-    }
-    function purchaseFor(projectId) {
-      const rank = { approved: 3, pending: 2, revoked: 1 };
-      return allPurchases.filter(p => p.projectId === projectId).sort((a, b) => (rank[b.status] || 0) - (rank[a.status] || 0))[0];
-    }
+      if (pErr) throw pErr;
+      const { error: rErr } = await sb.from('receipts').insert({ purchase_id: id, data: fileData });
+      if (rErr) throw rErr;
+      toast("To'lov yuborildi! Admin tasdiqlashini kuting.", 'ok');
+      m.close();
+      await syncStudent();
+      go('purchases');
+    } catch (err) { toast('Xato: ' + err.message, 'err'); btn.disabled = false; }
+  };
+}
 
-    /* ---- AI limit ---- */
-    const usedToday = () => Number(ls.get('ai_used_' + todayKey(), 0));
-    function canUseAI() {
-      if (MAINT) { toast('Texnik ishlar olib borilmoqda. Keyinroq urinib ko\'ring.', 'warn'); return false; }
-      if (isPro() || usedToday() < FREE_LIMIT) return true;
-      toast(`Kunlik bepul limit (${FREE_LIMIT}) tugadi. PRO obuna cheksiz.`, 'warn'); openCabinet(); return false;
-    }
-    function noteUse(tool) {
-      ls.set('ai_used_' + todayKey(), usedToday() + 1);
-      db.ref('ai_stats/' + todayKey() + '/' + tool).transaction(n => (n || 0) + 1);
-      updateQuota();
-    }
-    function updateQuota() {
-      const pro = isPro();
-      const left = Math.max(0, FREE_LIMIT - usedToday());
-      $('quotaBadge').textContent = pro ? '👑 PRO' : `AI: ${left}/${FREE_LIMIT}`;
-      $('toolQuota').textContent = pro ? '👑 Cheksiz' : `Bugun qoldi: ${left}`;
-      $('quotaLine').textContent = pro ? 'AI so‘rovlar cheksiz' : `Bugungi bepul AI so‘rovlar: ${left} / ${FREE_LIMIT}`;
-      const b = $('aiStatusBadge');
-      if (pro) { const u = proUntil(); b.innerHTML = `Status: <b class="text-amber-400">👑 AI PRO faol</b>${u ? ' · ' + dmy(u) + ' gacha' : ''}`; }
-      else b.textContent = 'Status: Oddiy foydalanuvchi';
-    }
-    function requirePro() {
-      if (isPro()) return true;
-      toast('Bu PRO xizmat. AI PRO obuna sotib oling.', 'warn'); openCabinet(); return false;
-    }
-    // Umumiy: AI chaqiruvi + limit + xato ko'rsatish
-    async function useAI(tool, opts) {
-      if (!canUseAI()) throw new Error('limit');
-      const r = opts.json ? await aiJSON(opts) : await ai(opts);
-      noteUse(tool);
-      return r;
-    }
-    const errBox = e => `<div class="panel" style="border-color:#7f1d1d;color:#fca5a5">⚠️ ${esc(e.message)}</div>`;
-    const loadingBox = t => `<div class="panel"><span class="dots"><span></span><span></span><span></span></span> ${esc(t)}</div>`;
+function renderPurchases() {
+  const arr = Object.values(S.purchases).sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+  const map = { pending: ['b-warn','Kutilmoqda'], approved: ['b-ok','Tasdiqlangan'], revoked: ['b-bad','Rad etilgan'] };
+  $('purList').innerHTML = arr.length ? arr.map(p => {
+    const st = map[p.status] || ['b-mut', p.status];
+    const title = p.isAiPremium ? '👑 AI PRO obuna' : (S.projects[p.projectId]?.title || 'Loyiha');
+    return `<div class="card">
+      <div class="row between wrap">
+        <div><b>${esc(title)}</b><div class="muted" style="font-size:12.5px">${fmt(p.paidAmount)} UZS · ${dmy(p.createdAt)}</div></div>
+        <span class="badge ${st[0]}">${st[1]}</span>
+      </div>
+      ${p.status === 'revoked' && p.rejectReason ? `<div class="muted" style="color:var(--bad);font-size:12.5px;margin-top:8px">Sabab: ${esc(p.rejectReason)}</div>` : ''}
+      ${!p.isAiPremium && p.status === 'approved' ? `<div style="margin-top:10px"><button class="btn btn-ok btn-sm" onclick="downloadProject('${p.projectId}')"><i class="fa-solid fa-download"></i> Faylni yuklash</button></div>` : ''}
+      ${p.isAiPremium && p.status === 'approved' && p.expiresAt ? `<div class="muted" style="font-size:12.5px;margin-top:8px">PRO amal qilish muddati: ${dmy(p.expiresAt)}</div>` : ''}
+    </div>`;
+  }).join('') : '<div class="empty"><i class="fa-regular fa-bag-shopping"></i>Hozircha xaridlar yo\'q</div>';
+}
 
-    /* ======================= ASBOBLAR ======================= */
-    const TOOLS = [
-      { id: 'ai', icon: 'brain', t: 'AI Super Agent', d: 'Matn, rasm va ovozli yordam', c: 'indigo' },
-      { id: 'writer', icon: 'file-pen', t: 'Referat / Ilmiy ish', d: "Bo'lim-bo'lim, Word'ga", c: 'emerald', pro: 1 },
-      { id: 'summary', icon: 'book-open', t: 'AI Konspekt', d: 'Konspekt, flesh-karta', c: 'sky' },
-      { id: 'quiz', icon: 'list-check', t: 'Test Markazi', d: 'Tahlilli interaktiv test', c: 'amber' },
-      { id: 'plagiarism', icon: 'magnifying-glass-chart', t: 'Plagiat & AI Tahlil', d: 'Matn sifati va xavf', c: 'orange' },
-      { id: 'cv', icon: 'id-card', t: 'AI Rezyume', d: 'PDF/chop etish bilan', c: 'blue' },
-      { id: 'planner', icon: 'calendar-check', t: "O'qish rejasi", d: 'Imtihongacha kunma-kun', c: 'teal' },
-      { id: 'forum', icon: 'comments', t: 'Ilmiy Forum', d: '@ai bilan jonli muloqot', c: 'pink' }
-    ];
-    $('toolsGrid').innerHTML = TOOLS.map(x => `
-      <div onclick="openFullscreenTool('${x.id}')" class="tool-card glass-card p-4 rounded-2xl cursor-pointer space-y-2 relative">
-        ${x.pro ? '<span class="absolute top-3 right-3 bg-emerald-500/20 text-emerald-400 text-[9px] font-bold px-1.5 py-0.5 rounded">PRO</span>' : ''}
-        <div class="w-9 h-9 rounded-xl bg-${x.c}-600/20 text-${x.c}-400 flex items-center justify-center text-base"><i class="fa-solid fa-${x.icon}"></i></div>
-        <div class="text-xs font-bold dark:text-white text-slate-800">${x.t}</div>
-        <p class="text-[10px] text-slate-400">${x.d}</p>
-      </div>`).join('');
+function renderAiQuota() {
+  const proUntil = getActiveProUntil();
+  if (proUntil) {
+    $('aiQuota').innerHTML = `<span class="badge b-ok">👑 AI PRO faol</span> ${proUntil > 1e14 ? 'Cheksiz' : dmy(proUntil) + ' gacha'}`;
+    return;
+  }
+  const freeLimit = Number(S.settings.free_limit ?? 5);
+  const k = 'ai_used_' + dkey(Date.now());
+  const used = Number(ls.get(k, 0));
+  $('aiQuota').textContent = `Bugungi bepul limit: ${Math.max(0, freeLimit - used)} / ${freeLimit} ta so'rov qoldi`;
+}
 
-    function openFullscreenTool(id) {
-      document.querySelectorAll('.tool-view').forEach(v => v.classList.add('hidden'));
-      $('tool-view-' + id).classList.remove('hidden');
-      $('modalTitle').textContent = TOOLS.find(t => t.id === id).t;
-      $('fullscreenModal').classList.remove('hidden');
-      updateQuota();
-      if (id === 'forum') { $('forumAuthor').value = ls.get('forum_name', ''); scrollForum(); }
-    }
-    function closeFullscreenTool() { $('fullscreenModal').classList.add('hidden'); window.speechSynthesis && speechSynthesis.cancel(); }
+async function trackAiStat(tool) {
+  const dayKey = dkey(Date.now());
+  try {
+    const { data } = await sb.from('ai_stats').select('tools').eq('day_key', dayKey).maybeSingle();
+    const tools = Object.assign({}, data?.tools || {});
+    tools[tool] = Number(tools[tool] || 0) + 1;
+    await sb.from('ai_stats').upsert({ day_key: dayKey, tools });
+  } catch (e) {}
+}
 
-    function startVoiceInput(target) {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return toast("Ovozli kiritish bu brauzerda yo'q (Chrome'dan foydalaning)", 'warn');
-      const r = new SR(); r.lang = 'uz-UZ';
-      r.onstart = () => toast('🎤 Gapiring...');
-      r.onerror = () => toast("Ovoz aniqlanmadi", 'err');
-      r.onresult = e => { $(target).value = e.results[0][0].transcript; };
-      r.start();
-    }
-    function loadTxt(inp, target) {
-      const f = inp.files[0]; if (!f) return;
-      if (f.size > 400000) return toast('Fayl katta (maks 400 KB)', 'err');
-      const r = new FileReader(); r.onload = () => { $(target).value = r.result; }; r.readAsText(f);
-    }
+async function sendAi(e) {
+  e.preventDefault();
+  if (S.settings.maintenance) return toast("Texnik ishlar sabab AI vaqtincha yopiq", 'warn');
+  const prompt = $('aiInput').value.trim(); if (!prompt) return;
+  const tool = $('aiTool').value;
+  const proUntil = getActiveProUntil();
+  const freeLimit = Number(S.settings.free_limit ?? 5);
+  const k = 'ai_used_' + dkey(Date.now());
+  const used = Number(ls.get(k, 0));
+  if (!proUntil && used >= freeLimit) {
+    toast("Bugungi bepul limit tugadi. AI PRO obuna oling.", 'warn');
+    return openPayModal(null, true);
+  }
 
-    /* ======================= 1. AI SUPER AGENT ======================= */
-    let aiHistory = [], aiImage = null, aiBusy = false;
-    const MODES = {
-      universal: "Universal akademik yordamchi bo'l: tushuntir, yoz, tahlil qil.",
-      math: "Matematika/fizika yechuvchisan. Har doim QADAMMA-QADAM yech: berilgan, formula, hisob, javob. Oxirida javobni tekshir. Formulalarni oddiy matn ko'rinishida yoz.",
-      code: "Dasturlash ustozisan. Kodni ```til bloklarida ber, qisqa izoh qo'sh, xatolarni sababi bilan tushuntir, eng yaxshi amaliyotni ko'rsat.",
-      teacher: "Murakkab narsani 15 yoshli o'quvchiga tushuntirgandek, oddiy misol va o'xshatishlar bilan tushuntir. Oxirida 2 ta tekshiruvchi savol ber.",
-      translate: "Tarjimonsan. Matnni o'zbek, rus va ingliz tillari orasida tarjima qil (foydalanuvchi aytmasa, o'zbek bo'lmagan matnni o'zbekchaga, o'zbekchani inglizchaga). Faqat tarjima va kerak bo'lsa qisqa izoh.",
-      exam: "Imtihon tayyorlovchisan: mavzuni qisqa tushuntir, keyin foydalanuvchiga bittadan savol ber, javobini baholab, xatosini tushuntir."
-    };
-    function aiSystem() { return SYS_BASE + ' ' + MODES[$('aiMode').value] + ` Fan yo'nalishi: ${$('aiSubject').value}.`; }
-    async function attachAiImage(inp) {
-      const f = inp.files[0]; if (!f) return;
-      try { aiImage = await compressImage(f, 1024, 0.8); $('aiImgThumb').src = aiImage; $('aiImgPrev').classList.remove('hidden'); } catch (e) { toast(e.message, 'err'); }
-      inp.value = '';
-    }
-    function clearAiImage() { aiImage = null; $('aiImgPrev').classList.add('hidden'); }
-    function newAiChat() { aiHistory = []; $('aiChatBox').innerHTML = '<div class="bubble-ai">🤖 Yangi suhbat boshlandi.</div>'; }
-    function addBubble(html, cls) {
-      const box = $('aiChatBox'); const d = document.createElement('div'); d.className = cls; d.innerHTML = html;
-      box.appendChild(d); box.scrollTop = box.scrollHeight; return d;
-    }
-    async function sendAiMessage() {
-      if (aiBusy) return;
-      const text = $('aiPrompt').value.trim();
-      if (!text && !aiImage) return;
-      if (!canUseAI()) return;
-      aiBusy = true; $('aiSendBtn').disabled = true;
-      const parts = [{ text: text || 'Rasmdagi masalani yech / tushuntir.' }];
-      if (aiImage) { const p = dataUrlParts(aiImage); parts.push({ inlineData: { mimeType: p.mime, data: p.data } }); }
-      addBubble((aiImage ? '🖼️ ' : '') + esc(text), 'bubble-user');
-      aiHistory.push({ role: 'user', parts });
-      $('aiPrompt').value = ''; clearAiImage();
-      const typing = addBubble('<span class="dots"><span></span><span></span><span></span></span>', 'bubble-ai');
-      try {
-        const h = aiHistory.slice(-14);
-        const contents = h.map((c, i) => i === h.length - 1 ? c : { role: c.role, parts: c.parts.filter(p => p.text) });
-        const reply = await ai({ system: aiSystem(), contents, temperature: $('aiMode').value === 'math' ? 0.2 : 0.7 });
-        aiHistory.push({ role: 'model', parts: [{ text: reply }] });
-        noteUse('chat');
-        const k = keep(reply);
-        typing.innerHTML = `<div class="md">${md(reply)}</div><div class="mt-2 flex gap-2"><button class="tbtn" onclick="speakIdx(${k})"><i class="fa-solid fa-volume-high"></i> Tinglash</button><button class="tbtn" onclick="copyText(${k})"><i class="fa-regular fa-copy"></i> Nusxa</button></div>`;
-      } catch (e) {
-        aiHistory.pop();
-        typing.innerHTML = '⚠️ ' + esc(e.message);
-      }
-      $('aiChatBox').scrollTop = $('aiChatBox').scrollHeight;
-      aiBusy = false; $('aiSendBtn').disabled = false;
-    }
+  const box = $('chatBox');
+  box.innerHTML += `<div class="msg u">${esc(prompt)}</div>`;
+  $('aiInput').value = '';
+  const btn = $('aiBtn'); btn.disabled = true;
+  const loading = document.createElement('div'); loading.className = 'msg a'; loading.innerHTML = '<span class="spin"></span> Javob tayyorlanmoqda...';
+  box.appendChild(loading); box.scrollTop = box.scrollHeight;
 
-    /* ======================= 2. REFERAT YOZUVCHI (PRO) ======================= */
-    let writerAbort = false;
-    const LEN = { s: { n: 5, w: 180 }, m: { n: 7, w: 320 }, l: { n: 9, w: 480 } };
-    const TYPES = { referat: 'referat', mustaqil: 'mustaqil ish', kurs: 'kurs ishi', slayd: 'taqdimot (slaydlar) rejasi', tezis: 'ilmiy tezis' };
-    async function runWriter() {
-      if (!requirePro()) return;
-      const topic = $('writerTopic').value.trim(); if (!topic) return toast('Mavzu kiriting', 'warn');
-      const type = $('writerType').value, L = LEN[$('writerLen').value], lang = $('writerLang').value, notes = $('writerNotes').value.trim();
-      const isSlide = type === 'slayd';
-      writerAbort = false;
-      $('writerBtn').disabled = true; $('writerStop').classList.remove('hidden'); $('writerProg').classList.remove('hidden');
-      $('writerOutput').classList.remove('hidden'); $('writerOutput').innerHTML = ''; $('writerActions').classList.add('hidden');
-      const prog = (p, t) => { $('writerBar').style.width = p + '%'; $('writerProgTxt').textContent = t; };
-      try {
-        prog(5, 'Reja tuzilmoqda...');
-        const plan = await aiJSON({
-          system: SYS_BASE,
-          prompt: `Mavzu: "${topic}". Turi: ${TYPES[type]}. Til: ${lang}. ${notes ? 'Talab: ' + notes + '.' : ''}\n${isSlide ? L.n + 2 : L.n} ta ${isSlide ? 'slayd' : "bo'lim"} sarlavhasini mantiqiy ketma-ketlikda JSON massiv (faqat satrlar) qilib qaytar. ${isSlide ? '' : "Birinchisi Kirish, oxirgi ikkitasi Xulosa va Foydalanilgan adabiyotlar bo'lsin."}`,
-          temperature: 0.4
-        });
-        if (!Array.isArray(plan) || !plan.length) throw new Error('Reja tuzilmadi');
-        const sections = plan.map(String).slice(0, 14);
-        noteUse('writer');
-        const out = []; let ctx = '';
-        for (let i = 0; i < sections.length; i++) {
-          if (writerAbort) break;
-          prog(Math.round(10 + 88 * i / sections.length), `${i + 1}/${sections.length}: ${sections[i]}`);
-          const isRef = /adabiyot|literature|литератур|manba/i.test(sections[i]);
-          const p = isSlide
-            ? `"${topic}" taqdimotining ${i + 1}-slaydi: "${sections[i]}". 3-5 ta qisqa punkt (har biri "- " bilan) va oxirida "Spiker izohi:" bilan 2 jumla yoz. Til: ${lang}.`
-            : isRef
-              ? `"${topic}" ${TYPES[type]}i uchun "${sections[i]}" bo'limini yoz: 6-8 ta adabiyot yo'nalishi/mashhur darslik va rasmiy manbalar. MUHIM: aniq mavjudligiga ishonchsiz kitob, muallif, yil yoki havolani O'YLAB TOPMA — noaniq bo'lsa umumiy yo'nalish (masalan "Ushbu fan bo'yicha O'zbekiston universitetlari darsliklari") yoz va oxirida "Ro'yxatni kutubxona/Google Scholar orqali tekshiring" deb yoz. Til: ${lang}.`
-              : `"${topic}" bo'yicha ${TYPES[type]}ning "${sections[i]}" bo'limini taxminan ${L.w} so'z bilan yoz. Til: ${lang}. ${notes ? 'Talab: ' + notes + '.' : ''} Akademik uslub, aniq faktlar; to'qima statistika va iqtibos yozma. Sarlavha yozma, faqat matn. ${ctx ? 'Oldingi bo\'limlar qisqacha: ' + ctx : ''}`;
-          const txt = await ai({ system: SYS_BASE, prompt: p, temperature: 0.6 });
-          out.push({ h: sections[i], t: txt.trim() });
-          ctx = (ctx + ' ' + sections[i] + ': ' + txt.slice(0, 120)).slice(-600);
-          $('writerOutput').innerHTML = out.map(s => `<h3>${esc(s.h)}</h3>${md(s.t)}`).join('\n');
-        }
-        prog(100, writerAbort ? "To'xtatildi (yozilgan qismi saqlandi)" : 'Tayyor ✅');
-        const full = `# ${topic}\n\n` + out.map(s => `## ${s.h}\n${s.t}`).join('\n\n');
-        const k = keep(full);
-        const docHtml = `<h1>${esc(topic)}</h1>` + out.map(s => `<h2>${esc(s.h)}</h2>` + s.t.split(/\n{1,}/).filter(x => x.trim()).map(x => `<p>${esc(x.replace(/\*\*/g, ''))}</p>`).join('')).join('');
-        const dk = keep(docHtml), tk = keep(topic);
-        $('writerActions').innerHTML = `<button class="tbtn" onclick="downloadDoc(STORE[${tk}],STORE[${dk}])"><i class="fa-solid fa-file-word"></i> Word (.doc)</button><button class="tbtn" onclick="copyText(${k})"><i class="fa-regular fa-copy"></i> Nusxa</button><button class="tbtn" onclick="speakIdx(${k})"><i class="fa-solid fa-volume-high"></i> Tinglash</button><div class="text-[10px] text-amber-400 w-full">⚠️ AI matnini o'qib chiqing, faktlar va adabiyotlarni tekshiring, o'z so'zlaringiz bilan boyiting.</div>`;
-        $('writerActions').classList.remove('hidden');
-      } catch (e) { $('writerOutput').innerHTML += errBox(e); }
-      $('writerBtn').disabled = false; $('writerStop').classList.add('hidden');
-    }
-
-    /* ======================= 3. KONSPEKT ======================= */
-    async function runSummary() {
-      const text = $('sumText').value.trim();
-      if (text.length < 80) return toast('Matn juda qisqa', 'warn');
-      const mode = $('sumMode').value, out = $('sumOut');
-      out.innerHTML = loadingBox('Tayyorlanmoqda...');
-      try {
-        const src = text.slice(0, 14000);
-        if (mode === 'cards') {
-          const cards = await useAI('summary', { system: SYS_BASE, prompt: `Quyidagi matndan 8-12 ta flesh-karta tuz. JSON massiv: [{"front":"savol yoki atama","back":"qisqa javob"}]. Til matn tiliga mos.\n\nMATN:\n${src}`, json: true, temperature: 0.3 });
-          out.innerHTML = '<div class="text-[11px] text-slate-400">Kartani bosib aylantiring 👆</div>' + (cards || []).map(c => `<div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in"><div class="face front">${esc(c.front)}</div><div class="face back">${esc(c.back)}</div></div></div>`).join('');
-          return;
-        }
-        const ins = { konspekt: "Matndan tuzilgan KONSPEKT tuz: sarlavhalar, punktlar, asosiy atamalar ta'rifi bilan, oxirida 'Eslab qolish uchun' qismi.", tezis: "Matnning mohiyatini aynan 5 jumlada yoz.", savol: "Matn bo'yicha o'zini tekshirish uchun 10 ta savol va har biriga qisqa javob yoz (Savol/Javob formatida)." }[mode];
-        const r = await useAI('summary', { system: SYS_BASE, prompt: `${ins}\n\nMATN:\n${src}`, temperature: 0.3 });
-        const k = keep(r);
-        out.innerHTML = `<div class="panel md">${md(r)}</div><div class="flex gap-2"><button class="tbtn" onclick="copyText(${k})">Nusxa</button><button class="tbtn" onclick="speakIdx(${k})">Tinglash</button></div>`;
-      } catch (e) { if (e.message !== 'limit') out.innerHTML = errBox(e); else out.innerHTML = ''; }
-    }
-
-    /* ======================= 4. TEST MARKAZI ======================= */
-    let quiz = null;
-    async function startQuiz() {
-      const subj = $('quizSubject').value.trim(); if (!subj) return toast('Fan/mavzu kiriting', 'warn');
-      const box = $('quizContainer'); box.innerHTML = loadingBox('Test tuzilmoqda...');
-      try {
-        const n = $('quizCount').value, lvl = $('quizLevel').value;
-        const data = await useAI('quiz', {
-          system: SYS_BASE,
-          prompt: `"${subj}" bo'yicha ${lvl} darajadagi ${n} ta test savoli tuz (o'zbek tilida). Har savolda 4 variant, aynan bitta to'g'ri javob. JSON: {"questions":[{"q":"...","options":["A","B","C","D"],"answer":0,"explanation":"nega shu javob to'g'ri (1-2 jumla)"}]}. "answer" — to'g'ri variant indeksi (0-3), to'g'ri javoblar turli o'rinlarda bo'lsin. Faqat aniq, bahssiz faktlar.`,
-          json: true, temperature: 0.5
-        });
-        const qs = (data.questions || data).filter(q => q && Array.isArray(q.options) && q.options.length >= 2 && Number.isInteger(q.answer));
-        if (!qs.length) throw new Error('Savollar yaratilmadi');
-        quiz = { qs, i: 0, score: 0, subj, wrong: [] };
-        renderQuiz();
-      } catch (e) { box.innerHTML = e.message === 'limit' ? '' : errBox(e); }
-    }
-    function renderQuiz() {
-      const box = $('quizContainer'), q = quiz.qs[quiz.i];
-      if (!q) {
-        const pct = Math.round(100 * quiz.score / quiz.qs.length);
-        const key = 'quiz_best_' + quiz.subj.toLowerCase(); const best = Math.max(pct, Number(ls.get(key, 0))); ls.set(key, best);
-        box.innerHTML = `<div class="panel text-center space-y-2"><div class="text-3xl">${pct >= 80 ? '🏆' : pct >= 50 ? '👍' : '📚'}</div><div class="text-lg font-extrabold">${quiz.score} / ${quiz.qs.length} (${pct}%)</div><div class="text-[11px] text-slate-400">Shu mavzudagi eng yaxshi natijangiz: ${best}%</div>
-          <div class="flex gap-2 justify-center"><button class="tbtn" onclick="quiz.i=0;quiz.score=0;renderQuiz()">Qayta yechish</button>${quiz.wrong.length ? '<button class="tbtn" onclick="retryWrong()">Xatolar ustida ishlash</button>' : ''}</div></div>`;
-        return;
-      }
-      box.innerHTML = `<div class="bar"><i class="bg-amber-500" style="width:${100 * quiz.i / quiz.qs.length}%"></i></div>
-        <div class="panel space-y-2"><div class="text-[10px] text-slate-400">Savol ${quiz.i + 1}/${quiz.qs.length}</div><div class="font-bold text-sm">${esc(q.q)}</div>
-        ${q.options.map((o, j) => `<button id="qo${j}" onclick="answerQuiz(${j})" class="inp text-left" style="text-align:left">${'ABCD'[j]}. ${esc(o)}</button>`).join('')}
-        <div id="qexp" class="hidden text-[11px]"></div></div>`;
-    }
-    function answerQuiz(j) {
-      const q = quiz.qs[quiz.i]; if (quiz.locked) return; quiz.locked = true;
-      q.options.forEach((_, x) => { const b = $('qo' + x); if (x === q.answer) b.style.cssText += ';background:#065f46;border-color:#10b981;color:#fff'; else if (x === j) b.style.cssText += ';background:#7f1d1d;border-color:#ef4444;color:#fff'; });
-      if (j === q.answer) quiz.score++; else quiz.wrong.push(q);
-      const e = $('qexp'); e.classList.remove('hidden');
-      e.innerHTML = `<div class="${j === q.answer ? 'text-emerald-400' : 'text-rose-400'} font-bold">${j === q.answer ? "✅ To'g'ri!" : "❌ Noto'g'ri"}</div><div>${esc(q.explanation || '')}</div><button class="tbtn mt-2" onclick="quiz.locked=false;quiz.i++;renderQuiz()">${quiz.i + 1 < quiz.qs.length ? 'Keyingisi →' : 'Natija'}</button>`;
-    }
-    function retryWrong() { quiz = { ...quiz, qs: quiz.wrong, i: 0, score: 0, wrong: [], locked: false }; renderQuiz(); }
-
-    /* ======================= 5. PLAGIAT / AI TAHLIL ======================= */
-    function textStats(t) {
-      const words = t.toLowerCase().match(/[\p{L}\p{N}'ʻ’]+/gu) || [];
-      const sents = t.split(/(?<=[.!?])\s+/).filter(s => s.trim());
-      const lens = sents.map(s => (s.match(/[\p{L}\p{N}]+/gu) || []).length);
-      const mean = lens.reduce((a, b) => a + b, 0) / (lens.length || 1);
-      const sd = Math.sqrt(lens.reduce((a, b) => a + (b - mean) ** 2, 0) / (lens.length || 1));
-      const g = {}; let rep = 0;
-      for (let i = 0; i < words.length - 3; i++) { const k = words.slice(i, i + 4).join(' '); g[k] = (g[k] || 0) + 1; }
-      for (const k in g) if (g[k] > 1) rep += g[k] - 1;
-      return { words: words.length, uniq: new Set(words).size / Math.max(1, words.length), sents: sents.length, mean, sd, rep: rep / Math.max(1, words.length - 3) };
-    }
-    const meter = (label, v, color) => `<div><div class="flex justify-between text-[11px] mb-1"><span>${label}</span><b>${v}%</b></div><div class="bar"><i style="width:${v}%;background:${color}"></i></div></div>`;
-    async function checkPlagiarism() {
-      const text = $('plagiarismText').value.trim(), out = $('plagiarismOutput');
-      const st = textStats(text);
-      if (st.words < 80) return toast("Kamida 80 so'z kerak", 'warn');
-      out.classList.remove('hidden'); out.innerHTML = loadingBox('AI tahlil qilmoqda...');
-      try {
-        const r = await useAI('plagiarism', {
-          system: SYS_BASE + " Sen akademik matn tahlilchisisan. Internet bazasi bilan solishtira olmaysan, shuning uchun faqat matnning o'zidan kelib chiqib, ehtiyotkor BAHO ber.",
-          prompt: `Quyidagi talaba matnini tahlil qil. JSON qaytar: {"originality":0-100 (matn qanchalik o'ziga xos, shablon/umumiy iboralardan holi),"ai_likelihood":0-100 (sun'iy intellekt yozgan bo'lish ehtimoli — taxminiy),"verdict":"1-2 jumla xulosa","flagged":[{"text":"matndan aynan 1 jumla","reason":"nega shubhali: umumiy shablon, manbasiz da'vo, takror, g'ayritabiiy uslub..."}] (maks 5),"suggestions":["aniq yaxshilash tavsiyasi"] (3-5 ta)}.\n\nMATN:\n${text.slice(0, 9000)}`,
-          json: true, temperature: 0.2
-        });
-        const o = Math.max(0, Math.min(100, Math.round(r.originality ?? 0))), a = Math.max(0, Math.min(100, Math.round(r.ai_likelihood ?? 0)));
-        const col = v => v >= 70 ? '#10b981' : v >= 40 ? '#f59e0b' : '#ef4444';
-        out.innerHTML = `<div class="panel space-y-3">
-          ${meter("O'ziga xoslik bahosi", o, col(o))}${meter("AI yozgan bo'lish ehtimoli (taxmin)", a, col(100 - a))}
-          <div class="text-[11px]">${esc(r.verdict || '')}</div></div>
-          <div class="panel"><div class="font-bold mb-1">📊 Matn statistikasi</div>
-            So'zlar: <b>${st.words}</b> · Jumlalar: <b>${st.sents}</b> · O'rtacha jumla: <b>${st.mean.toFixed(1)}</b> so'z<br>
-            Noyob so'zlar: <b>${Math.round(st.uniq * 100)}%</b> · Takroriy iboralar: <b>${(st.rep * 100).toFixed(1)}%</b> · Jumla uzunligi xilma-xilligi: <b>${st.sd.toFixed(1)}</b></div>
-          ${(r.flagged || []).length ? `<div class="panel"><div class="font-bold mb-1">⚠️ E'tibor talab qiladigan joylar</div>${r.flagged.map(f => `<div class="mb-2"><i>«${esc(f.text)}»</i><div class="text-amber-400">→ ${esc(f.reason)}</div></div>`).join('')}</div>` : ''}
-          ${(r.suggestions || []).length ? `<div class="panel"><div class="font-bold mb-1">✅ Yaxshilash tavsiyalari</div>${r.suggestions.map(s => '• ' + esc(s)).join('<br>')}</div>` : ''}
-          <div class="text-[10px] text-slate-500">ℹ️ Bu vosita internetdagi manbalar bilan solishtirmaydi va AI-aniqlash natijalari taxminiy — rasmiy plagiat tekshiruvi o'rnini bosmaydi.</div>`;
-      } catch (e) { out.innerHTML = e.message === 'limit' ? '' : errBox(e); }
-    }
-
-    /* ======================= 6. REZYUME ======================= */
-    async function generateCV() {
-      const name = $('cvFullName').value.trim(), field = $('cvField').value.trim();
-      if (!name || !field) return toast("Ism va mutaxassislikni kiriting", 'warn');
-      const out = $('cvOutput'); out.innerHTML = loadingBox('CV tuzilmoqda...');
-      try {
-        const r = await useAI('cv', {
-          system: SYS_BASE,
-          prompt: `Quyidagi ma'lumotlar asosida ${$('cvLang').value} tilida, "${$('cvStyle').value}" uslubida professional rezyume (CV) tuz.\nIsm: ${name}\nMaqsad/lavozim: ${field}\nTa'lim: ${$('cvEdu').value}\nKo'nikma/tajriba: ${$('cvSkills').value}\nBo'limlar: Kontakt (joy qoldiring [telefon], [email]), Qisqa profil, Ta'lim, Ko'nikmalar, Loyihalar/Tajriba, Tillar. Berilmagan ma'lumotni O'YLAB TOPMA — [to'ldiring] deb qoldir. Sarlavhalarni ## bilan yoz.`,
-          temperature: 0.5
-        });
-        const k = keep(r), tk = keep('CV - ' + name), hk = keep(`<h1 style="margin:0">${esc(name)}</h1>` + md(r).replace(/\n/g, '<br>'));
-        out.innerHTML = `<div class="panel md">${md(r)}</div><div class="flex gap-2 flex-wrap"><button class="tbtn" onclick="printHTML(STORE[${tk}],STORE[${hk}])"><i class="fa-solid fa-file-pdf"></i> PDF / Chop etish</button><button class="tbtn" onclick="copyText(${k})">Nusxa</button><button class="tbtn" onclick="downloadDoc(STORE[${tk}],STORE[${hk}])">Word</button></div>`;
-      } catch (e) { out.innerHTML = e.message === 'limit' ? '' : errBox(e); }
-    }
-
-    /* ======================= 7. O'QISH REJASI ======================= */
-    async function runPlanner() {
-      const subj = $('plSubject').value.trim(), date = $('plDate').value, hrs = Number($('plHours').value) || 2;
-      if (!subj || !date) return toast('Fan va sanani kiriting', 'warn');
-      const days = Math.ceil((new Date(date) - new Date(todayKey())) / 864e5);
-      if (days < 1) return toast("Sana kelajakda bo'lishi kerak", 'warn');
-      const out = $('plOut'); out.innerHTML = loadingBox('Reja tuzilmoqda...');
-      try {
-        const r = await useAI('planner', {
-          system: SYS_BASE,
-          prompt: `"${subj}" fanidan imtihongacha ${days} kun, kuniga ${hrs} soat. Mavzular/qiyinliklar: ${$('plTopics').value || "berilmagan (fan bo'yicha odatiy mavzularni o'zing tanla)"}.\nKunma-kun reja tuz (agar kun ko'p bo'lsa, haftalar bo'yicha guruhla): har kunga mavzu, soatlar taqsimoti va "mini-topshiriq". Oxirgi 1-2 kun — takrorlash va mock test. Eng oxirida 5 ta o'qish maslahati.`,
-          temperature: 0.4
-        });
-        const k = keep(r);
-        out.innerHTML = `<div class="panel md">${md(r)}</div><button class="tbtn" onclick="copyText(${k})">Nusxa</button>`;
-      } catch (e) { out.innerHTML = e.message === 'limit' ? '' : errBox(e); }
-    }
-
-    /* ======================= 8. FORUM (+@ai) ======================= */
-    let forumCache = [], lastForumSend = 0;
-    db.ref('forum_messages').limitToLast(100).on('value', snap => {
-      const d = snap.val();
-      forumCache = d ? Object.keys(d).map(k => d[k]) : [];
-      const box = $('forumChatBox');
-      if (!forumCache.length) { box.innerHTML = '<div class="text-center text-slate-500">Muloqot xonasi bo\'sh. Birinchi fikrni bildiring!</div>'; return; }
-      box.innerHTML = forumCache.map(m => `<div class="${m.isAi ? 'bubble-ai' : ''} p-2 rounded-xl" ${m.isAi ? '' : 'style="background:rgba(100,116,139,.12)"'}>
-        <div class="flex justify-between mb-0.5"><span class="font-bold ${m.isAi ? 'text-violet-300' : 'text-indigo-400'}">${esc(m.author)}</span><span class="text-[9px] text-slate-500">${new Date(m.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span></div>
-        <div class="md">${m.isAi ? md(m.text) : esc(m.text)}</div></div>`).join('');
-      scrollForum();
+  try {
+    const res = await fetch('/api/ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tool, prompt, model: S.settings.gemini_model || undefined, deviceId: DEVICE_ID })
     });
-    function scrollForum() { const b = $('forumChatBox'); setTimeout(() => { b.scrollTop = b.scrollHeight; }, 50); }
-    async function sendForumMessage() {
-      const author = ($('forumAuthor').value.trim() || 'Talaba').slice(0, 24), text = $('forumMsg').value.trim().slice(0, 500);
-      if (!text) return;
-      if (Date.now() - lastForumSend < 2500) return toast("Biroz sekinroq 🙂", 'warn');
-      lastForumSend = Date.now(); ls.set('forum_name', author);
-      $('forumMsg').value = '';
-      await db.ref('forum_messages').push({ author, text, createdAt: Date.now() });
-      if (/^@ai\b/i.test(text)) {
-        if (!canUseAI()) return;
-        try {
-          const ctx = forumCache.slice(-8).map(m => `${m.author}: ${m.text}`).join('\n');
-          const r = await ai({ system: SYS_BASE + " Talabalar forumida qisqa (maks 6 jumla), do'stona va aniq javob ber.", prompt: `Forum suhbati:\n${ctx}\n\n${author} sizga murojaat qildi: ${text.replace(/^@ai\s*/i, '')}`, temperature: 0.6 });
-          noteUse('forum');
-          await db.ref('forum_messages').push({ author: '🤖 AI Assistent', text: r.slice(0, 900), isAi: true, createdAt: Date.now() });
-        } catch (e) { toast(e.message, 'err'); }
-      }
-    }
+    if (!res.ok) throw new Error('API javob bermadi (' + res.status + ')');
+    const data = await res.json();
+    loading.textContent = data.text || data.reply || 'Javob qaytarildi.';
+    if (!proUntil) ls.set(k, String(used + 1));
+    renderAiQuota();
+    trackAiStat(tool);
+  } catch (err) {
+    loading.textContent = 'AI xizmati hozircha ulanmadi: ' + err.message;
+  } finally {
+    btn.disabled = false;
+    box.scrollTop = box.scrollHeight;
+  }
+}
 
-    /* ======================= KATALOG ======================= */
-    let recIds = [], recReason = '', activeCat = 'Hammasi', allProjectsLoaded = false;
-    db.ref('projects').on('value', snap => {
-      const d = snap.val();
-      allProjects = d ? Object.keys(d).map(k => ({ id: k, ...d[k] })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)) : [];
-      allProjectsLoaded = true;
-      renderProjects(); renderCabinet();
-    }, err => { allProjectsLoaded = true; $('projectsList').innerHTML = '<div class="text-center py-8 text-rose-400 text-xs">Loyihalarni yuklab bo\'lmadi. Sahifani yangilang.</div>'; });
-    function renderChips() {
-      const cats = ['Hammasi', ...new Set(allProjects.filter(p => !p.hidden).map(p => p.category || 'Loyiha'))];
-      $('catChips').innerHTML = cats.map(c => `<button class="chip ${c === activeCat ? 'on' : ''}" onclick="activeCat='${esc(c).replace(/'/g, '')}';renderProjects()">${esc(c)}</button>`).join('');
-    }
-    function renderProjects() {
-      const list = $('projectsList'), q = $('searchInput').value.toLowerCase();
-      renderChips();
-      let items = allProjects.filter(p => !p.hidden && (activeCat === 'Hammasi' || (p.category || 'Loyiha') === activeCat) && ((p.title || '') + ' ' + (p.description || '')).toLowerCase().includes(q));
-      const so = $('sortSel').value;
-      if (so === 'cheap') items.sort((a, b) => a.price - b.price); else if (so === 'exp') items.sort((a, b) => b.price - a.price);
-      items.sort((a, b) => (recIds.includes(b.id) - recIds.includes(a.id)));
-      if (!allProjectsLoaded) return;
-      if (!items.length) { list.innerHTML = `<div class="text-center py-10 text-slate-500 text-xs"><i class="fa-regular fa-folder-open text-2xl block mb-2 opacity-60"></i>${allProjects.length ? 'Qidiruv bo\'yicha loyiha topilmadi.' : 'Katalog hozircha bo\'sh. Tez orada yangi ishlar qo\'shiladi.'}</div>`; return; }
-      list.innerHTML = items.map(p => {
-        const mp = purchaseFor(p.id), price = fmt(p.price);
-        let tag = '', btn = '';
-        if (!mp || mp.status === 'revoked') {
-          if (mp) tag = `<span class="bg-rose-500/10 text-rose-400 border border-rose-500/20 px-2 py-0.5 rounded-md text-[10px] font-semibold" title="${esc(mp.rejectReason || '')}">Rad etilgan${mp.rejectReason ? ': ' + esc(mp.rejectReason).slice(0, 60) : ''}</span>`;
-          btn = `<button onclick="openPayment('${p.id}')" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2"><i class="fa-solid fa-cart-shopping"></i> Sotib olish (${price} UZS)</button>`;
-        } else if (mp.status === 'pending') {
-          tag = '<span class="bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded-md text-[10px] font-semibold">Kutilmoqda</span>';
-          btn = '<button disabled class="w-full bg-slate-800 text-amber-400 py-2.5 rounded-xl text-xs border border-amber-500/20">⏳ Admin tekshirmoqda...</button>';
-        } else {
-          tag = '<span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-md text-[10px] font-semibold">Tasdiqlangan</span>';
-          btn = `<button onclick="downloadProject('${p.id}',this)" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2"><i class="fa-solid fa-download"></i> Faylni yuklab olish</button>`;
-        }
-        return `<div class="glass-card p-4 rounded-2xl space-y-2 ${recIds.includes(p.id) ? 'ring-2 ring-violet-500' : ''}">
-          <div class="flex justify-between items-center gap-2"><span class="flex items-center gap-1.5">${(Date.now() - (p.createdAt || 0) < 7 * 864e5) ? '<span class="bg-emerald-500/15 text-emerald-400 text-[9px] font-bold px-1.5 py-0.5 rounded">YANGI</span>' : ''}</span><span class="bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-[10px] font-semibold px-2 py-0.5 rounded-md">${esc(p.category || 'Loyiha')}</span>${recIds.includes(p.id) ? '<span class="text-[10px] text-violet-400 font-bold">✨ AI tavsiya</span>' : ''}</div>
-          <h3 class="text-xs font-bold dark:text-white text-slate-800">${esc(p.title)}</h3>
-          <p class="text-[11px] text-slate-400">${esc(p.description || '')}</p>
-          <div class="flex justify-between items-center"><div class="text-xs font-bold dark:text-slate-200 text-slate-700">${price} UZS</div><div class="text-[10px] text-slate-500">${p.fileSize ? (p.fileSize / 1048576).toFixed(1) + ' MB' : ''}${p.demoUrl ? ` · <a class="text-indigo-400 underline" href="${esc(p.demoUrl)}" target="_blank" rel="noopener">Demo</a>` : ''}</div></div>${tag ? `<div>${tag}</div>` : ''}${btn}</div>`;
-      }).join('');
-    }
-    async function downloadProject(id, btn) {
-      const mp = purchaseFor(id), p = allProjects.find(x => x.id === id);
-      if (!mp || mp.status !== 'approved' || !p) return;
-      const old = btn.innerHTML; btn.disabled = true; btn.innerHTML = '⏳ Yuklanmoqda...';
-      try {
-        let data = p.fileData, url = p.fileUrl, name = p.fileName;
-        if (!data) { const f = (await db.ref('project_files/' + id).once('value')).val() || {}; data = f.data; url = url || f.url; name = name || f.name; }
-        if (!data) {
-          if (url) { window.open(url, '_blank', 'noopener'); return; }
-          throw new Error("Fayl topilmadi. Admin bilan bog'laning.");
-        }
-        const blob = await (await fetch(data)).blob();
-        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name || 'loyiha';
-        document.body.appendChild(a); a.click(); a.remove();
-      } catch (e) { toast(e.message, 'err'); }
-      finally { btn.disabled = false; btn.innerHTML = old; }
-    }
-    async function aiRecommend() {
-      const q = $('recQuery').value.trim(); if (!q) return;
-      if (!allProjects.length) return toast("Katalog hali bo'sh", 'warn');
-      const res = $('recResult'); res.classList.remove('hidden'); res.textContent = '⏳ AI qidirmoqda...';
-      try {
-        const cat = allProjects.slice(0, 80).map(p => ({ id: p.id, title: p.title, category: p.category, desc: (p.description || '').slice(0, 120) }));
-        const r = await useAI('recommend', { system: SYS_BASE, prompt: `Talaba so'rovi: "${q}"\nKatalog: ${JSON.stringify(cat)}\nEng mos 1-3 ta loyihani tanla. JSON: {"ids":["..."],"reason":"nega mos (1-2 jumla)"}. Mos kelmasa ids bo'sh bo'lsin va reason'da shuni ayt. Faqat katalogdagi id'larni ishlat.`, json: true, temperature: 0.2 });
-        recIds = (r.ids || []).filter(id => allProjects.some(p => p.id === id));
-        res.textContent = (recIds.length ? '✨ ' : '') + (r.reason || '');
-        renderProjects();
-        if (recIds.length) $('projectsList').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } catch (e) { res.textContent = e.message === 'limit' ? '' : '⚠️ ' + e.message; }
-    }
+async function submitOrder(e) {
+  e.preventDefault();
+  const btn = $('oBtn'); btn.disabled = true;
+  try {
+    const { error } = await sb.from('orders').insert({
+      id: uid('ord'),
+      student_name: $('oName').value.trim(),
+      student_contact: $('oContact').value.trim(),
+      topic: $('oTopic').value.trim(),
+      created_at: Date.now()
+    });
+    if (error) throw error;
+    toast("Zakazingiz yuborildi ✅", 'ok');
+    e.target.reset();
+  } catch (err) { toast('Xato: ' + err.message, 'err'); }
+  btn.disabled = false;
+}
 
-    /* ======================= KABINET / TO'LOV ======================= */
-    function openCabinet() { $('devCode').textContent = getDeviceId(); updateTg(); updateQuota(); $('cabinetModal').classList.remove('hidden'); }
-    function closeCabinet() { $('cabinetModal').classList.add('hidden'); }
-    function renderCabinet() {
-      const c = $('myPurchasesList');
-      if (!allPurchases.length) { c.innerHTML = '<div class="text-[11px] text-slate-500 italic">Xaridlar yo\'q</div>'; return; }
-      const label = { approved: '<span class="text-emerald-400 font-bold">Tasdiqlangan</span>', pending: '<span class="text-amber-400">Tekshirilmoqda</span>', revoked: '<span class="text-rose-400">Rad etilgan</span>' };
-      c.innerHTML = allPurchases.sort((a, b) => b.createdAt - a.createdAt).map(r => {
-        const p = allProjects.find(x => x.id === r.projectId);
-        return `<div class="bg-slate-900/60 border border-slate-800 p-2.5 rounded-xl flex justify-between gap-2"><div class="min-w-0"><div class="truncate">${esc(r.isAiPremium ? '👑 AI PRO obuna' : (p ? p.title : 'Loyiha'))}</div>${r.status === 'revoked' && r.rejectReason ? `<div class="text-[10px] text-rose-300 truncate">Sabab: ${esc(r.rejectReason)}</div>` : ''}</div>${label[r.status] || ''}</div>`;
-      }).join('');
-    }
-    let receiptData = '';
-    async function onReceipt(inp) {
-      const f = inp.files[0]; if (!f) return;
-      try { receiptData = await compressImage(f, 1100, 0.72); $('receiptPrev').src = receiptData; $('receiptPrev').classList.remove('hidden'); }
-      catch (e) { toast(e.message, 'err'); receiptData = ''; }
-    }
-    function payModalOpen(title, price, projectId, isAi) {
-      $('modalProjectId').value = projectId || ''; $('isAiSub').value = isAi ? 'true' : 'false';
-      $('paymentModalTitle').textContent = title; $('modalPrice').textContent = fmt(price) + ' UZS'; $('paidAmount').value = price;
-      $('studentName').value = ls.get('stu_name', ''); $('studentContact').value = ls.get('stu_contact', '');
-      receiptData = ''; $('receiptPrev').classList.add('hidden'); $('receiptImg').value = '';
-      $('cardsContainer').innerHTML = adminCards.length ? adminCards.map(c => { const k = keep(c.number); return `<div class="bg-slate-900/70 border border-slate-800 p-2.5 rounded-xl flex justify-between items-center text-xs font-mono"><span>${esc(c.number)} <span class="text-slate-400 font-sans">(${esc(c.holder)}${c.bank ? ', ' + esc(c.bank) : ''})</span></span><button type="button" class="tbtn" onclick="copyText(${k})">Nusxa</button></div>`; }).join('') : '<div class="text-[11px] text-amber-400">Karta hali kiritilmagan, admin bilan bog\'laning.</div>';
-      $('paymentModal').classList.remove('hidden');
-    }
-    function openPayment(id) { if (MAINT) return toast("Texnik ishlar olib borilmoqda. To'lov vaqtincha yopiq.", 'warn'); const p = allProjects.find(x => x.id === id); if (p) payModalOpen(p.title, p.price, id, false); }
-    function openAiPayment() { if (MAINT) return toast("Texnik ishlar olib borilmoqda. To'lov vaqtincha yopiq.", 'warn'); closeCabinet(); payModalOpen('🤖 AI PRO obuna (1 oy)', aiSubscriptionPrice, '', true); }
-    function closeModal() { $('paymentModal').classList.add('hidden'); }
-    async function submitPayment(e) {
-      e.preventDefault();
-      if (!receiptData) return toast('Chek rasmini tanlang', 'warn');
-      if (!(Number($('paidAmount').value) > 0)) return toast("O'tkazilgan summani kiriting", 'warn');
-      if (!navigator.onLine) return toast('Internet aloqasi yo\'q', 'err');
-      const btn = $('paySubmit'); btn.disabled = true; btn.textContent = 'Yuborilmoqda...';
-      try {
-        const ref = db.ref('purchases').push();
-        const name = $('studentName').value.trim(), contact = $('studentContact').value.trim();
-        ls.set('stu_name', name); ls.set('stu_contact', contact);
-        await db.ref('receipts/' + ref.key).set({ data: receiptData });          // katta rasm alohida joyda
-        await ref.set({
-          projectId: $('modalProjectId').value || null, studentName: name, studentContact: contact,
-          paidAmount: Number($('paidAmount').value), receiptHash: hashStr(receiptData), hasReceipt: true,
-          isAiPremium: $('isAiSub').value === 'true', deviceId: getDeviceId(), status: 'pending', createdAt: Date.now()
-        });
-        fetch('/api/notify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ purchaseId: ref.key }) }).catch(() => {});   // adminga Telegram xabari
-        toast("Chek yuborildi! Admin tasdiqlashi bilan ochiladi.", 'ok'); closeModal();
-      } catch (err) { toast('Xato: ' + err.message, 'err'); }
-      btn.disabled = false; btn.textContent = 'Chekni yuborish';
-    }
-    updateQuota();
-  </script>
+syncStudent().catch(e => toast('Supabase xato: ' + e.message, 'err'));
+setInterval(() => syncStudent().catch(() => {}), 12000);
+</script>
 </body>
 </html>
