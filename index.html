@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uz" data-theme="dark">
+<html lang="uz" data-theme="dark" data-season="winter">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,6 +15,7 @@
   --accent:#4f46e5;--accent2:#7c3aed;--accent-soft:rgba(79,70,229,.12);
   --ok:#059669;--ok-soft:rgba(5,150,105,.12);--warn:#d97706;--warn-soft:rgba(217,119,6,.12);
   --bad:#dc2626;--bad-soft:rgba(220,38,38,.12);--shadow:0 10px 30px rgba(15,23,42,.08);
+  --s-glow:rgba(56,189,248,.20);--s-accent:#38bdf8;--s-border:rgba(125,211,252,.35);
 }
 :root[data-theme="dark"]{
   --bg:#060a13;--surface:#0d1426;--surface2:#141e36;--border:#223052;--text:#eef2ff;--muted:#94a3b8;
@@ -22,6 +23,11 @@
   --ok:#34d399;--ok-soft:rgba(52,211,153,.14);--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);
   --bad:#f87171;--bad-soft:rgba(248,113,113,.14);--shadow:0 14px 36px rgba(0,0,0,.45);
 }
+:root[data-season="winter"]{--s-glow:rgba(56,189,248,.22);--s-accent:#38bdf8;--s-border:rgba(125,211,252,.38)}
+:root[data-season="spring"]{--s-glow:rgba(52,211,153,.20);--s-accent:#34d399;--s-border:rgba(167,243,208,.38)}
+:root[data-season="summer"]{--s-glow:rgba(251,191,36,.20);--s-accent:#fbbf24;--s-border:rgba(253,230,138,.38)}
+:root[data-season="autumn"]{--s-glow:rgba(251,146,60,.22);--s-accent:#fb923c;--s-border:rgba(254,215,170,.38)}
+
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%;width:100%}
 body{background:var(--bg);color:var(--text);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
@@ -30,6 +36,18 @@ button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hidden{display:none!important}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+/* Ekran atrofi: Fasl & Yangi yil */
+.season-frame{position:fixed;inset:0;pointer-events:none;z-index:80;box-shadow:inset 0 0 0 2px var(--s-border),inset 0 0 48px var(--s-glow);transition:box-shadow .4s ease}
+.ny-lights{position:fixed;top:0;left:0;right:0;height:18px;pointer-events:none;z-index:82;display:flex;justify-content:space-around;padding:0 8px}
+.ny-bulb{width:8px;height:12px;border-radius:0 0 999px 999px;animation:nyBlink 1.8s infinite alternate ease-in-out;box-shadow:0 2px 10px currentColor}
+.ny-bulb:nth-child(4n+1){background:#f43f5e;color:#f43f5e;animation-delay:0s}
+.ny-bulb:nth-child(4n+2){background:#fbbf24;color:#fbbf24;animation-delay:.4s}
+.ny-bulb:nth-child(4n+3){background:#34d399;color:#34d399;animation-delay:.8s}
+.ny-bulb:nth-child(4n+4){background:#38bdf8;color:#38bdf8;animation-delay:1.2s}
+@keyframes nyBlink{0%{opacity:.45;transform:scale(.92)}100%{opacity:1;transform:scale(1.08)}}
+.season-canvas{position:fixed;inset:0;pointer-events:none;z-index:79}
+body.no-fx .season-frame,body.no-fx .ny-lights,body.no-fx .season-canvas{display:none!important}
 
 header{
   position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
@@ -51,10 +69,7 @@ header{
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
 .panel h3{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:7px}
 
-.tool-btn{
-  width:100%;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:14px;
-  text-align:left;background:var(--surface2);border:1px solid transparent;margin-bottom:8px;transition:.14s;position:relative;
-}
+.tool-btn{width:100%;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:14px;text-align:left;background:var(--surface2);border:1px solid transparent;margin-bottom:8px;transition:.14s;position:relative}
 .tool-btn:last-child{margin-bottom:0}
 .tool-btn:hover{border-color:var(--accent);transform:translateX(2px)}
 .tool-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;flex-shrink:0}
@@ -67,7 +82,8 @@ header{
 .stat-box b{display:block;font-size:16px}
 .stat-box span{font-size:11px;color:var(--muted)}
 
-.announce{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:14px;padding:11px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.season-badge-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:14px;margin-bottom:12px;background:linear-gradient(90deg,var(--surface2),color-mix(in srgb,var(--s-accent) 16%,var(--surface)));border:1px solid var(--s-border);font-size:12.5px;font-weight:700}
+.announce{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:14px;padding:11px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
 .status-box{padding:10px 13px;border-radius:12px;font-size:12.5px;font-weight:600;margin-bottom:12px}
 .st-ok{background:var(--ok-soft);color:var(--ok)}.st-warn{background:var(--warn-soft);color:var(--warn)}.st-bad{background:var(--bad-soft);color:var(--bad)}
 
@@ -130,6 +146,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;paddi
 </head>
 <body>
 
+<div class="season-frame" aria-hidden="true"></div>
+<div class="ny-lights hidden" id="nyLights" aria-hidden="true"></div>
+<canvas class="season-canvas" id="seasonCanvas" aria-hidden="true"></canvas>
+
 <header>
   <div class="h-in">
     <div class="brand">
@@ -137,6 +157,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;paddi
       <div><b>EduProjects PRO</b><span>AI Akademik Ekotizim · Fullscreen</span></div>
     </div>
     <div class="h-actions">
+      <button class="pill" id="fxToggle" onclick="toggleSeasonFx()" title="Mavsum/Yangi yil effekti">
+        <i class="fa-solid fa-wand-sparkles"></i> <span class="hide-sm" id="fxLabel">Effekt</span>
+      </button>
       <button class="pill hide-sm" onclick="toggleFullscreen()" title="To'liq ekran"><i class="fa-solid fa-expand"></i> Ekran</button>
       <button class="pill" onclick="toggleTheme()" aria-label="Mavzu"><i class="fa-solid fa-circle-half-stroke"></i></button>
       <button class="pill" onclick="openMyPurchases()"><i class="fa-solid fa-bag-shopping"></i> <span class="hide-sm">Xaridlarim</span></button>
@@ -167,6 +190,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;paddi
   </aside>
 
   <main>
+    <div class="season-badge-bar" id="seasonBar">
+      <span id="seasonText">Faslni aniqlamoqda...</span>
+      <span class="mono" id="nyCountdown" style="color:var(--s-accent)"></span>
+    </div>
     <div id="announceBox" class="announce hidden"><i class="fa-solid fa-bullhorn"></i><span id="announceTxt"></span></div>
     <div id="maintBox" class="status-box st-bad hidden"><i class="fa-solid fa-screwdriver-wrench"></i> Texnik ishlar olib borilmoqda.</div>
 
@@ -243,6 +270,82 @@ function modal(html) {
   return { el: ov.firstChild, close };
 }
 
+/* ===== FASL, OY VA YANGI YIL ATMOSFERASI ===== */
+const MONTH_THEMES = {
+  1:  { season: 'winter', name: 'Yanvar · Yangi yil davomi', symbol: '❄️', particle: 'snow' },
+  2:  { season: 'winter', name: 'Fevral · Qish nafasi', symbol: '🌨️', particle: 'snow' },
+  3:  { season: 'spring', name: 'Mart · Navro‘z va bahor', symbol: '🌸', particle: 'petal' },
+  4:  { season: 'spring', name: 'Aprel · Yashil bahor', symbol: '🌿', particle: 'petal' },
+  5:  { season: 'spring', name: 'May · Gullagan fasl', symbol: '🌼', particle: 'petal' },
+  6:  { season: 'summer', name: 'Iyun · Yoz boshlanishi', symbol: '☀️', particle: 'spark' },
+  7:  { season: 'summer', name: 'Iyul · Quyoshli yoz', symbol: '🌴', particle: 'spark' },
+  8:  { season: 'summer', name: 'Avgust · Yoz yakuni', symbol: '✨', particle: 'spark' },
+  9:  { season: 'autumn', name: 'Sentabr · O‘qish va oltin kuz', symbol: '🍂', particle: 'leaf' },
+  10: { season: 'autumn', name: 'Oktabr · Sokin kuz', symbol: '🍁', particle: 'leaf' },
+  11: { season: 'autumn', name: 'Noyabr · Qishga tayyorgarlik', symbol: '🌫️', particle: 'leaf' },
+  12: { season: 'winter', name: 'Dekabr · Yangi yilga tayyorgarlik', symbol: '🎄', particle: 'snow' }
+};
+const isNewYearWindow = now => { const m = now.getMonth() + 1, d = now.getDate(); return (m === 12 && d >= 15) || (m === 1 && d <= 12); };
+
+let seasonRaf = 0;
+function initSeasonAtmosphere() {
+  const now = new Date(), mInfo = MONTH_THEMES[now.getMonth() + 1] || MONTH_THEMES[12], ny = isNewYearWindow(now);
+  document.documentElement.dataset.season = mInfo.season;
+  const fxOff = ls.get('edu_season_fx', 'on') === 'off';
+  document.body.classList.toggle('no-fx', fxOff);
+  if ($('fxLabel')) $('fxLabel').textContent = fxOff ? 'Effekt: O‘chiq' : (ny ? 'Yangi yil' : mInfo.season);
+
+  const lights = $('nyLights');
+  if (lights) {
+    lights.classList.toggle('hidden', !ny);
+    const count = Math.min(36, Math.max(12, Math.floor(innerWidth / 42)));
+    lights.innerHTML = Array.from({ length: count }, () => '<span class="ny-bulb"></span>').join('');
+  }
+  if ($('seasonText')) $('seasonText').textContent = ny ? `🎄 Yangi yilga kirib kelmoqdamiz · ${mInfo.name} ${mInfo.symbol}` : `${mInfo.symbol} ${mInfo.name}`;
+
+  const nextYear = now.getMonth() === 0 && now.getDate() <= 12 ? now.getFullYear() : now.getFullYear() + 1;
+  const target = new Date(nextYear, 0, 1, 0, 0, 0).getTime();
+  const tick = () => {
+    if (!$('nyCountdown')) return;
+    const diff = target - Date.now();
+    if (diff <= 0 && diff > -864e5 * 3) { $('nyCountdown').textContent = `🎉 Yangi ${nextYear}-yil muborak!`; return; }
+    $('nyCountdown').textContent = `Yangi yilgacha: ${Math.max(0, Math.floor(diff / 864e5))}k ${Math.max(0, Math.floor((diff % 864e5) / 36e5))}s`;
+  };
+  tick(); setInterval(tick, 60000);
+  startSeasonCanvas(mInfo.particle, ny);
+}
+function toggleSeasonFx() {
+  const next = ls.get('edu_season_fx', 'on') === 'off' ? 'on' : 'off';
+  ls.set('edu_season_fx', next);
+  toast(next === 'off' ? 'Mavsumiy effekt o‘chirildi' : 'Mavsumiy effekt yoqildi ✨', 'ok');
+  initSeasonAtmosphere();
+}
+function startSeasonCanvas(type, isNy) {
+  cancelAnimationFrame(seasonRaf);
+  const canvas = $('seasonCanvas');
+  if (!canvas || document.body.classList.contains('no-fx') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = canvas.getContext('2d');
+  const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+  resize(); addEventListener('resize', resize, { passive: true });
+  const total = innerWidth < 640 ? 22 : 46;
+  const colors = isNy ? ['#ffffff','#bae6fd','#fde68a','#fda4af','#86efac'] : (type === 'petal' ? ['#fbcfe8','#f9a8d4','#a7f3d0'] : type === 'leaf' ? ['#fb923c','#f59e0b','#dc2626'] : type === 'spark' ? ['#fde047','#fb923c','#fef08a'] : ['#e0f2fe','#ffffff']);
+  const drops = Array.from({ length: total }, () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: 1.8 + Math.random() * 3.4, vy: 0.6 + Math.random() * 1.4, vx: (Math.random() - 0.5) * 0.8, phase: Math.random() * Math.PI * 2, color: colors[Math.floor(Math.random() * colors.length)] }));
+  const draw = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const d of drops) {
+      d.y += d.vy; d.x += d.vx + Math.sin(d.phase += 0.02) * 0.35;
+      if (d.y > canvas.height + 12) d.y = -12;
+      if (d.x < -12) d.x = canvas.width + 12; if (d.x > canvas.width + 12) d.x = -12;
+      ctx.globalAlpha = isNy ? 0.78 : 0.55; ctx.fillStyle = d.color; ctx.beginPath();
+      if (type === 'leaf' || type === 'petal') ctx.ellipse(d.x, d.y, d.r * 1.4, d.r * 0.75, d.phase, 0, Math.PI * 2);
+      else ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    seasonRaf = requestAnimationFrame(draw);
+  };
+  draw();
+}
+
 const coverCache = {};
 function getCover(p) {
   if (p.coverData) return p.coverData;
@@ -297,8 +400,7 @@ function updateHeader() {
 
 function renderChips() {
   const all = Object.values(S.projects).filter(p => !p.hidden);
-  $('stCount').textContent = all.length;
-  $('stFav').textContent = favs.size;
+  $('stCount').textContent = all.length; $('stFav').textContent = favs.size;
   const cats = ['Hammasi', 'Sevimlilar', ...new Set(all.map(p => p.category || 'Boshqa'))];
   $('catChips').innerHTML = cats.map(c => `<button class="chip ${activeCat === c ? 'on' : ''}" onclick="activeCat='${esc(c)}';renderChips();renderProjects()">${c === 'Sevimlilar' ? '❤ Sevimlilar' : esc(c)}</button>`).join('');
 }
@@ -424,6 +526,7 @@ async function runAi(tool) {
   } catch (e) { out.textContent = '/api/ai bilan bog\'lanib bo\'lmadi.'; }
 }
 
+initSeasonAtmosphere();
 db.ref('projects').on('value', s => { S.projects = s.val() || {}; renderChips(); renderProjects(); }, () => { $('projGrid').innerHTML = `<div class="empty" style="color:var(--bad)">Loyihalarni yuklab bo'lmadi.</div>`; });
 db.ref('purchases').on('value', s => { S.purchases = s.val() || {}; updateHeader(); renderProjects(); });
 db.ref('settings').on('value', s => { S.settings = s.val() || {}; S.cards = S.settings.cards || {}; S.promos = S.settings.promos || {}; updateHeader(); });
