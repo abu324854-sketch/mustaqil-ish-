@@ -60,11 +60,14 @@ header{
 .brand b{display:block;font-size:15.5px;line-height:1.15}
 .brand span{font-size:11.5px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .h-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);font-size:12px;font-weight:700;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);font-size:12px;font-weight:700;white-space:nowrap}
 .pill:hover{border-color:var(--accent)}
 .pill.pro{background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(234,88,12,.14));border-color:rgba(245,158,11,.45);color:var(--warn)}
 .avatar-pill{padding:3px 10px 3px 4px;gap:8px}
 .avatar-mini{width:28px;height:28px;border-radius:50%;object-fit:cover;background:var(--accent-soft);display:grid;place-items:center;font-weight:800;font-size:12px;color:var(--accent);overflow:hidden}
+.lang-switch{display:inline-flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:2px}
+.lang-btn{padding:4px 8px;border-radius:999px;font-size:11px;font-weight:800;color:var(--muted)}
+.lang-btn.on{background:var(--accent);color:#fff}
 
 .shell{width:100%;padding:18px clamp(12px,2.2vw,28px) 88px;display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px;align-items:start}
 .sidebar{position:sticky;top:74px;display:flex;flex-direction:column;gap:14px}
@@ -130,7 +133,7 @@ header{
 .overlay{position:fixed;inset:0;background:rgba(4,7,15,.72);backdrop-filter:blur(7px);z-index:90;display:flex;align-items:center;justify-content:center;padding:14px}
 .modal{background:var(--surface);border:1px solid var(--border);border-radius:22px;width:100%;max-width:600px;max-height:92vh;overflow-y:auto;padding:22px;box-shadow:var(--shadow)}
 .field{margin-bottom:12px}.lbl{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px}
-.tabs{display:flex;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--border);padding-bottom:8px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--border);padding-bottom:8px;flex-wrap:wrap}
 .tab-btn{padding:7px 13px;border-radius:10px;font-weight:700;font-size:12.5px;color:var(--muted)}
 .tab-btn.on{background:var(--accent-soft);color:var(--accent)}
 .switch{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:13px;margin-bottom:10px}
@@ -147,6 +150,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;paddi
 }
 @media(max-width:640px){
   .brand span,.h-actions .hide-sm{display:none}
+  .lang-btn{padding:4px 6px;font-size:10.5px}
   .pgrid{grid-template-columns:1fr}
   .m-nav{
     display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;
@@ -168,14 +172,19 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;paddi
   <div class="h-in">
     <div class="brand">
       <div class="logo"><i class="fa-solid fa-graduation-cap"></i></div>
-      <div><b>EduProjects PRO</b><span>AI Akademik Ekotizim · Fullscreen</span></div>
+      <div><b>EduProjects PRO</b><span data-i18n="tagline">AI Akademik Ekotizim · Fullscreen</span></div>
     </div>
     <div class="h-actions">
-      <button class="pill" id="fxToggle" onclick="toggleSeasonFx()" title="Mavsum/Yangi yil effekti">
+      <div class="lang-switch" role="group" aria-label="Til">
+        <button class="lang-btn on" data-lang="uz" onclick="setLang('uz')">UZ</button>
+        <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+      </div>
+      <button class="pill" id="fxToggle" onclick="toggleSeasonFx()">
         <i class="fa-solid fa-wand-sparkles"></i> <span class="hide-sm" id="fxLabel">Effekt</span>
       </button>
-      <button class="pill hide-sm" onclick="toggleFullscreen()" title="To'liq ekran"><i class="fa-solid fa-expand"></i> Ekran</button>
-      <button class="pill" onclick="openMyPurchases()"><i class="fa-solid fa-bag-shopping"></i> <span class="hide-sm">Xaridlarim</span></button>
+      <button class="pill hide-sm" onclick="toggleFullscreen()"><i class="fa-solid fa-expand"></i> <span data-i18n="screen">Ekran</span></button>
+      <button class="pill" onclick="openMyPurchases()"><i class="fa-solid fa-bag-shopping"></i> <span class="hide-sm" data-i18n="purchases">Xaridlarim</span></button>
       <button class="pill avatar-pill" id="hdrProfileBtn" onclick="openProfileModal('info')">
         <span class="avatar-mini" id="hdrAvatar">?</span>
         <span class="hide-sm" id="hdrName">Profilim</span>
@@ -188,7 +197,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;paddi
 <div class="shell">
   <aside class="sidebar">
     <div class="panel">
-      <h3><i class="fa-solid fa-user-graduate"></i> Profilim</h3>
+      <h3><i class="fa-solid fa-user-graduate"></i> <span data-i18n="myProfile">Profilim</span></h3>
       <div class="profile-card" onclick="openProfileModal('info')">
         <div class="avatar-lg" id="sideAvatar">?</div>
         <div style="min-width:0;flex:1">
@@ -197,61 +206,61 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;paddi
         </div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        <button class="btn btn-ghost btn-sm" onclick="openProfileModal('edit')"><i class="fa-solid fa-pen"></i> Tahrir</button>
-        <button class="btn btn-ghost btn-sm" onclick="openProfileModal('settings')"><i class="fa-solid fa-gear"></i> Nastroyka</button>
+        <button class="btn btn-ghost btn-sm" onclick="openProfileModal('edit')"><i class="fa-solid fa-pen"></i> <span data-i18n="edit">Tahrir</span></button>
+        <button class="btn btn-ghost btn-sm" onclick="openProfileModal('settings')"><i class="fa-solid fa-gear"></i> <span data-i18n="settings">Nastroyka</span></button>
       </div>
     </div>
 
     <div class="panel">
-      <h3><i class="fa-solid fa-wand-magic-sparkles"></i> AI Vositalar</h3>
-      <button class="tool-btn" onclick="openAiTool('agent')"><div class="tool-ic" style="background:#4f46e5"><i class="fa-solid fa-robot"></i></div><div><b>AI Super Agent</b><small>Savol-javob va tahlil</small></div></button>
-      <button class="tool-btn" onclick="openAiTool('writer')"><div class="tool-ic" style="background:#059669"><i class="fa-solid fa-file-word"></i></div><div><b>Referat / Ilmiy ish</b><small>Reja va bo'limlar</small></div><span class="tag-pro">PRO</span></button>
-      <button class="tool-btn" onclick="openAiTool('summary')"><div class="tool-ic" style="background:#0284c7"><i class="fa-solid fa-book-open"></i></div><div><b>AI Konspekt</b><small>Qisqa mazmun</small></div></button>
-      <button class="tool-btn" onclick="openAiTool('quiz')"><div class="tool-ic" style="background:#d97706"><i class="fa-solid fa-list-check"></i></div><div><b>Test Markazi</b><small>Nazorat testlari</small></div></button>
+      <h3><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="aiTools">AI Vositalar</span></h3>
+      <button class="tool-btn" onclick="openAiTool('agent')"><div class="tool-ic" style="background:#4f46e5"><i class="fa-solid fa-robot"></i></div><div><b data-i18n="aiAgent">AI Super Agent</b><small data-i18n="aiAgentDesc">Savol-javob va tahlil</small></div></button>
+      <button class="tool-btn" onclick="openAiTool('writer')"><div class="tool-ic" style="background:#059669"><i class="fa-solid fa-file-word"></i></div><div><b data-i18n="aiWriter">Referat / Ilmiy ish</b><small data-i18n="aiWriterDesc">Reja va bo'limlar</small></div><span class="tag-pro">PRO</span></button>
+      <button class="tool-btn" onclick="openAiTool('summary')"><div class="tool-ic" style="background:#0284c7"><i class="fa-solid fa-book-open"></i></div><div><b data-i18n="aiSummary">AI Konspekt</b><small data-i18n="aiSummaryDesc">Qisqa mazmun</small></div></button>
+      <button class="tool-btn" onclick="openAiTool('quiz')"><div class="tool-ic" style="background:#d97706"><i class="fa-solid fa-list-check"></i></div><div><b data-i18n="aiQuiz">Test Markazi</b><small data-i18n="aiQuizDesc">Nazorat testlari</small></div></button>
     </div>
 
     <div class="panel">
-      <h3><i class="fa-solid fa-chart-simple"></i> Statistika</h3>
+      <h3><i class="fa-solid fa-chart-simple"></i> <span data-i18n="stats">Statistika</span></h3>
       <div class="stat-mini" style="margin-bottom:10px">
-        <div class="stat-box"><b id="stCount">0</b><span>Loyihalar</span></div>
-        <div class="stat-box"><b id="stFav">0</b><span>Sevimlilar</span></div>
+        <div class="stat-box"><b id="stCount">0</b><span data-i18n="projects">Loyihalar</span></div>
+        <div class="stat-box"><b id="stFav">0</b><span data-i18n="favorites">Sevimlilar</span></div>
       </div>
-      <button class="btn btn-primary btn-block" style="margin-bottom:8px" onclick="openOrderModal()"><i class="fa-solid fa-paper-plane"></i> Shaxsiy zakaz</button>
-      <button class="btn btn-ghost btn-block" onclick="openProModal()"><i class="fa-solid fa-crown"></i> AI PRO olish</button>
+      <button class="btn btn-primary btn-block" style="margin-bottom:8px" onclick="openOrderModal()"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="customOrder">Shaxsiy zakaz</span></button>
+      <button class="btn btn-ghost btn-block" onclick="openProModal()"><i class="fa-solid fa-crown"></i> <span data-i18n="getPro">AI PRO olish</span></button>
     </div>
   </aside>
 
   <main>
     <div class="season-badge-bar" id="seasonBar">
-      <span id="seasonText">Faslni aniqlamoqda...</span>
+      <span id="seasonText">...</span>
       <span class="mono" id="nyCountdown" style="color:var(--s-accent)"></span>
     </div>
     <div id="announceBox" class="announce hidden"><i class="fa-solid fa-bullhorn"></i><span id="announceTxt"></span></div>
-    <div id="maintBox" class="status-box st-bad hidden"><i class="fa-solid fa-screwdriver-wrench"></i> Texnik ishlar olib borilmoqda.</div>
+    <div id="maintBox" class="status-box st-bad hidden"><i class="fa-solid fa-screwdriver-wrench"></i> <span data-i18n="maintenance">Texnik ishlar olib borilmoqda.</span></div>
 
     <div class="search-bar">
-      <input class="inp" id="searchInp" style="flex:1;min-width:200px" placeholder="Loyiha yoki mavzu nomini qidiring..." oninput="renderProjects()">
-      <select class="inp" id="sortSel" style="width:185px" onchange="renderProjects()">
-        <option value="new">Yangi qo'shilgan</option>
-        <option value="cheap">Arzonidan qimmatiga</option>
-        <option value="exp">Qimmatidan arzoniga</option>
+      <input class="inp" id="searchInp" style="flex:1;min-width:200px" data-i18n-ph="searchPh" placeholder="Loyiha yoki mavzu nomini qidiring..." oninput="renderProjects()">
+      <select class="inp" id="sortSel" style="width:200px" onchange="renderProjects()">
+        <option value="new" data-i18n="sortNew">Yangi qo'shilgan</option>
+        <option value="cheap" data-i18n="sortCheap">Arzonidan qimmatiga</option>
+        <option value="exp" data-i18n="sortExp">Qimmatidan arzoniga</option>
       </select>
     </div>
 
     <div class="chips" id="catChips"></div>
     <div class="pgrid" id="projGrid">
-      <div class="empty"><i class="fa-solid fa-spinner fa-spin"></i> Yuklanmoqda...</div>
+      <div class="empty"><i class="fa-solid fa-spinner fa-spin"></i> <span data-i18n="loading">Yuklanmoqda...</span></div>
     </div>
 
-    <footer>© EduProjects PRO · Muallif: Fattoxov Abdulloh · Toshkent menejment va iqtisodiyot instituti</footer>
+    <footer data-i18n="footer">© EduProjects PRO · Muallif: Fattoxov Abdulloh · Toshkent menejment va iqtisodiyot instituti</footer>
   </main>
 </div>
 
 <nav class="m-nav" aria-label="Mobil menyu">
-  <button class="on" onclick="scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-house"></i>Katalog</button>
+  <button class="on" onclick="scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-house"></i><span data-i18n="catalog">Katalog</span></button>
   <button onclick="openAiTool('agent')"><i class="fa-solid fa-robot"></i>AI</button>
-  <button onclick="openMyPurchases()"><i class="fa-solid fa-bag-shopping"></i>Xarid</button>
-  <button onclick="openProfileModal('info')"><i class="fa-solid fa-user"></i>Profilim</button>
+  <button onclick="openMyPurchases()"><i class="fa-solid fa-bag-shopping"></i><span data-i18n="navBuy">Xarid</span></button>
+  <button onclick="openProfileModal('info')"><i class="fa-solid fa-user"></i><span data-i18n="myProfile">Profilim</span></button>
 </nav>
 
 <div id="toasts" aria-live="polite"></div>
@@ -279,186 +288,233 @@ const ls = {
 };
 const DEV_ID = ls.get('edu_dev_id', '') || (id => (ls.set('edu_dev_id', id), id))('dev_' + Math.random().toString(36).slice(2, 11));
 
-/* ===== PROFIL TIZIMI ===== */
-const DEFAULT_PROFILE = {
-  name: '',
-  contact: '',
-  faculty: 'Kompyuter injiniringi',
-  course: '2-kurs',
-  avatar: '',
-  pin: '',
-  createdAt: 0
+/* ===== 3 TILLI TARJIMA (UZ / RU / EN) ===== */
+const I18N = {
+  uz: {
+    tagline: 'AI Akademik Ekotizim · Fullscreen', screen: 'Ekran', purchases: 'Xaridlarim', navBuy: 'Xarid',
+    catalog: 'Katalog', myProfile: 'Profilim', guest: 'Mehmon talaba', createProfileHint: 'Profil yaratish uchun bosing',
+    loginBtn: 'Kirish / Profil', edit: 'Tahrir', settings: 'Nastroyka', aiTools: 'AI Vositalar',
+    aiAgent: 'AI Super Agent', aiAgentDesc: 'Savol-javob va tahlil', aiWriter: 'Referat / Ilmiy ish',
+    aiWriterDesc: "Reja va bo'limlar", aiSummary: 'AI Konspekt', aiSummaryDesc: 'Qisqa mazmun',
+    aiQuiz: 'Test Markazi', aiQuizDesc: 'Nazorat testlari', stats: 'Statistika', projects: 'Loyihalar',
+    favorites: 'Sevimlilar', customOrder: 'Shaxsiy zakaz', getPro: 'AI PRO olish',
+    maintenance: 'Texnik ishlar olib borilmoqda.', searchPh: "Loyiha yoki mavzu nomini qidiring...",
+    sortNew: "Yangi qo'shilgan", sortCheap: 'Arzonidan qimmatiga', sortExp: 'Qimmatidan arzoniga',
+    loading: 'Yuklanmoqda...', all: 'Hammasi', favTab: '❤ Sevimlilar', noProjects: 'Mos loyihalar topilmadi.',
+    buy: 'Sotib olish', pending: 'Tekshirilmoqda', download: 'Yuklash', demo: 'Demo',
+    defaultDesc: 'Tayyor akademik hujjat va material.', nyPrefix: 'Yangi yilgacha', nyHappy: 'Yangi yil muborak!',
+    nyBanner: 'Yangi yilga kirib kelmoqdamiz', fxOff: 'Effekt: O‘chiq', nyLabel: 'Yangi yil',
+    footer: '© EduProjects PRO · Muallif: Fattoxov Abdulloh · Toshkent menejment va iqtisodiyot instituti',
+    infoTab: 'Profilim', editTab: "Rasm va ma'lumot", totalBuys: 'Jami xaridlar',
+    facultyLbl: "Yo'nalish", courseLbl: 'Kurs', changePhoto: "Rasm / Ma'lumotni o'zgartirish",
+    photoLbl: 'Profil rasmi', remove: "O'chirish", fullName: "To'liq ism-familiya",
+    contactLbl: 'Telegram (@username) yoki Telefon', saveProfile: 'Profilni saqlash',
+    darkMode: 'Tungi rejim (Dark mode)', seasonFx: 'Fasl va Yangi yil atmosferasi (ramka, chiroq, qor)',
+    langLbl: 'Til (UZ / RU / EN)', clearAi: 'AI tarixni tozalash', logout: 'Profildan chiqish',
+    saved: 'Profil saqlandi ✅', cleared: 'AI tarix tozalandi', loggedOut: 'Profildan chiqildi',
+    copied: 'Nusxalandi', checkSent: 'Chek yuborildi ✅', orderSent: 'Zakaz yuborildi ✅',
+    payTitle: "To'lov", promoLbl: 'Promo-kod', apply: "Qo'llash", amountLbl: 'Summa (UZS)',
+    receiptLbl: 'Chek rasmi', send: 'Yuborish', sending: 'Yuborilmoqda...', noCard: 'Karta kiritilmagan.',
+    promoBad: 'Kod topilmadi', deviceLbl: 'Qurilma kodi', noBuys: "Xaridlar yo'q.",
+    topicLbl: 'Mavzu', aiPromptPh: 'Mavzu yoki savolingizni kiriting...', generate: 'Yaratish',
+    generating: 'Tayyorlanmoqda...', history: 'Tarix', aiErr: "/api/ai bilan bog'lanib bo'lmadi.",
+    months: {1:'Yanvar · Yangi yil davomi',2:'Fevral · Qish nafasi',3:'Mart · Navro‘z va bahor',4:'Aprel · Yashil bahor',5:'May · Gullagan fasl',6:'Iyun · Yoz boshlanishi',7:'Iyul · Quyoshli yoz',8:'Avgust · Yoz yakuni',9:'Sentabr · O‘qish va oltin kuz',10:'Oktabr · Sokin kuz',11:'Noyabr · Qishga tayyorgarlik',12:'Dekabr · Yangi yilga tayyorgarlik'}
+  },
+  ru: {
+    tagline: 'AI Академическая Экосистема · Fullscreen', screen: 'Экран', purchases: 'Покупки', navBuy: 'Покупки',
+    catalog: 'Каталог', myProfile: 'Профиль', guest: 'Гость студент', createProfileHint: 'Нажмите, чтобы создать профиль',
+    loginBtn: 'Вход / Профиль', edit: 'Изменить', settings: 'Настройки', aiTools: 'AI Инструменты',
+    aiAgent: 'AI Супер Агент', aiAgentDesc: 'Вопросы и анализ', aiWriter: 'Реферат / Работа',
+    aiWriterDesc: 'План и разделы', aiSummary: 'AI Конспект', aiSummaryDesc: 'Краткая суть',
+    aiQuiz: 'Тест Центр', aiQuizDesc: 'Контрольные тесты', stats: 'Статистика', projects: 'Проекты',
+    favorites: 'Избранное', customOrder: 'Индивидуальный заказ', getPro: 'Купить AI PRO',
+    maintenance: 'Ведутся технические работы.', searchPh: 'Поиск проекта или темы...',
+    sortNew: 'Сначала новые', sortCheap: 'Сначала дешевле', sortExp: 'Сначала дороже',
+    loading: 'Загрузка...', all: 'Все', favTab: '❤ Избранное', noProjects: 'Проекты не найдены.',
+    buy: 'Купить', pending: 'Проверка', download: 'Скачать', demo: 'Демо',
+    defaultDesc: 'Готовый учебный материал.', nyPrefix: 'До Нового года', nyHappy: 'С Новым годом!',
+    nyBanner: 'Встречаем Новый год', fxOff: 'Эффект: Выкл', nyLabel: 'Новый год',
+    footer: '© EduProjects PRO · Автор: Фаттохов Абдуллох · TMIU',
+    infoTab: 'Профиль', editTab: 'Фото и данные', totalBuys: 'Всего покупок',
+    facultyLbl: 'Направление', courseLbl: 'Курс', changePhoto: 'Изменить фото / данные',
+    photoLbl: 'Фото профиля', remove: 'Удалить', fullName: 'Полное ФИО',
+    contactLbl: 'Telegram (@username) или Телефон', saveProfile: 'Сохранить профиль',
+    darkMode: 'Тёмная тема (Dark mode)', seasonFx: 'Сезонная и Новогодняя атмосфера',
+    langLbl: 'Язык (UZ / RU / EN)', clearAi: 'Очистить историю AI', logout: 'Выйти из профиля',
+    saved: 'Профиль сохранён ✅', cleared: 'История AI очищена', loggedOut: 'Выход выполнен',
+    copied: 'Скопировано', checkSent: 'Чек отправлен ✅', orderSent: 'Заказ отправлен ✅',
+    payTitle: 'Оплата', promoLbl: 'Промокод', apply: 'Применить', amountLbl: 'Сумма (UZS)',
+    receiptLbl: 'Фото чека', send: 'Отправить', sending: 'Отправка...', noCard: 'Карта не указана.',
+    promoBad: 'Код не найден', deviceLbl: 'ID устройства', noBuys: 'Покупок пока нет.',
+    topicLbl: 'Тема', aiPromptPh: 'Введите тему или вопрос...', generate: 'Создать',
+    generating: 'Генерация...', history: 'История', aiErr: 'Нет связи с /api/ai.',
+    months: {1:'Январь · Каникулы',2:'Февраль · Зима',3:'Март · Весна и Навруз',4:'Апрель · Весна',5:'Май · Цветущий май',6:'Июнь · Начало лета',7:'Июль · Лето',8:'Август · Конец лета',9:'Сентябрь · Учёба и осень',10:'Октябрь · Осень',11:'Ноябрь · Предзимье',12:'Декабрь · Подготовка к НГ'}
+  },
+  en: {
+    tagline: 'AI Academic Ecosystem · Fullscreen', screen: 'Screen', purchases: 'Purchases', navBuy: 'Orders',
+    catalog: 'Catalog', myProfile: 'Profile', guest: 'Guest student', createProfileHint: 'Tap to create your profile',
+    loginBtn: 'Sign in / Profile', edit: 'Edit', settings: 'Settings', aiTools: 'AI Tools',
+    aiAgent: 'AI Super Agent', aiAgentDesc: 'Q&A and analysis', aiWriter: 'Essay / Research',
+    aiWriterDesc: 'Outline & sections', aiSummary: 'AI Summary', aiSummaryDesc: 'Key takeaways',
+    aiQuiz: 'Quiz Hub', aiQuizDesc: 'Practice tests', stats: 'Stats', projects: 'Projects',
+    favorites: 'Favorites', customOrder: 'Custom order', getPro: 'Get AI PRO',
+    maintenance: 'Under maintenance.', searchPh: 'Search projects or topics...',
+    sortNew: 'Newest first', sortCheap: 'Price: low to high', sortExp: 'Price: high to low',
+    loading: 'Loading...', all: 'All', favTab: '❤ Favorites', noProjects: 'No matching projects.',
+    buy: 'Buy now', pending: 'Pending', download: 'Download', demo: 'Demo',
+    defaultDesc: 'Ready academic document and files.', nyPrefix: 'Until New Year', nyHappy: 'Happy New Year!',
+    nyBanner: 'Welcoming the New Year', fxOff: 'FX: Off', nyLabel: 'New Year',
+    footer: '© EduProjects PRO · Author: Fattoxov Abdulloh · TMIU',
+    infoTab: 'Profile', editTab: 'Photo & info', totalBuys: 'Total orders',
+    facultyLbl: 'Major', courseLbl: 'Year', changePhoto: 'Edit photo / info',
+    photoLbl: 'Profile photo', remove: 'Remove', fullName: 'Full name',
+    contactLbl: 'Telegram (@username) or Phone', saveProfile: 'Save profile',
+    darkMode: 'Dark mode', seasonFx: 'Seasonal & New Year atmosphere',
+    langLbl: 'Language (UZ / RU / EN)', clearAi: 'Clear AI history', logout: 'Sign out',
+    saved: 'Profile saved ✅', cleared: 'AI history cleared', loggedOut: 'Signed out',
+    copied: 'Copied', checkSent: 'Receipt sent ✅', orderSent: 'Order sent ✅',
+    payTitle: 'Payment', promoLbl: 'Promo code', apply: 'Apply', amountLbl: 'Amount (UZS)',
+    receiptLbl: 'Receipt image', send: 'Submit', sending: 'Submitting...', noCard: 'No card configured.',
+    promoBad: 'Invalid code', deviceLbl: 'Device ID', noBuys: 'No purchases yet.',
+    topicLbl: 'Topic', aiPromptPh: 'Enter your topic or question...', generate: 'Generate',
+    generating: 'Generating...', history: 'History', aiErr: 'Failed to reach /api/ai.',
+    months: {1:'January · New Year',2:'February · Winter',3:'March · Spring',4:'April · Spring',5:'May · Spring',6:'June · Summer',7:'July · Summer',8:'August · Summer',9:'September · Autumn',10:'October · Autumn',11:'November · Autumn',12:'December · Holiday prep'}
+  }
 };
-let profile = { ...DEFAULT_PROFILE, ...JSON.parse(ls.get('edu_profile', '{}')) };
 
-function avatarHtml(p, size = 'mini') {
-  if (p.avatar) return `<img src="${esc(p.avatar)}" alt="${esc(p.name || 'Profil')}" style="width:100%;height:100%;object-fit:cover;display:block">`;
-  const letter = (p.name || 'T').trim().charAt(0).toUpperCase();
-  return size === 'lg' ? letter : letter;
+let LANG = ['uz','ru','en'].includes(ls.get('edu_lang','uz')) ? ls.get('edu_lang','uz') : 'uz';
+const t = k => I18N[LANG]?.[k] ?? I18N.uz[k] ?? k;
+
+function applyLang() {
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('on', b.dataset.lang === LANG));
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  syncProfileUI();
+  initSeasonAtmosphere();
+  renderChips();
+  renderProjects();
+}
+function setLang(l) {
+  if (!I18N[l]) return;
+  LANG = l;
+  ls.set('edu_lang', l);
+  profile.lang = l;
+  ls.set('edu_profile', JSON.stringify(profile));
+  db.ref('profiles/' + DEV_ID).update({ lang: l }).catch(() => {});
+  applyLang();
 }
 
+/* ===== PROFIL TIZIMI ===== */
+const DEFAULT_PROFILE = { name: '', contact: '', faculty: 'Kompyuter injiniringi', course: '2-kurs', avatar: '', lang: 'uz', createdAt: 0 };
+let profile = { ...DEFAULT_PROFILE, ...JSON.parse(ls.get('edu_profile', '{}')) };
+if (profile.lang && I18N[profile.lang]) LANG = profile.lang;
+
+function avatarHtml(p) {
+  if (p.avatar) return `<img src="${esc(p.avatar)}" alt="${esc(p.name || 'Avatar')}" style="width:100%;height:100%;object-fit:cover;display:block">`;
+  return (p.name || 'T').trim().charAt(0).toUpperCase();
+}
 function syncProfileUI() {
   const has = !!(profile.name && profile.name.trim());
-  $('hdrName').textContent = has ? profile.name.split(' ')[0] : 'Kirish / Profil';
-  $('sideName').textContent = has ? profile.name : 'Mehmon talaba';
-  $('sideMeta').textContent = has ? `${profile.course || ''} · ${profile.faculty || ''}` : 'Profil yaratish uchun bosing';
-  $('hdrAvatar').innerHTML = avatarHtml(profile, 'mini');
-  $('sideAvatar').innerHTML = avatarHtml(profile, 'lg');
+  $('hdrName').textContent = has ? profile.name.split(' ')[0] : t('loginBtn');
+  $('sideName').textContent = has ? profile.name : t('guest');
+  $('sideMeta').textContent = has ? `${profile.course || ''} · ${profile.faculty || ''}` : t('createProfileHint');
+  $('hdrAvatar').innerHTML = avatarHtml(profile);
+  $('sideAvatar').innerHTML = avatarHtml(profile);
 }
-
 function compressAvatar(file) {
   return new Promise((res, rej) => {
     const r = new FileReader();
     r.onload = () => {
       const img = new Image();
       img.onload = () => {
-        const c = document.createElement('canvas');
-        const max = 256;
+        const c = document.createElement('canvas'), max = 256;
         let w = img.width, h = img.height;
         if (w > h) { if (w > max) { h = Math.round(h * max / w); w = max; } }
         else { if (h > max) { w = Math.round(w * max / h); h = max; } }
-        c.width = w; c.height = h;
-        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
         res(c.toDataURL('image/jpeg', 0.78));
       };
-      img.onerror = rej;
-      img.src = r.result;
+      img.onerror = rej; img.src = r.result;
     };
-    r.onerror = rej;
-    r.readAsDataURL(file);
+    r.onerror = rej; r.readAsDataURL(file);
   });
 }
-
 async function saveProfileData(next, showToast = true) {
-  profile = { ...DEFAULT_PROFILE, ...profile, ...next, updatedAt: Date.now() };
+  profile = { ...DEFAULT_PROFILE, ...profile, ...next, lang: LANG, updatedAt: Date.now() };
   if (!profile.createdAt) profile.createdAt = Date.now();
   ls.set('edu_profile', JSON.stringify(profile));
   ls.set('edu_name', profile.name || '');
   ls.set('edu_contact', profile.contact || '');
   syncProfileUI();
-  try {
-    await db.ref('profiles/' + DEV_ID).update({
-      name: profile.name || '',
-      contact: profile.contact || '',
-      faculty: profile.faculty || '',
-      course: profile.course || '',
-      avatar: profile.avatar || '',
-      updatedAt: profile.updatedAt
-    });
-  } catch (e) {}
-  if (showToast) toast('Profil saqlandi ✅', 'ok');
+  db.ref('profiles/' + DEV_ID).update({ name: profile.name || '', contact: profile.contact || '', faculty: profile.faculty || '', course: profile.course || '', avatar: profile.avatar || '', lang: LANG, updatedAt: profile.updatedAt }).catch(() => {});
+  if (showToast) toast(t('saved'), 'ok');
 }
 
 function openProfileModal(initialTab = 'info') {
-  let tab = initialTab;
-  let draftAvatar = profile.avatar || '';
-  const m = modal(`<div id="pmBody"></div>`);
-
+  let tab = initialTab, draftAvatar = profile.avatar || '';
+  const m = modal('');
   const draw = () => {
     const isDark = document.documentElement.dataset.theme === 'dark';
     const fxOff = ls.get('edu_season_fx', 'on') === 'off';
     m.el.innerHTML = `
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
-        <div class="avatar-lg" id="pmAvatar">${draftAvatar ? `<img src="${esc(draftAvatar)}" style="width:100%;height:100%;object-fit:cover">` : esc((profile.name || 'T').charAt(0).toUpperCase())}</div>
+        <div class="avatar-lg">${draftAvatar ? `<img src="${esc(draftAvatar)}" style="width:100%;height:100%;object-fit:cover">` : esc((profile.name || 'T').charAt(0).toUpperCase())}</div>
         <div style="flex:1;min-width:0">
-          <h3 style="font-size:18px">${esc(profile.name || 'Profil yaratish')}</h3>
-          <div style="font-size:12px;color:var(--muted)">${esc(profile.contact || 'Kontakt kiritilmagan')} · <span class="mono">${DEV_ID}</span></div>
+          <h3 style="font-size:18px">${esc(profile.name || t('myProfile'))}</h3>
+          <div style="font-size:12px;color:var(--muted)">${esc(profile.contact || '—')} · <span class="mono">${DEV_ID}</span></div>
         </div>
       </div>
-
       <div class="tabs">
-        <button class="tab-btn ${tab === 'info' ? 'on' : ''}" data-tab="info">Profilim</button>
-        <button class="tab-btn ${tab === 'edit' ? 'on' : ''}" data-tab="edit">Rasm va ma'lumot</button>
-        <button class="tab-btn ${tab === 'settings' ? 'on' : ''}" data-tab="settings">Nastroyka</button>
+        <button class="tab-btn ${tab==='info'?'on':''}" data-tab="info">${t('infoTab')}</button>
+        <button class="tab-btn ${tab==='edit'?'on':''}" data-tab="edit">${t('editTab')}</button>
+        <button class="tab-btn ${tab==='settings'?'on':''}" data-tab="settings">${t('settings')}</button>
       </div>
-
-      <div id="tabInfo" class="${tab === 'info' ? '' : 'hidden'}">
+      <div id="tabInfo" class="${tab==='info'?'':'hidden'}">
         <div class="stat-mini" style="margin-bottom:12px">
-          <div class="stat-box"><b>${myPurchases().length}</b><span>Jami xaridlar</span></div>
-          <div class="stat-box"><b>${favs.size}</b><span>Sevimlilar</span></div>
+          <div class="stat-box"><b>${myPurchases().length}</b><span>${t('totalBuys')}</span></div>
+          <div class="stat-box"><b>${favs.size}</b><span>${t('favorites')}</span></div>
         </div>
-        <div class="status-box st-ok">Yo'nalish: ${esc(profile.faculty || '—')} · ${esc(profile.course || '—')}</div>
+        <div class="status-box st-ok">${t('facultyLbl')}: ${esc(profile.faculty||'—')} · ${esc(profile.course||'—')}</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-primary" onclick="document.querySelector('[data-tab=edit]').click()"><i class="fa-solid fa-camera"></i> Rasm / Ma'lumotni o'zgartirish</button>
-          <button class="btn btn-ghost" onclick="openMyPurchases()"><i class="fa-solid fa-bag-shopping"></i> Xaridlarim</button>
+          <button class="btn btn-primary" onclick="document.querySelector('[data-tab=edit]').click()"><i class="fa-solid fa-camera"></i> ${t('changePhoto')}</button>
+          <button class="btn btn-ghost" onclick="openMyPurchases()"><i class="fa-solid fa-bag-shopping"></i> ${t('purchases')}</button>
         </div>
       </div>
-
-      <form id="tabEdit" class="${tab === 'edit' ? '' : 'hidden'}">
-        <div class="field">
-          <label class="lbl">Profil rasmi (telefon/kompyuterdan)</label>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            <input type="file" id="avFile" accept="image/*" class="inp" style="flex:1">
-            ${draftAvatar ? `<button type="button" class="btn btn-bad btn-sm" id="avClear">O'chirish</button>` : ''}
-          </div>
-        </div>
-        <div class="field"><label class="lbl">To'liq ism-familiya</label><input class="inp" id="pName" required value="${esc(profile.name)}" placeholder="Masalan: Fattoxov Abdulloh"></div>
-        <div class="field"><label class="lbl">Telegram (@username) yoki Telefon</label><input class="inp" id="pContact" required value="${esc(profile.contact)}" placeholder="@username yoki +998..."></div>
+      <form id="tabEdit" class="${tab==='edit'?'':'hidden'}">
+        <div class="field"><label class="lbl">${t('photoLbl')}</label><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="file" id="avFile" accept="image/*" class="inp" style="flex:1">${draftAvatar?`<button type="button" class="btn btn-bad btn-sm" id="avClear">${t('remove')}</button>`:''}</div></div>
+        <div class="field"><label class="lbl">${t('fullName')}</label><input class="inp" id="pName" required value="${esc(profile.name)}"></div>
+        <div class="field"><label class="lbl">${t('contactLbl')}</label><input class="inp" id="pContact" required value="${esc(profile.contact)}"></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-          <div class="field"><label class="lbl">Kurs</label><select class="inp" id="pCourse">${['1-kurs','2-kurs','3-kurs','4-kurs','Magistr'].map(c => `<option ${profile.course===c?'selected':''}>${c}</option>`).join('')}</select></div>
-          <div class="field"><label class="lbl">Yo'nalish</label><input class="inp" id="pFaculty" value="${esc(profile.faculty)}" placeholder="Kompyuter injiniringi"></div>
+          <div class="field"><label class="lbl">${t('courseLbl')}</label><select class="inp" id="pCourse">${['1-kurs','2-kurs','3-kurs','4-kurs','Magistr'].map(c=>`<option ${profile.course===c?'selected':''}>${c}</option>`).join('')}</select></div>
+          <div class="field"><label class="lbl">${t('facultyLbl')}</label><input class="inp" id="pFaculty" value="${esc(profile.faculty)}"></div>
         </div>
-        <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-floppy-disk"></i> Profilni saqlash</button>
+        <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-floppy-disk"></i> ${t('saveProfile')}</button>
       </form>
-
-      <div id="tabSettings" class="${tab === 'settings' ? '' : 'hidden'}">
-        <label class="switch"><input type="checkbox" id="stDark" ${isDark ? 'checked' : ''}> Tungi rejim (Dark mode)</label>
-        <label class="switch"><input type="checkbox" id="stFx" ${!fxOff ? 'checked' : ''}> Fasl va Yangi yil atmosferasi (ramka, chiroq, qor)</label>
+      <div id="tabSettings" class="${tab==='settings'?'':'hidden'}">
+        <div class="field"><label class="lbl">${t('langLbl')}</label><div class="lang-switch"><button type="button" class="lang-btn ${LANG==='uz'?'on':''}" data-l="uz">UZ</button><button type="button" class="lang-btn ${LANG==='ru'?'on':''}" data-l="ru">RU</button><button type="button" class="lang-btn ${LANG==='en'?'on':''}" data-l="en">EN</button></div></div>
+        <label class="switch"><input type="checkbox" id="stDark" ${isDark?'checked':''}> ${t('darkMode')}</label>
+        <label class="switch"><input type="checkbox" id="stFx" ${!fxOff?'checked':''}> ${t('seasonFx')}</label>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-          <button class="btn btn-ghost btn-sm" id="clrAiHist"><i class="fa-solid fa-trash"></i> AI tarixni tozalash</button>
-          <button class="btn btn-bad btn-sm" id="logoutProfile"><i class="fa-solid fa-right-from-bracket"></i> Profildan chiqish</button>
+          <button class="btn btn-ghost btn-sm" id="clrAiHist"><i class="fa-solid fa-trash"></i> ${t('clearAi')}</button>
+          <button class="btn btn-bad btn-sm" id="logoutProfile"><i class="fa-solid fa-right-from-bracket"></i> ${t('logout')}</button>
         </div>
-      </div>
-    `;
-
-    m.el.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); });
-
-    const avFile = m.el.querySelector('#avFile');
-    if (avFile) avFile.onchange = async e => {
-      const f = e.target.files[0]; if (!f) return;
-      draftAvatar = await compressAvatar(f);
-      draw();
-    };
-    const avClear = m.el.querySelector('#avClear');
-    if (avClear) avClear.onclick = () => { draftAvatar = ''; draw(); };
-
-    const editForm = m.el.querySelector('#tabEdit');
-    if (editForm) editForm.onsubmit = async e => {
-      e.preventDefault();
-      await saveProfileData({
-        name: m.el.querySelector('#pName').value.trim(),
-        contact: m.el.querySelector('#pContact').value.trim(),
-        course: m.el.querySelector('#pCourse').value,
-        faculty: m.el.querySelector('#pFaculty').value.trim(),
-        avatar: draftAvatar
-      });
-      m.close();
-    };
-
-    const stDark = m.el.querySelector('#stDark');
-    if (stDark) stDark.onchange = () => { applyTheme(stDark.checked ? 'dark' : 'light'); ls.set('edu_theme', stDark.checked ? 'dark' : 'light'); };
-    const stFx = m.el.querySelector('#stFx');
-    if (stFx) stFx.onchange = () => { ls.set('edu_season_fx', stFx.checked ? 'on' : 'off'); initSeasonAtmosphere(); };
-    const clrAi = m.el.querySelector('#clrAiHist');
-    if (clrAi) clrAi.onclick = () => { ls.set('edu_ai_history', '[]'); toast('AI tarix tozalandi', 'ok'); };
-    const logoutBtn = m.el.querySelector('#logoutProfile');
-    if (logoutBtn) logoutBtn.onclick = async () => {
-      profile = { ...DEFAULT_PROFILE };
-      ls.set('edu_profile', JSON.stringify(profile));
-      syncProfileUI();
-      toast('Profildan chiqildi', 'warn');
-      m.close();
-    };
+      </div>`;
+    m.el.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;draw();});
+    m.el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);draw();});
+    const avFile = m.el.querySelector('#avFile'); if (avFile) avFile.onchange = async e => { const f=e.target.files[0]; if(f){ draftAvatar=await compressAvatar(f); draw(); } };
+    const avClear = m.el.querySelector('#avClear'); if (avClear) avClear.onclick = () => { draftAvatar=''; draw(); };
+    const editForm = m.el.querySelector('#tabEdit'); if (editForm) editForm.onsubmit = async e => { e.preventDefault(); await saveProfileData({ name:m.el.querySelector('#pName').value.trim(), contact:m.el.querySelector('#pContact').value.trim(), course:m.el.querySelector('#pCourse').value, faculty:m.el.querySelector('#pFaculty').value.trim(), avatar:draftAvatar }); m.close(); };
+    const stDark = m.el.querySelector('#stDark'); if (stDark) stDark.onchange = () => { applyTheme(stDark.checked?'dark':'light'); ls.set('edu_theme',stDark.checked?'dark':'light'); };
+    const stFx = m.el.querySelector('#stFx'); if (stFx) stFx.onchange = () => { ls.set('edu_season_fx',stFx.checked?'on':'off'); initSeasonAtmosphere(); };
+    const clrAi = m.el.querySelector('#clrAiHist'); if (clrAi) clrAi.onclick = () => { ls.set('edu_ai_history','[]'); toast(t('cleared'),'ok'); };
+    const logoutBtn = m.el.querySelector('#logoutProfile'); if (logoutBtn) logoutBtn.onclick = () => { profile={...DEFAULT_PROFILE,lang:LANG}; ls.set('edu_profile',JSON.stringify(profile)); syncProfileUI(); toast(t('loggedOut'),'warn'); m.close(); };
   };
   draw();
 }
 
-function toggleFullscreen() {
-  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
-  else document.exitFullscreen?.().catch(() => {});
-}
+function toggleFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{}); else document.exitFullscreen?.().catch(()=>{}); }
 function applyTheme(t) { document.documentElement.dataset.theme = t; }
-function toggleTheme() { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; applyTheme(t); ls.set('edu_theme', t); }
 applyTheme(ls.get('adm_theme', ls.get('edu_theme', 'dark')));
 
 function toast(msg, type = '') {
@@ -471,82 +527,54 @@ function modal(html) {
   const close = () => { ov.remove(); document.removeEventListener('keydown', onEsc); };
   const onEsc = e => { if (e.key === 'Escape') close(); };
   ov.addEventListener('mousedown', e => { if (e.target === ov) close(); });
-  document.addEventListener('keydown', onEsc);
-  document.body.appendChild(ov);
+  document.addEventListener('keydown', onEsc); document.body.appendChild(ov);
   return { el: ov.firstChild, close };
 }
 
-/* ===== FASL, OY VA YANGI YIL ATMOSFERASI ===== */
-const MONTH_THEMES = {
-  1:  { season: 'winter', name: 'Yanvar · Yangi yil davomi', symbol: '❄️', particle: 'snow' },
-  2:  { season: 'winter', name: 'Fevral · Qish nafasi', symbol: '🌨️', particle: 'snow' },
-  3:  { season: 'spring', name: 'Mart · Navro‘z va bahor', symbol: '🌸', particle: 'petal' },
-  4:  { season: 'spring', name: 'Aprel · Yashil bahor', symbol: '🌿', particle: 'petal' },
-  5:  { season: 'spring', name: 'May · Gullagan fasl', symbol: '🌼', particle: 'petal' },
-  6:  { season: 'summer', name: 'Iyun · Yoz boshlanishi', symbol: '☀️', particle: 'spark' },
-  7:  { season: 'summer', name: 'Iyul · Quyoshli yoz', symbol: '🌴', particle: 'spark' },
-  8:  { season: 'summer', name: 'Avgust · Yoz yakuni', symbol: '✨', particle: 'spark' },
-  9:  { season: 'autumn', name: 'Sentabr · O‘qish va oltin kuz', symbol: '🍂', particle: 'leaf' },
-  10: { season: 'autumn', name: 'Oktabr · Sokin kuz', symbol: '🍁', particle: 'leaf' },
-  11: { season: 'autumn', name: 'Noyabr · Qishga tayyorgarlik', symbol: '🌫️', particle: 'leaf' },
-  12: { season: 'winter', name: 'Dekabr · Yangi yilga tayyorgarlik', symbol: '🎄', particle: 'snow' }
+/* ===== FASL, OY VA YANGI YIL ===== */
+const SEASON_META = {
+  1:{s:'winter',sym:'❄️',p:'snow'},2:{s:'winter',sym:'🌨️',p:'snow'},3:{s:'spring',sym:'🌸',p:'petal'},
+  4:{s:'spring',sym:'🌿',p:'petal'},5:{s:'spring',sym:'🌼',p:'petal'},6:{s:'summer',sym:'☀️',p:'spark'},
+  7:{s:'summer',sym:'🌴',p:'spark'},8:{s:'summer',sym:'✨',p:'spark'},9:{s:'autumn',sym:'🍂',p:'leaf'},
+  10:{s:'autumn',sym:'🍁',p:'leaf'},11:{s:'autumn',sym:'🌫️',p:'leaf'},12:{s:'winter',sym:'🎄',p:'snow'}
 };
-const isNewYearWindow = now => { const m = now.getMonth() + 1, d = now.getDate(); return (m === 12 && d >= 15) || (m === 1 && d <= 12); };
-
+const isNewYearWindow = now => { const m=now.getMonth()+1,d=now.getDate(); return (m===12&&d>=15)||(m===1&&d<=12); };
 let seasonRaf = 0;
 function initSeasonAtmosphere() {
-  const now = new Date(), mInfo = MONTH_THEMES[now.getMonth() + 1] || MONTH_THEMES[12], ny = isNewYearWindow(now);
-  document.documentElement.dataset.season = mInfo.season;
-  const fxOff = ls.get('edu_season_fx', 'on') === 'off';
+  const now=new Date(), m=now.getMonth()+1, meta=SEASON_META[m]||SEASON_META[12], ny=isNewYearWindow(now);
+  document.documentElement.dataset.season = meta.s;
+  const fxOff = ls.get('edu_season_fx','on') === 'off';
   document.body.classList.toggle('no-fx', fxOff);
-  if ($('fxLabel')) $('fxLabel').textContent = fxOff ? 'Effekt: O‘chiq' : (ny ? 'Yangi yil' : mInfo.season);
-
+  if ($('fxLabel')) $('fxLabel').textContent = fxOff ? t('fxOff') : (ny ? t('nyLabel') : meta.s);
   const lights = $('nyLights');
-  if (lights) {
-    lights.classList.toggle('hidden', !ny);
-    const count = Math.min(36, Math.max(12, Math.floor(innerWidth / 42)));
-    lights.innerHTML = Array.from({ length: count }, () => '<span class="ny-bulb"></span>').join('');
-  }
-  if ($('seasonText')) $('seasonText').textContent = ny ? `🎄 Yangi yilga kirib kelmoqdamiz · ${mInfo.name} ${mInfo.symbol}` : `${mInfo.symbol} ${mInfo.name}`;
-
-  const nextYear = now.getMonth() === 0 && now.getDate() <= 12 ? now.getFullYear() : now.getFullYear() + 1;
-  const target = new Date(nextYear, 0, 1, 0, 0, 0).getTime();
+  if (lights) { lights.classList.toggle('hidden', !ny); lights.innerHTML = Array.from({length:Math.min(36,Math.max(12,Math.floor(innerWidth/42)))},()=>'<span class="ny-bulb"></span>').join(''); }
+  const mName = (I18N[LANG]?.months?.[m]) || I18N.uz.months[m];
+  if ($('seasonText')) $('seasonText').textContent = ny ? `🎄 ${t('nyBanner')} · ${mName} ${meta.sym}` : `${meta.sym} ${mName}`;
+  const nextYear = now.getMonth()===0&&now.getDate()<=12 ? now.getFullYear() : now.getFullYear()+1;
+  const target = new Date(nextYear,0,1).getTime();
   const tick = () => {
     if (!$('nyCountdown')) return;
     const diff = target - Date.now();
-    if (diff <= 0 && diff > -864e5 * 3) { $('nyCountdown').textContent = `🎉 Yangi ${nextYear}-yil muborak!`; return; }
-    $('nyCountdown').textContent = `Yangi yilgacha: ${Math.max(0, Math.floor(diff / 864e5))}k ${Math.max(0, Math.floor((diff % 864e5) / 36e5))}s`;
+    if (diff<=0 && diff>-864e5*3) { $('nyCountdown').textContent=`🎉 ${nextYear} · ${t('nyHappy')}`; return; }
+    $('nyCountdown').textContent = `${t('nyPrefix')}: ${Math.max(0,Math.floor(diff/864e5))}d ${Math.max(0,Math.floor((diff%864e5)/36e5))}h`;
   };
-  tick(); setInterval(tick, 60000);
-  startSeasonCanvas(mInfo.particle, ny);
+  tick(); clearInterval(window.__nyInt); window.__nyInt = setInterval(tick, 60000);
+  startSeasonCanvas(meta.p, ny);
 }
-function toggleSeasonFx() {
-  const next = ls.get('edu_season_fx', 'on') === 'off' ? 'on' : 'off';
-  ls.set('edu_season_fx', next);
-  toast(next === 'off' ? 'Mavsumiy effekt o‘chirildi' : 'Mavsumiy effekt yoqildi ✨', 'ok');
-  initSeasonAtmosphere();
-}
+function toggleSeasonFx() { ls.set('edu_season_fx', ls.get('edu_season_fx','on')==='off'?'on':'off'); initSeasonAtmosphere(); }
 function startSeasonCanvas(type, isNy) {
   cancelAnimationFrame(seasonRaf);
   const canvas = $('seasonCanvas');
   if (!canvas || document.body.classList.contains('no-fx') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const ctx = canvas.getContext('2d');
-  const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
-  resize(); addEventListener('resize', resize, { passive: true });
-  const total = innerWidth < 640 ? 22 : 46;
-  const colors = isNy ? ['#ffffff','#bae6fd','#fde68a','#fda4af','#86efac'] : (type === 'petal' ? ['#fbcfe8','#f9a8d4','#a7f3d0'] : type === 'leaf' ? ['#fb923c','#f59e0b','#dc2626'] : type === 'spark' ? ['#fde047','#fb923c','#fef08a'] : ['#e0f2fe','#ffffff']);
-  const drops = Array.from({ length: total }, () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: 1.8 + Math.random() * 3.4, vy: 0.6 + Math.random() * 1.4, vx: (Math.random() - 0.5) * 0.8, phase: Math.random() * Math.PI * 2, color: colors[Math.floor(Math.random() * colors.length)] }));
+  const resize = () => { canvas.width=innerWidth; canvas.height=innerHeight; };
+  resize(); addEventListener('resize', resize, {passive:true});
+  const total = innerWidth<640?22:46;
+  const colors = isNy?['#fff','#bae6fd','#fde68a','#fda4af','#86efac']:(type==='petal'?['#fbcfe8','#f9a8d4','#a7f3d0']:type==='leaf'?['#fb923c','#f59e0b','#dc2626']:type==='spark'?['#fde047','#fb923c','#fef08a']:['#e0f2fe','#fff']);
+  const drops = Array.from({length:total},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:1.8+Math.random()*3.4,vy:.6+Math.random()*1.4,vx:(Math.random()-.5)*.8,phase:Math.random()*Math.PI*2,color:colors[Math.floor(Math.random()*colors.length)]}));
   const draw = () => {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (const d of drops) {
-      d.y += d.vy; d.x += d.vx + Math.sin(d.phase += 0.02) * 0.35;
-      if (d.y > canvas.height + 12) d.y = -12;
-      if (d.x < -12) d.x = canvas.width + 12; if (d.x > canvas.width + 12) d.x = -12;
-      ctx.globalAlpha = isNy ? 0.78 : 0.55; ctx.fillStyle = d.color; ctx.beginPath();
-      if (type === 'leaf' || type === 'petal') ctx.ellipse(d.x, d.y, d.r * 1.4, d.r * 0.75, d.phase, 0, Math.PI * 2);
-      else ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(const d of drops){ d.y+=d.vy; d.x+=d.vx+Math.sin(d.phase+=.02)*.35; if(d.y>canvas.height+12)d.y=-12; if(d.x<-12)d.x=canvas.width+12; if(d.x>canvas.width+12)d.x=-12; ctx.globalAlpha=isNy?.78:.55; ctx.fillStyle=d.color; ctx.beginPath(); if(type==='leaf'||type==='petal')ctx.ellipse(d.x,d.y,d.r*1.4,d.r*.75,d.phase,0,Math.PI*2); else ctx.arc(d.x,d.y,d.r,0,Math.PI*2); ctx.fill(); }
     seasonRaf = requestAnimationFrame(draw);
   };
   draw();
@@ -556,189 +584,88 @@ const coverCache = {};
 function getCover(p) {
   if (p.coverData) return p.coverData;
   if (coverCache[p.id]) return coverCache[p.id];
-  const c = document.createElement('canvas'); c.width = 960; c.height = 540;
-  const ctx = c.getContext('2d');
-  let h = 0; const seed = (p.title || '') + (p.category || '');
-  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
-  const pal = [['#0f172a','#312e81','#818cf8'],['#0b132b','#1d4ed8','#38bdf8'],['#111827','#065f46','#34d399'],['#18181b','#7c2d12','#fb923c']][h % 4];
-  const g = ctx.createLinearGradient(0, 0, c.width, c.height); g.addColorStop(0, pal[0]); g.addColorStop(1, pal[1]);
-  ctx.fillStyle = g; ctx.fillRect(0, 0, c.width, c.height);
-  ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.beginPath(); ctx.roundRect(44, 44, c.width - 88, c.height - 88, 28); ctx.fill();
-  ctx.fillStyle = pal[2]; ctx.font = '700 22px system-ui,sans-serif';
-  ctx.fillText('EDUPROJECTS · ' + String(p.category || 'LOYIHA').toUpperCase(), 88, 114);
-  ctx.fillStyle = '#f8fafc'; ctx.font = '800 42px system-ui,sans-serif';
-  const words = String(p.title || 'Loyiha').split(/\s+/); let line = '', y = 190, lines = 0;
-  for (const w of words) {
-    const t = line ? line + ' ' + w : w;
-    if (ctx.measureText(t).width > 780 && line) { ctx.fillText(line, 88, y); line = w; y += 54; lines++; if (lines === 3) break; }
-    else line = t;
-  }
-  if (lines < 3 && line) ctx.fillText(line, 88, y);
-  ctx.fillStyle = pal[2]; ctx.beginPath(); ctx.roundRect(88, 428, 260, 50, 14); ctx.fill();
-  ctx.fillStyle = '#090d16'; ctx.font = '800 23px system-ui,sans-serif';
-  ctx.fillText(fmt(p.price) + ' UZS', 110, 461);
-  return coverCache[p.id] = c.toDataURL('image/jpeg', 0.72);
+  const c = document.createElement('canvas'); c.width=960; c.height=540; const ctx=c.getContext('2d');
+  let h=0; const seed=(p.title||'')+(p.category||''); for(let i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;
+  const pal=[['#0f172a','#312e81','#818cf8'],['#0b132b','#1d4ed8','#38bdf8'],['#111827','#065f46','#34d399'],['#18181b','#7c2d12','#fb923c']][h%4];
+  const g=ctx.createLinearGradient(0,0,c.width,c.height); g.addColorStop(0,pal[0]); g.addColorStop(1,pal[1]);
+  ctx.fillStyle=g; ctx.fillRect(0,0,c.width,c.height);
+  ctx.fillStyle='rgba(255,255,255,.06)'; ctx.beginPath(); ctx.roundRect(44,44,c.width-88,c.height-88,28); ctx.fill();
+  ctx.fillStyle=pal[2]; ctx.font='700 22px system-ui,sans-serif'; ctx.fillText('EDUPROJECTS · '+String(p.category||'LOYIHA').toUpperCase(),88,114);
+  ctx.fillStyle='#f8fafc'; ctx.font='800 42px system-ui,sans-serif';
+  const words=String(p.title||'Loyiha').split(/\s+/); let line='',y=190,lines=0;
+  for(const w of words){const tt=line?line+' '+w:w;if(ctx.measureText(tt).width>780&&line){ctx.fillText(line,88,y);line=w;y+=54;lines++;if(lines===3)break;}else line=tt;}
+  if(lines<3&&line)ctx.fillText(line,88,y);
+  ctx.fillStyle=pal[2]; ctx.beginPath(); ctx.roundRect(88,428,260,50,14); ctx.fill();
+  ctx.fillStyle='#090d16'; ctx.font='800 23px system-ui,sans-serif'; ctx.fillText(fmt(p.price)+' UZS',110,461);
+  return coverCache[p.id]=c.toDataURL('image/jpeg',.72);
 }
 
-const S = { projects: {}, purchases: {}, settings: {}, cards: {}, promos: {} };
-let activeCat = 'Hammasi', favs = new Set(JSON.parse(ls.get('edu_favs', '[]')));
-
-function toggleFav(id, e) {
-  e.stopPropagation();
-  favs.has(id) ? favs.delete(id) : favs.add(id);
-  ls.set('edu_favs', JSON.stringify([...favs]));
-  $('stFav').textContent = favs.size;
-  renderProjects();
-}
-const myPurchases = () => Object.entries(S.purchases).map(([id, v]) => ({ id, ...v })).filter(p => p.deviceId === DEV_ID).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-const isBought = pid => myPurchases().find(p => p.projectId === pid && p.status === 'approved');
-const isPending = pid => myPurchases().find(p => p.projectId === pid && p.status === 'pending');
-const isPro = () => myPurchases().some(p => p.isAiPremium && p.status === 'approved' && (!p.expiresAt || p.expiresAt > Date.now()));
+const S = { projects:{}, purchases:{}, settings:{}, cards:{}, promos:{} };
+let activeCat = '__ALL__', favs = new Set(JSON.parse(ls.get('edu_favs','[]')));
+function toggleFav(id,e){e.stopPropagation();favs.has(id)?favs.delete(id):favs.add(id);ls.set('edu_favs',JSON.stringify([...favs]));$('stFav').textContent=favs.size;renderProjects();}
+const myPurchases = () => Object.entries(S.purchases).map(([id,v])=>({id,...v})).filter(p=>p.deviceId===DEV_ID).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+const isBought = pid => myPurchases().find(p=>p.projectId===pid&&p.status==='approved');
+const isPending = pid => myPurchases().find(p=>p.projectId===pid&&p.status==='pending');
+const isPro = () => myPurchases().some(p=>p.isAiPremium&&p.status==='approved'&&(!p.expiresAt||p.expiresAt>Date.now()));
 
 function updateHeader() {
   const freeLim = Number(S.settings.free_limit ?? 5), pill = $('aiPill');
-  if (isPro()) { pill.className = 'pill pro'; pill.innerHTML = '<i class="fa-solid fa-crown"></i> AI PRO'; }
-  else { pill.className = 'pill'; pill.innerHTML = `<i class="fa-solid fa-sparkles"></i> AI: ${freeLim}/${freeLim}`; }
+  pill.className = isPro() ? 'pill pro' : 'pill';
+  pill.innerHTML = isPro() ? '<i class="fa-solid fa-crown"></i> AI PRO' : `<i class="fa-solid fa-sparkles"></i> AI: ${freeLim}/${freeLim}`;
   $('announceBox').classList.toggle('hidden', !S.settings.announcement);
   if (S.settings.announcement) $('announceTxt').textContent = S.settings.announcement;
   $('maintBox').classList.toggle('hidden', !S.settings.maintenance);
 }
-
 function renderChips() {
-  const all = Object.values(S.projects).filter(p => !p.hidden);
+  const all = Object.values(S.projects).filter(p=>!p.hidden);
   $('stCount').textContent = all.length; $('stFav').textContent = favs.size;
-  const cats = ['Hammasi', 'Sevimlilar', ...new Set(all.map(p => p.category || 'Boshqa'))];
-  $('catChips').innerHTML = cats.map(c => `<button class="chip ${activeCat === c ? 'on' : ''}" onclick="activeCat='${esc(c)}';renderChips();renderProjects()">${c === 'Sevimlilar' ? '❤ Sevimlilar' : esc(c)}</button>`).join('');
+  const cats = ['__ALL__','__FAV__',...new Set(all.map(p=>p.category||'Boshqa'))];
+  $('catChips').innerHTML = cats.map(c=>`<button class="chip ${activeCat===c?'on':''}" onclick="activeCat='${esc(c)}';renderChips();renderProjects()">${c==='__ALL__'?t('all'):(c==='__FAV__'?t('favTab'):esc(c))}</button>`).join('');
 }
-
 function renderProjects() {
-  const q = ($('searchInp').value || '').toLowerCase().trim(), sort = $('sortSel').value;
-  let list = Object.entries(S.projects).map(([id, v]) => ({ id, ...v })).filter(p => !p.hidden)
-    .filter(p => activeCat === 'Hammasi' ? true : (activeCat === 'Sevimlilar' ? favs.has(p.id) : (p.category || 'Boshqa') === activeCat))
-    .filter(p => `${p.title} ${p.description} ${p.category}`.toLowerCase().includes(q));
-  if (sort === 'cheap') list.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
-  else if (sort === 'exp') list.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
-  else list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-  if (!list.length) { $('projGrid').innerHTML = `<div class="empty"><i class="fa-regular fa-folder-open"></i> Mos loyihalar topilmadi.</div>`; return; }
-  $('projGrid').innerHTML = list.map(p => {
-    const ok = isBought(p.id), pend = isPending(p.id);
-    const btn = ok ? `<button class="btn btn-ok btn-sm" onclick="downloadProject('${p.id}')"><i class="fa-solid fa-download"></i> Yuklash</button>`
-      : (pend ? `<button class="btn btn-ghost btn-sm" disabled>Tekshirilmoqda</button>` : `<button class="btn btn-primary btn-sm" onclick="openPayModal('${p.id}')">Sotib olish</button>`);
-    return `<div class="card">
-      <div class="cover-wrap" onclick="openPreview('${p.id}')">
-        <img src="${esc(getCover(p))}" alt="${esc(p.title)}" loading="lazy">
-        <button class="fav-btn ${favs.has(p.id) ? 'on' : ''}" onclick="toggleFav('${p.id}',event)" aria-label="Sevimli"><i class="fa-${favs.has(p.id) ? 'solid' : 'regular'} fa-heart"></i></button>
-        <span class="cat-badge">${esc(p.category || 'Loyiha')}</span>
-      </div>
-      <div class="card-body">
-        <div class="card-title" onclick="openPreview('${p.id}')">${esc(p.title)}</div>
-        <div class="card-desc">${esc(p.description || 'Tayyor akademik hujjat va material.')}</div>
-        <div class="card-foot"><div class="price">${fmt(p.price)} <small style="font-size:11px;color:var(--muted)">UZS</small></div>${btn}</div>
-      </div>
-    </div>`;
+  const q = ($('searchInp').value||'').toLowerCase().trim(), sort = $('sortSel').value;
+  let list = Object.entries(S.projects).map(([id,v])=>({id,...v})).filter(p=>!p.hidden)
+    .filter(p=>activeCat==='__ALL__'?true:(activeCat==='__FAV__'?favs.has(p.id):(p.category||'Boshqa')===activeCat))
+    .filter(p=>`${p.title} ${p.description} ${p.category}`.toLowerCase().includes(q));
+  if(sort==='cheap')list.sort((a,b)=>Number(a.price||0)-Number(b.price||0));
+  else if(sort==='exp')list.sort((a,b)=>Number(b.price||0)-Number(a.price||0));
+  else list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  if(!list.length){$('projGrid').innerHTML=`<div class="empty"><i class="fa-regular fa-folder-open"></i> ${t('noProjects')}</div>`;return;}
+  $('projGrid').innerHTML = list.map(p=>{
+    const ok=isBought(p.id), pend=isPending(p.id);
+    const btn = ok?`<button class="btn btn-ok btn-sm" onclick="downloadProject('${p.id}')"><i class="fa-solid fa-download"></i> ${t('download')}</button>`
+      :(pend?`<button class="btn btn-ghost btn-sm" disabled>${t('pending')}</button>`:`<button class="btn btn-primary btn-sm" onclick="openPayModal('${p.id}')">${t('buy')}</button>`);
+    return `<div class="card"><div class="cover-wrap" onclick="openPreview('${p.id}')"><img src="${esc(getCover(p))}" alt="${esc(p.title)}" loading="lazy"><button class="fav-btn ${favs.has(p.id)?'on':''}" onclick="toggleFav('${p.id}',event)"><i class="fa-${favs.has(p.id)?'solid':'regular'} fa-heart"></i></button><span class="cat-badge">${esc(p.category||'Loyiha')}</span></div><div class="card-body"><div class="card-title" onclick="openPreview('${p.id}')">${esc(p.title)}</div><div class="card-desc">${esc(p.description||t('defaultDesc'))}</div><div class="card-foot"><div class="price">${fmt(p.price)} <small style="font-size:11px;color:var(--muted)">UZS</small></div>${btn}</div></div></div>`;
   }).join('');
 }
-
 function openPreview(pid) {
-  const p = { id: pid, ...S.projects[pid] }, ok = isBought(pid);
-  const m = modal(`<img src="${esc(getCover(p))}" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:14px">
-    <h3 style="font-size:18px;margin-bottom:4px">${esc(p.title)}</h3>
-    <p style="color:var(--muted);font-size:13px;margin-bottom:14px">${esc(p.description || 'Tayyor loyiha.')}</p>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-      <div class="price">${fmt(p.price)} UZS</div>
-      <div style="display:flex;gap:8px">
-        ${p.demoUrl ? `<a class="btn btn-ghost" href="${esc(p.demoUrl)}" target="_blank" rel="noopener">Demo</a>` : ''}
-        ${ok ? `<button class="btn btn-ok" onclick="downloadProject('${pid}')">Yuklab olish</button>` : `<button class="btn btn-primary" id="pvBuy">Sotib olish</button>`}
-      </div>
-    </div>`);
-  const b = m.el.querySelector('#pvBuy'); if (b) b.onclick = () => { m.close(); openPayModal(pid); };
+  const p = {id:pid,...S.projects[pid]}, ok = isBought(pid);
+  const m = modal(`<img src="${esc(getCover(p))}" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:14px"><h3 style="font-size:18px;margin-bottom:4px">${esc(p.title)}</h3><p style="color:var(--muted);font-size:13px;margin-bottom:14px">${esc(p.description||t('defaultDesc'))}</p><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div class="price">${fmt(p.price)} UZS</div><div style="display:flex;gap:8px">${p.demoUrl?`<a class="btn btn-ghost" href="${esc(p.demoUrl)}" target="_blank" rel="noopener">${t('demo')}</a>`:''}${ok?`<button class="btn btn-ok" onclick="downloadProject('${pid}')">${t('download')}</button>`:`<button class="btn btn-primary" id="pvBuy">${t('buy')}</button>`}</div></div>`);
+  const b=m.el.querySelector('#pvBuy'); if(b)b.onclick=()=>{m.close();openPayModal(pid);};
 }
-
-function openPayModal(pid, isAi = false) {
-  if (S.settings.maintenance) return toast('Texnik ishlar ketmoqda', 'warn');
-  const p = isAi ? { title: '👑 AI PRO (30 kun)', price: Number(S.settings.ai_price || 25000) } : S.projects[pid];
-  if (!p) return;
-  const base = Number(p.price || 0), cards = Object.values(S.cards);
-  const m = modal(`<h3 style="font-size:18px;margin-bottom:10px">To'lov: ${esc(p.title)}</h3>
-    ${cards.length ? cards.map(c => `<div class="pay-card"><div><div class="mono" style="font-weight:800">${esc(c.number)}</div><div style="font-size:12px;color:var(--muted)">${esc(c.holder)} · ${esc(c.bank || '')}</div></div><button class="btn btn-ghost btn-sm" onclick="navigator.clipboard.writeText('${esc(c.number.replace(/\s/g,''))}');toast('Nusxalandi','ok')">Nusxa</button></div>`).join('') : '<div class="status-box st-warn">Karta kiritilmagan.</div>'}
-    <form id="payForm">
-      <div class="field"><label class="lbl">Promo-kod</label><div style="display:flex;gap:8px"><input class="inp" id="promoInp" placeholder="MASALAN: TALABA20"><button type="button" class="btn btn-ghost" id="promoBtn">Qo'llash</button></div><div id="promoMsg" style="font-size:12px;margin-top:4px"></div></div>
-      <div class="field"><label class="lbl">Ismingiz</label><input class="inp" id="stName" required value="${esc(profile.name || ls.get('edu_name',''))}"></div>
-      <div class="field"><label class="lbl">Telegram / Telefon</label><input class="inp" id="stContact" required value="${esc(profile.contact || ls.get('edu_contact',''))}"></div>
-      <div class="field"><label class="lbl">Summa (UZS)</label><input class="inp" id="paidAmt" type="number" required value="${base}"></div>
-      <div class="field"><label class="lbl">Chek rasmi</label><input class="inp" id="rcFile" type="file" accept="image/*" required></div>
-      <button type="submit" class="btn btn-primary btn-block" id="paySubmit">Yuborish</button>
-    </form>`);
-  const g = k => m.el.querySelector('#' + k);
-  g('promoBtn').onclick = () => {
-    const pr = S.promos[g('promoInp').value.trim().toUpperCase()];
-    if (!pr || pr.active === false) { g('promoMsg').innerHTML = '<span style="color:var(--bad)">Kod topilmadi</span>'; return; }
-    const disc = pr.type === 'percent' ? Math.round(base * (Number(pr.value || 0) / 100)) : Number(pr.value || 0);
-    g('paidAmt').value = Math.max(0, base - disc);
-    g('promoMsg').innerHTML = `<span style="color:var(--ok)">-${fmt(disc)} UZS chegirma</span>`;
-  };
-  g('payForm').onsubmit = async e => {
-    e.preventDefault(); const f = g('rcFile').files[0]; if (!f) return;
-    const btn = g('paySubmit'); btn.disabled = true; btn.textContent = 'Yuborilmoqda...';
-    const dataUrl = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
-    const name = g('stName').value.trim(), contact = g('stContact').value.trim();
-    if (!profile.name) await saveProfileData({ name, contact }, false);
-    const id = db.ref('purchases').push().key;
-    await db.ref().update({
-      ['purchases/' + id]: { deviceId: DEV_ID, projectId: isAi ? null : pid, isAiPremium: isAi, studentName: name, studentContact: contact, paidAmount: Number(g('paidAmt').value), status: 'pending', createdAt: Date.now() },
-      ['receipts/' + id]: { data: dataUrl, name: f.name }
-    });
-    toast('Chek yuborildi ✅', 'ok'); m.close();
-  };
+function openPayModal(pid, isAi=false) {
+  if(S.settings.maintenance)return toast(t('maintenance'),'warn');
+  const p = isAi ? {title:'👑 AI PRO (30d)',price:Number(S.settings.ai_price||25000)} : S.projects[pid];
+  if(!p)return;
+  const base=Number(p.price||0), cards=Object.values(S.cards);
+  const m = modal(`<h3 style="font-size:18px;margin-bottom:10px">${t('payTitle')}: ${esc(p.title)}</h3>${cards.length?cards.map(c=>`<div class="pay-card"><div><div class="mono" style="font-weight:800">${esc(c.number)}</div><div style="font-size:12px;color:var(--muted)">${esc(c.holder)} · ${esc(c.bank||'')}</div></div><button class="btn btn-ghost btn-sm" onclick="navigator.clipboard.writeText('${esc(c.number.replace(/\s/g,''))}');toast(t('copied'),'ok')">Copy</button></div>`).join(''):`<div class="status-box st-warn">${t('noCard')}</div>`}<form id="payForm"><div class="field"><label class="lbl">${t('promoLbl')}</label><div style="display:flex;gap:8px"><input class="inp" id="promoInp"><button type="button" class="btn btn-ghost" id="promoBtn">${t('apply')}</button></div><div id="promoMsg" style="font-size:12px;margin-top:4px"></div></div><div class="field"><label class="lbl">${t('fullName')}</label><input class="inp" id="stName" required value="${esc(profile.name||'')}"></div><div class="field"><label class="lbl">${t('contactLbl')}</label><input class="inp" id="stContact" required value="${esc(profile.contact||'')}"></div><div class="field"><label class="lbl">${t('amountLbl')}</label><input class="inp" id="paidAmt" type="number" required value="${base}"></div><div class="field"><label class="lbl">${t('receiptLbl')}</label><input class="inp" id="rcFile" type="file" accept="image/*" required></div><button type="submit" class="btn btn-primary btn-block" id="paySubmit">${t('send')}</button></form>`);
+  const g=k=>m.el.querySelector('#'+k);
+  g('promoBtn').onclick=()=>{const pr=S.promos[g('promoInp').value.trim().toUpperCase()];if(!pr||pr.active===false){g('promoMsg').innerHTML=`<span style="color:var(--bad)">${t('promoBad')}</span>`;return;}const disc=pr.type==='percent'?Math.round(base*(Number(pr.value||0)/100)):Number(pr.value||0);g('paidAmt').value=Math.max(0,base-disc);g('promoMsg').innerHTML=`<span style="color:var(--ok)">-${fmt(disc)} UZS</span>`;};
+  g('payForm').onsubmit=async e=>{e.preventDefault();const f=g('rcFile').files[0];if(!f)return;const btn=g('paySubmit');btn.disabled=true;btn.textContent=t('sending');const dataUrl=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f);});const name=g('stName').value.trim(),contact=g('stContact').value.trim();if(!profile.name)await saveProfileData({name,contact},false);const id=db.ref('purchases').push().key;await db.ref().update({['purchases/'+id]:{deviceId:DEV_ID,projectId:isAi?null:pid,isAiPremium:isAi,studentName:name,studentContact:contact,paidAmount:Number(g('paidAmt').value),status:'pending',createdAt:Date.now()},['receipts/'+id]:{data:dataUrl,name:f.name}});toast(t('checkSent'),'ok');m.close();};
 }
 const openProModal = () => openPayModal(null, true);
+async function downloadProject(pid){const d=(await db.ref('project_files/'+pid).once('value')).val();if(!d)return toast('File not found','err');if(d.url)return window.open(d.url,'_blank','noopener');if(d.data){const a=document.createElement('a');a.href=d.data;a.download=d.name||'project';a.click();toast(t('download'),'ok');}}
+function openMyPurchases(){const list=myPurchases();modal(`<h3 style="font-size:18px;margin-bottom:4px">${t('purchases')}</h3><div style="font-size:12px;color:var(--muted);margin-bottom:12px">${t('deviceLbl')}: <span class="mono">${DEV_ID}</span></div>${list.length?list.map(p=>`<div class="status-box ${p.status==='approved'?'st-ok':(p.status==='pending'?'st-warn':'st-bad')}" style="display:flex;justify-content:space-between;align-items:center"><div><b>${esc(p.isAiPremium?'👑 AI PRO':(S.projects[p.projectId]?.title||'Project'))}</b><div style="font-size:11.5px">${esc(p.status)} · ${fmt(p.paidAmount)} UZS</div></div>${p.status==='approved'&&!p.isAiPremium?`<button class="btn btn-ok btn-sm" onclick="downloadProject('${p.projectId}')">${t('download')}</button>`:''}</div>`).join(''):`<div style="color:var(--muted)">${t('noBuys')}</div>`}`);}
+function openOrderModal(){const m=modal(`<h3 style="font-size:18px;margin-bottom:10px">${t('customOrder')}</h3><form id="ordForm"><div class="field"><label class="lbl">${t('fullName')}</label><input class="inp" id="oName" required value="${esc(profile.name||'')}"></div><div class="field"><label class="lbl">${t('contactLbl')}</label><input class="inp" id="oCont" required value="${esc(profile.contact||'')}"></div><div class="field"><label class="lbl">${t('topicLbl')}</label><textarea class="inp" id="oTopic" rows="3" required></textarea></div><button type="submit" class="btn btn-primary btn-block">${t('send')}</button></form>`);m.el.querySelector('#ordForm').onsubmit=async e=>{e.preventDefault();await db.ref('orders').push({studentName:m.el.querySelector('#oName').value.trim(),studentContact:m.el.querySelector('#oCont').value.trim(),topic:m.el.querySelector('#oTopic').value.trim(),lang:LANG,createdAt:Date.now()});toast(t('orderSent'),'ok');m.close();};}
+function openAiTool(tool){const map={agent:t('aiAgent'),writer:t('aiWriter'),summary:t('aiSummary'),quiz:t('aiQuiz')};const hist=JSON.parse(ls.get('edu_ai_history','[]')).slice(0,6);modal(`<h3 style="font-size:18px;margin-bottom:10px">${map[tool]||'AI'}</h3><div class="field"><textarea class="inp" id="aiPrompt" rows="3" placeholder="${t('aiPromptPh')}"></textarea></div><button class="btn btn-primary btn-block" onclick="runAi('${tool}')">${t('generate')}</button><div id="aiOut" style="margin-top:12px;font-size:13px;white-space:pre-wrap"></div>${hist.length?`<div style="margin-top:14px;border-top:1px solid var(--border);padding-top:10px;font-size:12px;color:var(--muted)"><b>${t('history')}:</b>${hist.map(h=>`<div>• ${esc(h.title)}</div>`).join('')}</div>`:''}`);}
+async function runAi(tool){const q=document.querySelector('#aiPrompt')?.value.trim(),out=document.querySelector('#aiOut');if(!q)return;out.textContent=t('generating');try{const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool,prompt:q,lang:LANG,deviceId:DEV_ID})});const d=await r.json(),txt=d.text||d.result||d.error||'—';out.textContent=txt;const h=JSON.parse(ls.get('edu_ai_history','[]'));h.unshift({tool,title:q.slice(0,70),content:txt});ls.set('edu_ai_history',JSON.stringify(h.slice(0,20)));}catch(e){out.textContent=t('aiErr');}}
 
-async function downloadProject(pid) {
-  const d = (await db.ref('project_files/' + pid).once('value')).val();
-  if (!d) return toast('Fayl topilmadi', 'err');
-  if (d.url) return window.open(d.url, '_blank', 'noopener');
-  if (d.data) { const a = document.createElement('a'); a.href = d.data; a.download = d.name || 'loyiha'; a.click(); toast('Yuklanmoqda ✅', 'ok'); }
-}
-
-function openMyPurchases() {
-  const list = myPurchases();
-  modal(`<h3 style="font-size:18px;margin-bottom:4px">Xaridlarim</h3>
-    <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Qurilma kodi: <span class="mono">${DEV_ID}</span></div>
-    ${list.length ? list.map(p => `<div class="status-box ${p.status === 'approved' ? 'st-ok' : (p.status === 'pending' ? 'st-warn' : 'st-bad')}" style="display:flex;justify-content:space-between;align-items:center"><div><b>${esc(p.isAiPremium ? '👑 AI PRO' : (S.projects[p.projectId]?.title || 'Loyiha'))}</b><div style="font-size:11.5px">${esc(p.status)} · ${fmt(p.paidAmount)} UZS</div></div>${p.status === 'approved' && !p.isAiPremium ? `<button class="btn btn-ok btn-sm" onclick="downloadProject('${p.projectId}')">Yuklash</button>` : ''}</div>`).join('') : '<div style="color:var(--muted)">Xaridlar yo\'q.</div>'}`);
-}
-
-function openOrderModal() {
-  const m = modal(`<h3 style="font-size:18px;margin-bottom:10px">Shaxsiy zakaz</h3><form id="ordForm"><div class="field"><label class="lbl">Ism</label><input class="inp" id="oName" required value="${esc(profile.name || ls.get('edu_name',''))}"></div><div class="field"><label class="lbl">Kontakt</label><input class="inp" id="oCont" required value="${esc(profile.contact || ls.get('edu_contact',''))}"></div><div class="field"><label class="lbl">Mavzu</label><textarea class="inp" id="oTopic" rows="3" required></textarea></div><button type="submit" class="btn btn-primary btn-block">Yuborish</button></form>`);
-  m.el.querySelector('#ordForm').onsubmit = async e => { e.preventDefault(); await db.ref('orders').push({ studentName: m.el.querySelector('#oName').value.trim(), studentContact: m.el.querySelector('#oCont').value.trim(), topic: m.el.querySelector('#oTopic').value.trim(), createdAt: Date.now() }); toast('Zakaz yuborildi ✅', 'ok'); m.close(); };
-}
-
-function openAiTool(tool) {
-  const titles = { agent: 'AI Super Agent', writer: 'Referat / Ilmiy ish', summary: 'AI Konspekt', quiz: 'Test Markazi' };
-  const hist = JSON.parse(ls.get('edu_ai_history', '[]')).slice(0, 6);
-  modal(`<h3 style="font-size:18px;margin-bottom:10px">${titles[tool] || 'AI Yordamchi'}</h3>
-    <div class="field"><textarea class="inp" id="aiPrompt" rows="3" placeholder="Mavzu yoki savolingizni kiriting..."></textarea></div>
-    <button class="btn btn-primary btn-block" onclick="runAi('${tool}')">Yaratish</button>
-    <div id="aiOut" style="margin-top:12px;font-size:13px;white-space:pre-wrap"></div>
-    ${hist.length ? `<div style="margin-top:14px;border-top:1px solid var(--border);padding-top:10px;font-size:12px;color:var(--muted)"><b>Tarix:</b>${hist.map(h => `<div>• ${esc(h.title)}</div>`).join('')}</div>` : ''}`);
-}
-async function runAi(tool) {
-  const q = document.querySelector('#aiPrompt')?.value.trim(), out = document.querySelector('#aiOut');
-  if (!q) return; out.textContent = 'Tayyorlanmoqda...';
-  try {
-    const r = await fetch('/api/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tool, prompt: q, deviceId: DEV_ID }) });
-    const d = await r.json(), txt = d.text || d.result || d.error || 'Javob olinmadi.';
-    out.textContent = txt;
-    const h = JSON.parse(ls.get('edu_ai_history', '[]')); h.unshift({ tool, title: q.slice(0, 70), content: txt }); ls.set('edu_ai_history', JSON.stringify(h.slice(0, 20)));
-  } catch (e) { out.textContent = '/api/ai bilan bog\'lanib bo\'lmadi.'; }
-}
-
-syncProfileUI();
-initSeasonAtmosphere();
+applyLang();
 if (!profile.name) setTimeout(() => openProfileModal('edit'), 500);
 
-db.ref('projects').on('value', s => { S.projects = s.val() || {}; renderChips(); renderProjects(); }, () => { $('projGrid').innerHTML = `<div class="empty" style="color:var(--bad)">Loyihalarni yuklab bo'lmadi.</div>`; });
-db.ref('purchases').on('value', s => { S.purchases = s.val() || {}; updateHeader(); renderProjects(); });
-db.ref('settings').on('value', s => { S.settings = s.val() || {}; S.cards = S.settings.cards || {}; S.promos = S.settings.promos || {}; updateHeader(); });
+db.ref('projects').on('value',s=>{S.projects=s.val()||{};renderChips();renderProjects();},()=>{$('projGrid').innerHTML=`<div class="empty" style="color:var(--bad)">${t('noProjects')}</div>`;});
+db.ref('purchases').on('value',s=>{S.purchases=s.val()||{};updateHeader();renderProjects();});
+db.ref('settings').on('value',s=>{S.settings=s.val()||{};S.cards=S.settings.cards||{};S.promos=S.settings.promos||{};updateHeader();});
 </script>
 </body>
 </html>
