@@ -1,157 +1,153 @@
 <!DOCTYPE html>
-<html lang="uz" data-theme="dark" data-season="winter">
+<html lang="uz" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#060a13">
-<meta name="description" content="EduProjects PRO — Talabalar portali, kunlik Premium, 4 burchak NY bezagi, qor va chat.">
+<meta name="theme-color" content="#050814">
+<meta name="description" content="EDUProjects PRO — Ultimate Student Platform. Akademik marketplace, AI vositalari, Talabalar forumi va shaxsiy kabinet.">
 <link rel="manifest" href="/manifest.json">
-<title>EduProjects PRO · AI Akademik Ekotizim</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<title>EDUProjects PRO · Ultimate Student Platform</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <style>
 :root{
-  --bg:#f4f6fb;--surface:#ffffff;--surface2:#eef2f9;--border:#dde4f0;--text:#0f172a;--muted:#64748b;
-  --accent:#4f46e5;--accent2:#7c3aed;--accent-soft:rgba(79,70,229,.12);
-  --ok:#059669;--ok-soft:rgba(5,150,105,.12);--warn:#d97706;--warn-soft:rgba(217,119,6,.12);
-  --bad:#dc2626;--bad-soft:rgba(220,38,38,.12);--shadow:0 12px 32px rgba(15,23,42,.08);
-  --s-glow:rgba(56,189,248,.24);--s-accent:#38bdf8;--s-border:rgba(125,211,252,.42);
-}
-:root[data-theme="dark"]{
-  --bg:#060a13;--surface:#0d1426;--surface2:#141e36;--border:#223052;--text:#eef2ff;--muted:#94a3b8;
-  --accent:#818cf8;--accent2:#a78bfa;--accent-soft:rgba(129,140,248,.14);
-  --ok:#34d399;--ok-soft:rgba(52,211,153,.14);--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);
-  --bad:#f87171;--bad-soft:rgba(248,113,113,.14);--shadow:0 16px 40px rgba(0,0,0,.48);
+  --bg:#050814;--bg2:#0a1024;--surface:rgba(13,20,42,.74);--surface2:rgba(20,30,60,.78);
+  --border:rgba(129,140,248,.22);--text:#eef2ff;--muted:#94a3b8;
+  --accent:#7c3aed;--accent2:#38bdf8;--neon:#22d3ee;
+  --grad:linear-gradient(135deg,#6366f1 0%,#8b5cf6 52%,#06b6d4 100%);
+  --accent-soft:rgba(124,58,237,.16);--ok:#34d399;--ok-soft:rgba(52,211,153,.14);
+  --warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--bad:#f87171;--bad-soft:rgba(248,113,113,.14);
+  --shadow:0 18px 46px rgba(0,0,0,.52);--blur:blur(18px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%;width:100%}
-body{background:var(--bg);color:var(--text);font:14px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;overflow-x:hidden}
+body{
+  background:radial-gradient(circle at 12% 10%,rgba(124,58,237,.24),transparent 34%),
+             radial-gradient(circle at 88% 12%,rgba(34,211,238,.18),transparent 36%),
+             radial-gradient(circle at 50% 90%,rgba(79,70,229,.16),transparent 40%),
+             linear-gradient(180deg,#040711 0%,#060b1c 100%);
+  color:var(--text);font:14px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;overflow-x:hidden;
+}
 button,input,select,textarea,a{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.hidden{display:none!important}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+.hidden{display:none!important}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 
-/* 4 burchak Yangi yil bezagi + qor */
-.season-frame{position:fixed;inset:0;pointer-events:none;z-index:80;box-shadow:inset 0 0 0 2px var(--s-border),inset 0 0 54px var(--s-glow)}
-.ny-lights{position:fixed;top:0;left:0;right:0;height:18px;pointer-events:none;z-index:82;display:flex;justify-content:space-around;padding:0 8px}
-.ny-bulb{width:8px;height:12px;border-radius:0 0 999px 999px;animation:nyBlink 1.8s infinite alternate ease-in-out;box-shadow:0 2px 10px currentColor}
-.ny-bulb:nth-child(4n+1){background:#f43f5e;color:#f43f5e;animation-delay:0s}
-.ny-bulb:nth-child(4n+2){background:#fbbf24;color:#fbbf24;animation-delay:.4s}
-.ny-bulb:nth-child(4n+3){background:#34d399;color:#34d399;animation-delay:.8s}
-.ny-bulb:nth-child(4n+4){background:#38bdf8;color:#38bdf8;animation-delay:1.2s}
-@keyframes nyBlink{0%{opacity:.45;transform:scale(.92)}100%{opacity:1;transform:scale(1.1)}}
-.ny-corner{position:fixed;pointer-events:none;z-index:81;font-size:clamp(24px,3.2vw,42px);line-height:1;filter:drop-shadow(0 6px 16px rgba(0,0,0,.45));user-select:none}
-.ny-corner.tl{top:10px;left:12px;transform:rotate(-8deg)}.ny-corner.tr{top:10px;right:12px;transform:rotate(8deg)}
-.ny-corner.bl{bottom:12px;left:12px;transform:rotate(6deg)}.ny-corner.br{bottom:12px;right:12px;transform:rotate(-6deg)}
-.ny-corner span{display:inline-block;animation:nySway 3.2s ease-in-out infinite alternate}
-.ny-corner.tr span{animation-delay:.6s}.ny-corner.bl span{animation-delay:1.1s}.ny-corner.br span{animation-delay:1.7s}
-@keyframes nySway{0%{transform:translateY(0) rotate(-3deg)}100%{transform:translateY(-4px) rotate(4deg)}}
-.season-canvas{position:fixed;inset:0;pointer-events:none;z-index:79}
-body.no-fx .season-frame,body.no-fx .ny-lights,body.no-fx .ny-corner,body.no-fx .season-canvas,body.no-fx .gift-fab{display:none!important}
+/* 4 burchak Yangi yil & Qor */
+.season-frame{position:fixed;inset:0;pointer-events:none;z-index:70;box-shadow:inset 0 0 0 1px rgba(56,189,248,.22),inset 0 0 56px rgba(124,58,237,.18)}
+.ny-corner{position:fixed;pointer-events:none;z-index:71;font-size:clamp(22px,2.8vw,36px);filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));user-select:none}
+.ny-corner.tl{top:10px;left:12px}.ny-corner.tr{top:10px;right:12px}.ny-corner.bl{bottom:12px;left:12px}.ny-corner.br{bottom:12px;right:12px}
+.season-canvas{position:fixed;inset:0;pointer-events:none;z-index:69}
+body.no-fx .season-frame,body.no-fx .ny-corner,body.no-fx .season-canvas{display:none!important}
 
-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 86%,transparent);border-bottom:1px solid var(--border);padding:11px clamp(12px,2.2vw,28px)}
-.h-in{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:11px;min-width:0}
-.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#4f46e5,#8b5cf6);display:grid;place-items:center;color:#fff;font-size:18px;flex-shrink:0}
-.brand b{display:block;font-size:15.5px;line-height:1.15}.brand span{font-size:11.5px;color:var(--muted);display:block}
-.h-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
-.pill{position:relative;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);font-size:12px;font-weight:700;white-space:nowrap;text-decoration:none}
-.pill.pro{background:linear-gradient(135deg,rgba(245,158,11,.22),rgba(234,88,12,.18));border-color:rgba(245,158,11,.55);color:var(--warn)}
-.badge-dot{background:var(--bad);color:#fff;font-size:10px;padding:1px 6px;border-radius:999px;font-weight:800}
-.avatar-pill{padding:3px 10px 3px 4px;gap:8px}
-.avatar-mini{width:28px;height:28px;border-radius:50%;object-fit:cover;background:var(--accent-soft);display:grid;place-items:center;font-weight:800;font-size:12px;color:var(--accent);overflow:hidden}
-.lang-switch{display:inline-flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:2px}
-.lang-btn{padding:4px 8px;border-radius:999px;font-size:11px;font-weight:800;color:var(--muted)}
-.lang-btn.on{background:var(--accent);color:#fff}
+header{position:sticky;top:0;z-index:60;backdrop-filter:var(--blur);background:rgba(5,8,20,.78);border-bottom:1px solid var(--border);padding:10px clamp(12px,2.2vw,26px)}
+.h-in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo{width:40px;height:40px;border-radius:13px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:18px;box-shadow:0 0 24px rgba(99,102,241,.48)}
+.brand b{display:block;font-size:15.5px;letter-spacing:.01em}.brand span{font-size:11px;color:var(--neon);font-weight:700;display:block}
+.h-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pill{position:relative;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);font-size:12px;font-weight:700;backdrop-filter:var(--blur);transition:.16s;text-decoration:none}
+.pill:hover{border-color:var(--neon);transform:translateY(-1px)}
+.pill.pro{background:linear-gradient(135deg,rgba(245,158,11,.22),rgba(124,58,237,.24));border-color:rgba(251,191,36,.5);color:var(--warn)}
+.badge-dot{background:#f43f5e;color:#fff;font-size:10px;padding:1px 6px;border-radius:999px;font-weight:800}
+.avatar-mini{width:26px;height:26px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:11px;font-weight:800;overflow:hidden}
+.avatar-mini img,.avatar-lg img{width:100%;height:100%;object-fit:cover}
 
-.shell{width:100%;padding:18px clamp(12px,2.2vw,28px) 92px;display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px;align-items:start}
-.sidebar{position:sticky;top:74px;display:flex;flex-direction:column;gap:14px}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
-.panel h3{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:7px}
-.profile-card{display:flex;align-items:center;gap:12px;padding:10px;border-radius:15px;background:var(--surface2);border:1px solid var(--border);margin-bottom:10px;cursor:pointer}
-.avatar-lg{width:56px;height:56px;border-radius:18px;object-fit:cover;background:linear-gradient(135deg,#4f46e5,#8b5cf6);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:800;flex-shrink:0;overflow:hidden;border:2px solid var(--border)}
-.tool-btn{width:100%;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:14px;text-align:left;background:var(--surface2);border:1px solid transparent;margin-bottom:8px;transition:.14s}
-.tool-btn:hover{border-color:var(--accent);transform:translateX(2px)}
-.tool-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;flex-shrink:0}
-.tag-pro{margin-left:auto;background:var(--ok-soft);color:var(--ok);font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px}
-.stat-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stat-box{background:var(--surface2);border:1px solid var(--border);border-radius:13px;padding:10px}
-.stat-box b{display:block;font-size:16px}.stat-box span{font-size:11px;color:var(--muted)}
+.shell{display:grid;grid-template-columns:285px minmax(0,1fr);gap:18px;padding:18px clamp(12px,2.2vw,26px) 96px;align-items:start}
+.sidebar{position:sticky;top:76px;display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--surface);backdrop-filter:var(--blur);border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.panel h3{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.nav-list{display:flex;flex-direction:column;gap:5px}
+.nav-btn{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:13px;font-size:13px;font-weight:700;color:var(--muted);text-align:left;transition:.15s;border:1px solid transparent}
+.nav-btn:hover{color:var(--text);background:rgba(255,255,255,.04);border-color:var(--border)}
+.nav-btn.on{color:#fff;background:linear-gradient(90deg,rgba(99,102,241,.28),rgba(6,182,212,.16));border-color:rgba(56,189,248,.45);box-shadow:0 0 18px rgba(56,189,248,.14)}
+.nav-btn .ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.06);font-size:13px}
+.profile-mini{display:flex;align-items:center;gap:11px;padding:10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--border);cursor:pointer;margin-bottom:10px}
+.avatar-lg{width:54px;height:54px;border-radius:16px;background:var(--grad);display:grid;place-items:center;font-size:20px;font-weight:800;overflow:hidden;flex-shrink:0}
 
-.season-badge-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:14px;margin-bottom:12px;background:linear-gradient(90deg,var(--surface2),color-mix(in srgb,var(--s-accent) 18%,var(--surface)));border:1px solid var(--s-border);font-size:12.5px;font-weight:700}
-.announce{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:14px;padding:11px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
-.status-box{padding:10px 13px;border-radius:12px;font-size:12.5px;font-weight:600;margin-bottom:10px}
-.st-ok{background:var(--ok-soft);color:var(--ok)}.st-warn{background:var(--warn-soft);color:var(--warn)}.st-bad{background:var(--bad-soft);color:var(--bad)}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:24px;margin-bottom:16px;background:linear-gradient(135deg,rgba(79,70,229,.34) 0%,rgba(124,58,237,.28) 46%,rgba(6,182,212,.22) 100%);border:1px solid rgba(129,140,248,.38);box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(22px,3vw,32px);font-weight:800;line-height:1.18;margin-bottom:8px}
+.hero p{color:#cbd5e1;max-width:650px;font-size:13.5px;margin-bottom:14px}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap}
+.hero-chip{background:rgba(5,8,20,.45);border:1px solid rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700}
 
-.search-bar{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;box-shadow:var(--shadow)}
-.filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.inp{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 13px;outline:none}
-.inp:focus{border-color:var(--accent)}
+.status-box{padding:10px 13px;border-radius:13px;font-size:12.5px;font-weight:600;margin-bottom:10px}
+.st-ok{background:var(--ok-soft);color:var(--ok);border:1px solid rgba(52,211,153,.28)}
+.st-warn{background:var(--warn-soft);color:var(--warn);border:1px solid rgba(251,191,36,.28)}
+.st-bad{background:var(--bad-soft);color:var(--bad);border:1px solid rgba(248,113,113,.28)}
+
+.inp{width:100%;background:rgba(5,8,20,.65);border:1px solid var(--border);border-radius:12px;padding:10px 13px;outline:none;color:var(--text)}
+.inp:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(34,211,238,.14)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:12px;font-weight:700;font-size:12.5px;min-height:40px;text-decoration:none;transition:.15s}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(99,102,241,.35)}
+.btn-primary:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn-ok{background:var(--ok);color:#042016}.btn-ghost{background:rgba(255,255,255,.06);border:1px solid var(--border)}.btn-bad{background:var(--bad-soft);color:var(--bad)}
+.btn-sm{padding:6px 11px;min-height:34px;font-size:12px;border-radius:10px}.btn-block{width:100%}
+
+.search-bar{display:flex;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:12px;margin-bottom:10px;backdrop-filter:var(--blur)}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin-bottom:14px}
-.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.chip.on{background:var(--grad);border-color:transparent;color:#fff}
 
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:.16s}
-.card:hover{transform:translateY(-3px);border-color:var(--accent)}
-.cover-wrap{position:relative;aspect-ratio:16/9;background:var(--surface2);overflow:hidden;cursor:pointer}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:.18s;backdrop-filter:var(--blur)}
+.card:hover{transform:translateY(-4px);border-color:var(--neon);box-shadow:0 18px 40px rgba(34,211,238,.12)}
+.cover-wrap{position:relative;aspect-ratio:16/9;background:#0a1228;overflow:hidden;cursor:pointer}
 .cover-wrap img{width:100%;height:100%;object-fit:cover;display:block}
-.fav-btn{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(6,10,19,.68);color:#fff;display:grid;place-items:center}
+.fav-btn{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(5,8,20,.72);color:#fff;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16)}
 .fav-btn.on{color:#fb7185}
-.cat-badge{position:absolute;left:10px;bottom:10px;background:rgba(6,10,19,.74);color:#f8fafc;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700}
+.disc-badge{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,#f43f5e,#f59e0b);color:#fff;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:800}
+.cat-badge{position:absolute;left:10px;bottom:10px;background:rgba(5,8,20,.78);color:#e2e8f0;padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:700;border:1px solid rgba(255,255,255,.14)}
 .card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
-.meta-tags{display:flex;gap:6px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);font-weight:700}
-.meta-tags span{background:var(--surface2);padding:2px 8px;border-radius:999px;border:1px solid var(--border)}
+.meta-tags{display:flex;gap:5px;flex-wrap:wrap;font-size:10.5px;color:#cbd5e1;font-weight:700}
+.meta-tags span{background:rgba(255,255,255,.06);padding:2px 8px;border-radius:999px;border:1px solid var(--border)}
 .card-title{font-weight:800;font-size:14.5px;line-height:1.3;cursor:pointer}
 .card-desc{color:var(--muted);font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card-foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.price{font-size:17px;font-weight:800}
+.card-foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid rgba(255,255,255,.06)}
+.price{font-size:16.5px;font-weight:800;color:#fff}.old-price{font-size:11px;color:var(--muted);text-decoration:line-through;display:block}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:12px;font-weight:700;font-size:12.5px;min-height:40px;text-decoration:none}
-.btn-primary{background:linear-gradient(135deg,#4f46e5,#8b5cf6);color:#fff}
-.btn-ok{background:var(--ok);color:#06281d}.btn-ghost{background:var(--surface2);border:1px solid var(--border)}.btn-bad{background:var(--bad-soft);color:var(--bad)}
-.btn-sm{padding:7px 11px;min-height:34px;font-size:12px;border-radius:10px}.btn-block{width:100%}
-.empty{grid-column:1/-1;text-align:center;padding:44px 16px;color:var(--muted);background:var(--surface);border:1px dashed var(--border);border-radius:18px}
-
-.chat-wrap{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px}
-.thread-list{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow-y:auto}
-.thread-item{text-align:left;padding:9px 10px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);font-size:12px}
-.thread-item.on{border-color:var(--accent);background:var(--accent-soft)}
-.chat-box{height:290px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px;background:var(--surface2);border-radius:14px;border:1px solid var(--border);margin-bottom:10px}
-.msg{padding:9px 12px;border-radius:14px;max-width:84%;font-size:13px;word-break:break-word}
-.msg.user{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
-.msg.admin{align-self:flex-start;background:var(--surface);border:1px solid var(--border);border-bottom-left-radius:4px}
-.msg small{display:flex;justify-content:space-between;gap:8px;font-size:10px;opacity:.78;margin-top:4px}
-
-.gift-fab{position:fixed;left:18px;bottom:18px;z-index:86;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:linear-gradient(135deg,#f43f5e,#f59e0b);color:#fff;font-weight:800;font-size:13px;box-shadow:0 14px 30px rgba(244,63,94,.38)}
-.gift-fab.claimed{background:var(--surface2);color:var(--muted);border:1px solid var(--border);box-shadow:var(--shadow)}
-
-.m-nav{display:none}
-.overlay{position:fixed;inset:0;background:rgba(4,7,15,.72);backdrop-filter:blur(7px);z-index:90;display:flex;align-items:center;justify-content:center;padding:14px}
-.modal{background:var(--surface);border:1px solid var(--border);border-radius:22px;width:100%;max-width:720px;max-height:92vh;overflow-y:auto;padding:22px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .field{margin-bottom:12px}.lbl{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px}
-.tabs{display:flex;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--border);padding-bottom:8px;flex-wrap:wrap}
-.tab-btn{padding:7px 13px;border-radius:10px;font-weight:700;font-size:12.5px;color:var(--muted)}.tab-btn.on{background:var(--accent-soft);color:var(--accent)}
-.switch{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:13px;margin-bottom:10px}.switch input{width:18px;height:18px;accent-color:var(--accent)}
-.pay-card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.review-item{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:12.5px}
+
+/* Chat & Forum */
+.chat-shell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px}
+.chat-box{height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:12px;background:rgba(5,8,20,.56);border:1px solid var(--border);border-radius:16px;margin-bottom:10px}
+.msg{padding:10px 13px;border-radius:15px;max-width:85%;font-size:13px;word-break:break-word;line-height:1.5}
+.msg.user{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:4px}
+.msg.admin,.msg.ai{align-self:flex-start;background:rgba(20,30,60,.86);border:1px solid var(--border);border-bottom-left-radius:4px}
+.msg small{display:flex;justify-content:space-between;gap:10px;font-size:10px;opacity:.78;margin-top:4px}
+.msg pre{background:#040711;padding:8px 10px;border-radius:10px;overflow-x:auto;margin:6px 0;font-size:12px;border:1px solid var(--border)}
+
+/* Slayd preview */
+.slide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:14px}
+.slide-card{aspect-ratio:16/9;border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.18);box-shadow:var(--shadow);background:linear-gradient(135deg,#0f172a,#312e81)}
+.slide-card h4{font-size:15px;font-weight:800;color:#38bdf8}.slide-card p{font-size:12px;color:#e2e8f0}
+
+.gift-fab{position:fixed;left:18px;bottom:18px;z-index:75;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:linear-gradient(135deg,#f43f5e,#f59e0b);color:#fff;font-weight:800;font-size:13px;box-shadow:0 14px 30px rgba(244,63,94,.4)}
+.gift-fab.claimed{background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
+.overlay{position:fixed;inset:0;background:rgba(3,5,14,.78);backdrop-filter:blur(8px);z-index:90;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal{background:#0b1226;border:1px solid var(--border);border-radius:22px;width:100%;max-width:760px;max-height:92vh;overflow-y:auto;padding:22px;box-shadow:var(--shadow)}
+.pay-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.m-nav{display:none}
 #toasts{position:fixed;right:16px;bottom:16px;z-index:120;display:flex;flex-direction:column;gap:8px;width:min(92vw,340px)}
-.toast{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:11px 14px;font-size:13px;box-shadow:var(--shadow)}
+.toast{background:#0e1730;border:1px solid var(--border);border-left:4px solid var(--neon);border-radius:12px;padding:11px 14px;font-size:13px;box-shadow:var(--shadow)}
 .toast.ok{border-left-color:var(--ok)}.toast.err{border-left-color:var(--bad)}.toast.warn{border-left-color:var(--warn)}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;padding-top:16px;border-top:1px solid var(--border)}
 
-@media(max-width:960px){.shell{grid-template-columns:1fr;padding:14px 12px 92px}.sidebar{position:static}.chat-wrap{grid-template-columns:1fr}}
+@media(max-width:980px){.shell{grid-template-columns:1fr}.sidebar{position:static}.chat-shell{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
 @media(max-width:640px){
-  .brand span,.h-actions .hide-sm{display:none}.pgrid{grid-template-columns:1fr}.gift-fab{left:12px;bottom:76px;padding:9px 13px;font-size:12px}
-  .m-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--surface);border-top:1px solid var(--border);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-  .m-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:12px;color:var(--muted);font-size:10.5px;font-weight:700}
-  .m-nav button.on{color:var(--accent);background:var(--accent-soft)}
+  .h-actions .hide-sm,.brand span{display:none}.pgrid{grid-template-columns:1fr}
+  .gift-fab{left:12px;bottom:76px;padding:9px 13px;font-size:12px}
+  .m-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:65;background:rgba(5,8,20,.94);backdrop-filter:var(--blur);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .m-nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;color:var(--muted);font-size:10px;font-weight:700}
+  .m-nav button.on{color:var(--neon);background:rgba(34,211,238,.12)}
   #toasts{bottom:78px;right:12px;left:12px;width:auto}
 }
 </style>
@@ -159,31 +155,23 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;paddi
 <body>
 
 <div class="season-frame" aria-hidden="true"></div>
-<div class="ny-lights" id="nyLights" aria-hidden="true"></div>
-<div class="ny-corner tl" aria-hidden="true"><span>🎄</span></div>
-<div class="ny-corner tr" aria-hidden="true"><span>❄️</span></div>
-<div class="ny-corner bl" aria-hidden="true"><span>🎁</span></div>
-<div class="ny-corner br" aria-hidden="true"><span>✨</span></div>
+<div class="ny-corner tl" aria-hidden="true">🎄</div>
+<div class="ny-corner tr" aria-hidden="true">❄️</div>
+<div class="ny-corner bl" aria-hidden="true">🎁</div>
+<div class="ny-corner br" aria-hidden="true">✨</div>
 <canvas class="season-canvas" id="seasonCanvas" aria-hidden="true"></canvas>
 
 <header>
   <div class="h-in">
-    <div class="brand">
+    <div class="brand" onclick="switchView('market')">
       <div class="logo"><i class="fa-solid fa-graduation-cap"></i></div>
-      <div><b>EduProjects PRO</b><span>AI Akademik Ekotizim</span></div>
+      <div><b>EDUProjects PRO</b><span>Ultimate Student Platform</span></div>
     </div>
     <div class="h-actions">
-      <button class="pill hidden" id="installBtn" onclick="installPwa()"><i class="fa-solid fa-download"></i> <span class="hide-sm">App</span></button>
-      <div class="lang-switch">
-        <button class="lang-btn on" data-lang="uz" onclick="setLang('uz')">UZ</button>
-        <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
-        <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
-      </div>
-      <button class="pill" onclick="toggleSeasonFx()"><i class="fa-solid fa-snowflake"></i> <span class="hide-sm" id="fxLabel">Qor</span></button>
-      <button class="pill" onclick="openStudentsLounge()"><i class="fa-solid fa-users"></i> <span class="hide-sm">Talabalar chati</span></button>
-      <button class="pill" onclick="openInboxModal()"><i class="fa-brands fa-telegram"></i> <span class="hide-sm">Chat</span> <span class="badge-dot hidden" id="hdrChatBadge">0</span></button>
-      <button class="pill" onclick="openMyPurchases()"><i class="fa-solid fa-bag-shopping"></i> <span class="hide-sm">Xaridlarim</span></button>
-      <button class="pill avatar-pill" onclick="openProfileModal('info')"><span class="avatar-mini" id="hdrAvatar">?</span><span class="hide-sm" id="hdrName">Profilim</span></button>
+      <button class="pill" onclick="toggleFx()"><i class="fa-solid fa-snowflake"></i> <span class="hide-sm">Qor</span></button>
+      <button class="pill" onclick="switchView('forum')"><i class="fa-solid fa-users"></i> <span class="hide-sm">Forum</span></button>
+      <button class="pill" onclick="switchView('support')"><i class="fa-solid fa-headset"></i> <span class="hide-sm">Chat</span> <span class="badge-dot hidden" id="hdrChatBadge">0</span></button>
+      <button class="pill" onclick="switchView('cabinet')"><span class="avatar-mini" id="hdrAvatar">?</span><span class="hide-sm" id="hdrName">Kabinet</span></button>
       <button class="pill pro" id="aiPill" onclick="openProModal()"><i class="fa-solid fa-crown"></i> Kunlik PRO</button>
     </div>
   </div>
@@ -192,71 +180,243 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;paddi
 <div class="shell">
   <aside class="sidebar">
     <div class="panel">
-      <h3><i class="fa-solid fa-user-graduate"></i> Profilim</h3>
-      <div class="profile-card" onclick="openProfileModal('info')">
+      <div class="profile-mini" onclick="switchView('cabinet')">
         <div class="avatar-lg" id="sideAvatar">?</div>
-        <div style="min-width:0;flex:1"><b id="sideName">Mehmon talaba</b><small id="sideMeta">Profil yaratish uchun bosing</small></div>
+        <div style="min-width:0;flex:1"><b id="sideName">Mehmon talaba</b><div style="font-size:11.5px;color:var(--muted)" id="sideMeta">Profilni to‘ldiring</div></div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        <button class="btn btn-ghost btn-sm" onclick="openProfileModal('edit')"><i class="fa-solid fa-pen"></i> Tahrir</button>
-        <button class="btn btn-ghost btn-sm" onclick="openProfileModal('settings')"><i class="fa-solid fa-gear"></i> Nastroyka</button>
+      <div class="nav-list" id="sideNav">
+        <button class="nav-btn on" data-view="market"><span class="ic"><i class="fa-solid fa-store"></i></span> Marketplace</button>
+        <button class="nav-btn" data-view="agent"><span class="ic"><i class="fa-solid fa-robot"></i></span> AI Super Agent</button>
+        <button class="nav-btn" data-view="referat"><span class="ic"><i class="fa-solid fa-file-word"></i></span> AI Referat</button>
+        <button class="nav-btn" data-view="slides"><span class="ic"><i class="fa-solid fa-person-chalkboard"></i></span> AI Prezentatsiya</button>
+        <button class="nav-btn" data-view="test"><span class="ic"><i class="fa-solid fa-list-check"></i></span> AI Test</button>
+        <button class="nav-btn" data-view="pdf"><span class="ic"><i class="fa-solid fa-file-pdf"></i></span> AI PDF Tahlilchi</button>
+        <button class="nav-btn" data-view="konspekt"><span class="ic"><i class="fa-solid fa-book-open"></i></span> AI Konspekt</button>
+        <button class="nav-btn" data-view="forum"><span class="ic"><i class="fa-solid fa-comments"></i></span> Talabalar Chati</button>
+        <button class="nav-btn" data-view="support"><span class="ic"><i class="fa-solid fa-headset"></i></span> Admin & Support</button>
+        <button class="nav-btn" data-view="cabinet"><span class="ic"><i class="fa-solid fa-user-gear"></i></span> Shaxsiy Kabinet</button>
       </div>
     </div>
 
     <div class="panel">
       <h3><i class="fa-solid fa-crown"></i> Bugungi Premium</h3>
-      <div class="status-box st-warn" id="dailyProCard" style="margin-bottom:10px">Yuklanmoqda...</div>
+      <div class="status-box st-warn" id="dailyProCard">Yuklanmoqda...</div>
       <button class="btn btn-primary btn-block" onclick="openProModal()"><i class="fa-solid fa-bolt"></i> Bugungi PRO ni olish</button>
-    </div>
-
-    <div class="panel">
-      <h3><i class="fa-solid fa-wand-magic-sparkles"></i> AI Vositalar</h3>
-      <button class="tool-btn" onclick="openAiTool('agent')"><div class="tool-ic" style="background:#4f46e5"><i class="fa-solid fa-robot"></i></div><div><b>AI Super Agent</b><small>Savol-javob va tahlil</small></div></button>
-      <button class="tool-btn" onclick="openAiTool('writer')"><div class="tool-ic" style="background:#059669"><i class="fa-solid fa-file-word"></i></div><div><b>Referat / Ilmiy ish</b><small>Reja va bo'limlar</small></div><span class="tag-pro">PRO</span></button>
-      <button class="tool-btn" onclick="openAiTool('summary')"><div class="tool-ic" style="background:#0284c7"><i class="fa-solid fa-book-open"></i></div><div><b>AI Konspekt</b><small>Qisqa mazmun</small></div></button>
-      <button class="tool-btn" onclick="openAiTool('quiz')"><div class="tool-ic" style="background:#d97706"><i class="fa-solid fa-list-check"></i></div><div><b>Test Markazi</b><small>Nazorat testlari</small></div></button>
-    </div>
-
-    <div class="panel">
-      <h3><i class="fa-solid fa-chart-simple"></i> Statistika</h3>
-      <div class="stat-mini" style="margin-bottom:10px">
-        <div class="stat-box"><b id="stCount">0</b><span>Loyihalar</span></div>
-        <div class="stat-box"><b id="stFav">0</b><span>Sevimlilar</span></div>
-      </div>
-      <button class="btn btn-primary btn-block" style="margin-bottom:8px" onclick="openOrderModal()"><i class="fa-solid fa-paper-plane"></i> Shaxsiy zakaz</button>
-      <button class="btn btn-ghost btn-block" style="margin-bottom:8px" onclick="openSupportDesk()"><i class="fa-solid fa-headset"></i> Yordam / Support</button>
-      <a class="btn btn-ghost btn-block" id="tgSupportLink" href="https://t.me/abdulloh_20070804" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> @abdulloh_20070804</a>
     </div>
   </aside>
 
   <main>
-    <div class="season-badge-bar">
-      <span>🎄 Yangi yil shukuhi · Qor yog‘moqda</span>
-      <span class="mono" id="nyCountdown" style="color:var(--s-accent)"></span>
-    </div>
-    <div id="announceBox" class="announce hidden"><i class="fa-solid fa-bullhorn"></i><span id="announceTxt"></span></div>
-    <div id="maintBox" class="status-box st-bad hidden"><i class="fa-solid fa-screwdriver-wrench"></i> Texnik ishlar olib borilmoqda.</div>
+    <!-- 1. MARKETPLACE -->
+    <section id="view-market">
+      <div class="hero">
+        <h1>EDUProjects PRO ga xush kelibsiz 🚀</h1>
+        <p>Akademik loyihalar, mustaqil ishlar, referatlar, prezentatsiyalar va 6 ta kuchli AI vositasi — barchasi bitta zamonaviy talaba ekotizimida.</p>
+        <div class="hero-stats">
+          <span class="hero-chip"><i class="fa-solid fa-layer-group"></i> <span id="stCount">0</span> loyiha</span>
+          <span class="hero-chip"><i class="fa-solid fa-heart" style="color:#fb7185"></i> <span id="stFav">0</span> sevimli</span>
+          <span class="hero-chip"><i class="fa-solid fa-gift" style="color:#fbbf24"></i> 2 kunlik Sovg‘a</span>
+          <span class="hero-chip"><i class="fa-solid fa-shield-halved" style="color:#34d399"></i> Xavfsiz to‘lov</span>
+        </div>
+      </div>
 
-    <div class="search-bar">
-      <input class="inp" id="searchInp" style="flex:1;min-width:200px" placeholder="Loyiha yoki mavzu nomini qidiring..." oninput="renderProjects()">
-      <select class="inp" id="sortSel" style="width:200px" onchange="renderProjects()">
-        <option value="new">Yangi qo'shilgan</option>
-        <option value="cheap">Arzonidan qimmatiga</option>
-        <option value="exp">Qimmatidan arzoniga</option>
-      </select>
-    </div>
-    <div class="filter-row">
-      <select class="inp" id="courseFilter" style="width:auto;min-width:140px" onchange="renderProjects()">
-        <option value="">Kurs: Barchasi</option><option value="1-kurs">1-kurs</option><option value="2-kurs">2-kurs</option><option value="3-kurs">3-kurs</option><option value="4-kurs">4-kurs</option>
-      </select>
-      <select class="inp" id="formatFilter" style="width:auto;min-width:140px" onchange="renderProjects()">
-        <option value="">Format: Barchasi</option><option value="DOCX">DOCX</option><option value="PPTX">PPTX</option><option value="PDF">PDF</option><option value="ZIP">ZIP</option>
-      </select>
-      <input class="inp" id="maxPriceInp" type="number" style="width:170px" placeholder="Max narx (UZS)" oninput="renderProjects()">
-    </div>
-    <div class="chips" id="catChips"></div>
-    <div class="pgrid" id="projGrid"></div>
-    <footer>© EduProjects PRO · Muallif: Fattoxov Abdulloh · @abdulloh_20070804</footer>
+      <div id="announceBox" class="status-box st-ok hidden"></div>
+      <div id="maintBox" class="status-box st-bad hidden">Texnik ishlar olib borilmoqda.</div>
+
+      <div class="search-bar">
+        <input class="inp" id="searchInp" style="flex:1;min-width:220px" placeholder="Loyiha, mavzu, fan yoki muallif qidirish..." oninput="renderProjects()">
+        <select class="inp" id="sortSel" style="width:190px" onchange="renderProjects()">
+          <option value="new">Yangi qo‘shilgan</option>
+          <option value="pop">Mashhurlik bo‘yicha</option>
+          <option value="rate">Reyting bo‘yicha</option>
+          <option value="cheap">Arzonidan qimmatiga</option>
+          <option value="exp">Qimmatidan arzoniga</option>
+        </select>
+      </div>
+      <div class="filter-row">
+        <select class="inp" id="courseFilter" style="width:auto;min-width:135px" onchange="renderProjects()">
+          <option value="">Kurs: Barchasi</option><option>1-kurs</option><option>2-kurs</option><option>3-kurs</option><option>4-kurs</option>
+        </select>
+        <select class="inp" id="formatFilter" style="width:auto;min-width:135px" onchange="renderProjects()">
+          <option value="">Format: Barchasi</option><option>DOCX</option><option>PPTX</option><option>PDF</option><option>ZIP</option>
+        </select>
+        <input class="inp" id="maxPriceInp" type="number" style="width:170px" placeholder="Max narx (UZS)" oninput="renderProjects()">
+        <button class="btn btn-ghost btn-sm" onclick="openOrderModal()"><i class="fa-solid fa-paper-plane"></i> Shaxsiy zakaz</button>
+      </div>
+      <div class="chips" id="catChips"></div>
+      <div class="pgrid" id="projGrid"></div>
+    </section>
+
+    <!-- 2. AI SUPER AGENT -->
+    <section id="view-agent" class="hidden">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+          <div><h2 style="font-size:20px">🤖 AI Super Agent</h2><div style="font-size:12px;color:var(--muted)">Savol-javob, kod, tahlil, rasm/PDF bo‘yicha yordam</div></div>
+          <div style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" onclick="newAiChat()">+ Yangi suhbat</button><button class="btn btn-ghost btn-sm" onclick="clearAiHistory()">Tarixni tozalash</button></div>
+        </div>
+        <div class="chat-shell">
+          <div class="panel" style="padding:10px;max-height:430px;overflow-y:auto" id="aiHistList"></div>
+          <div>
+            <div class="chat-box" id="aiChatBox"></div>
+            <form id="aiAgentForm" style="display:flex;gap:8px;flex-wrap:wrap">
+              <label class="btn btn-ghost btn-sm" style="cursor:pointer"><i class="fa-solid fa-paperclip"></i><input type="file" id="aiAttach" class="hidden" accept=".txt,.md,.pdf,image/*"></label>
+              <input class="inp" id="aiAgentInp" style="flex:1;min-width:180px" placeholder="Savolingizni yozing..." required>
+              <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Yuborish</button>
+            </form>
+            <div id="aiAttachLbl" style="font-size:11.5px;color:var(--neon);margin-top:6px"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. AI REFERAT -->
+    <section id="view-referat" class="hidden">
+      <div class="panel">
+        <h2 style="font-size:20px;margin-bottom:12px">📄 AI Referat Generator</h2>
+        <div class="grid2">
+          <div class="field"><label class="lbl">Mavzu</label><input class="inp" id="refTopic" placeholder="Masalan: Sun'iy intellektning ta'limdagi o'rni"></div>
+          <div class="field"><label class="lbl">Fan</label><input class="inp" id="refSubject" placeholder="Masalan: Kompyuter injiniringi"></div>
+          <div class="field"><label class="lbl">Til</label><select class="inp" id="refLang"><option>O‘zbekcha</option><option>Ruscha</option><option>Inglizcha</option></select></div>
+          <div class="field"><label class="lbl">Sahifalar soni</label><select class="inp" id="refPages"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+          <button class="btn btn-primary" onclick="generateReferat()"><i class="fa-solid fa-wand-magic-sparkles"></i> Referat yaratish</button>
+          <button class="btn btn-ghost" onclick="exportDocx('referatOut','referat.doc')"><i class="fa-solid fa-file-word"></i> DOCX eksport</button>
+          <button class="btn btn-ghost" onclick="printSection('referatOut')"><i class="fa-solid fa-file-pdf"></i> PDF / Print</button>
+        </div>
+        <div id="referatOut" class="status-box" style="background:rgba(5,8,20,.65);border:1px solid var(--border);white-space:pre-wrap;min-height:180px">Referat shu yerda yaratiladi (Reja, Kirish, Asosiy qism, Xulosa, Adabiyotlar).</div>
+      </div>
+    </section>
+
+    <!-- 4. AI PREZENTATSIYA -->
+    <section id="view-slides" class="hidden">
+      <div class="panel">
+        <h2 style="font-size:20px;margin-bottom:12px">🎨 AI Prezentatsiya (16:9)</h2>
+        <div class="grid3">
+          <div class="field"><label class="lbl">Mavzu</label><input class="inp" id="slTopic" placeholder="Mavzuni kiriting..."></div>
+          <div class="field"><label class="lbl">Slaydlar soni</label><select class="inp" id="slCount"><option>5</option><option selected>8</option><option>12</option><option>15</option></select></div>
+          <div class="field"><label class="lbl">Dizayn shabloni</label><select class="inp" id="slTheme"><option value="neon">Neon Cyber Dark</option><option value="royal">Royal Purple</option><option value="ocean">Deep Ocean Blue</option></select></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="generateSlides()"><i class="fa-solid fa-wand-magic-sparkles"></i> Slaydlar yaratish</button>
+          <button class="btn btn-ghost" onclick="printSection('slidesOut')"><i class="fa-solid fa-file-pdf"></i> PDF eksport</button>
+        </div>
+        <div id="slidesOut" class="slide-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. AI TEST -->
+    <section id="view-test" class="hidden">
+      <div class="panel">
+        <h2 style="font-size:20px;margin-bottom:12px">📝 AI Test Markazi</h2>
+        <div class="grid3">
+          <div class="field"><label class="lbl">Mavzu</label><input class="inp" id="testTopic" placeholder="Masalan: PostgreSQL asoslari"></div>
+          <div class="field"><label class="lbl">Savollar soni</label><select class="inp" id="testCount"><option>10</option><option>20</option><option>25</option><option>50</option><option>100</option></select></div>
+          <div class="field"><label class="lbl">Daraja</label><select class="inp" id="testLevel"><option>Oson</option><option selected>O‘rta</option><option>Qiyin</option></select></div>
+        </div>
+        <button class="btn btn-primary" onclick="generateTest()"><i class="fa-solid fa-play"></i> Testni boshlash</button>
+        <div id="testOut" style="margin-top:16px"></div>
+      </div>
+    </section>
+
+    <!-- 6. AI PDF TAHLILCHI -->
+    <section id="view-pdf" class="hidden">
+      <div class="panel">
+        <h2 style="font-size:20px;margin-bottom:12px">📑 AI PDF Tahlilchi</h2>
+        <div class="field"><label class="lbl">PDF yoki matnli hujjat yuklang</label><input class="inp" type="file" id="pdfFile" accept=".pdf,.txt,.md"></div>
+        <div class="field"><label class="lbl">Savolingiz (ixtiyoriy)</label><input class="inp" id="pdfQ" placeholder="Hujjatdan nimani ajratib beray?"></div>
+        <button class="btn btn-primary" onclick="analyzePdf()"><i class="fa-solid fa-magnifying-glass"></i> Tahlil qilish</button>
+        <div id="pdfOut" class="status-box" style="margin-top:14px;background:rgba(5,8,20,.65);border:1px solid var(--border);white-space:pre-wrap;min-height:140px">Hujjat tahlili shu yerda chiqadi.</div>
+      </div>
+    </section>
+
+    <!-- 7. AI KONSPEKT -->
+    <section id="view-konspekt" class="hidden">
+      <div class="panel">
+        <h2 style="font-size:20px;margin-bottom:12px">📚 AI Konspekt</h2>
+        <div class="field"><label class="lbl">Mavzu yoki matn</label><textarea class="inp" id="konInp" rows="4" placeholder="Mavzu nomi yoki ma'ruza matnini joylang..."></textarea></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <button class="btn btn-primary" onclick="generateKonspekt()"><i class="fa-solid fa-wand-magic-sparkles"></i> Konspekt yaratish</button>
+          <button class="btn btn-ghost" onclick="exportDocx('konOut','konspekt.doc')"><i class="fa-solid fa-file-word"></i> DOCX</button>
+          <button class="btn btn-ghost" onclick="printSection('konOut')"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+        </div>
+        <div id="konOut" class="status-box" style="background:rgba(5,8,20,.65);border:1px solid var(--border);white-space:pre-wrap;min-height:150px">Muhim tushunchalar, formulalar va qisqa xulosa shu yerda yaratiladi.</div>
+      </div>
+    </section>
+
+    <!-- 8. TALABALAR FORUM VA CHAT -->
+    <section id="view-forum" class="hidden">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+          <div><h2 style="font-size:20px">💬 Talabalar Chati & Forum</h2><div style="font-size:12px;color:var(--muted)">Guruhlar bo‘yicha o‘zaro suhbat</div></div>
+          <input class="inp" id="forumSearch" style="max-width:240px" placeholder="Forumda qidirish..." oninput="renderForum()">
+        </div>
+        <div class="chips" id="forumRooms"></div>
+        <div class="chat-box" id="loungeBox"></div>
+        <form id="loungeForm" style="display:flex;gap:8px">
+          <input class="inp" id="loungeInp" maxlength="500" placeholder="Guruhga xabar yozing..." required>
+          <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 9. SUPPORT & ADMIN CHAT -->
+    <section id="view-support" class="hidden">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+          <div><h2 style="font-size:20px">🎧 Admin & Support</h2><div style="font-size:12px;color:var(--muted)">To‘lov, zakaz va savollar bo‘yicha jonli aloqa</div></div>
+          <a class="btn btn-ghost btn-sm" id="tgSupportLink" href="https://t.me/abdulloh_20070804" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> @abdulloh_20070804</a>
+        </div>
+        <div class="chat-shell">
+          <div class="panel" style="padding:10px">
+            <button class="btn btn-primary btn-sm btn-block" style="margin-bottom:8px" onclick="openOrderModal()">+ Shaxsiy zakaz</button>
+            <button class="btn btn-ghost btn-sm btn-block" style="margin-bottom:10px" onclick="openSupportModal()">+ Yangi murojaat</button>
+            <div id="supThreads" style="display:flex;flex-direction:column;gap:6px"></div>
+          </div>
+          <div>
+            <div class="chat-box" id="uChatBox"></div>
+            <form id="uChatForm" style="display:flex;gap:8px">
+              <input class="inp" id="uChatInp" placeholder="Adminga xabar yozing..." required>
+              <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. SHAXSIY KABINET -->
+    <section id="view-cabinet" class="hidden">
+      <div class="panel">
+        <h2 style="font-size:20px;margin-bottom:14px">👤 Shaxsiy Kabinet</h2>
+        <div class="grid2">
+          <form id="cabForm">
+            <div class="field"><label class="lbl">Profil rasmi</label><input type="file" id="cabAvatar" class="inp" accept="image/*"></div>
+            <div class="field"><label class="lbl">Ism va familiya</label><input class="inp" id="cabName" required></div>
+            <div class="grid2">
+              <div class="field"><label class="lbl">Username</label><input class="inp" id="cabUser" placeholder="@abdulloh20070804"></div>
+              <div class="field"><label class="lbl">Email</label><input class="inp" id="cabEmail" type="email"></div>
+            </div>
+            <div class="grid2">
+              <div class="field"><label class="lbl">Telefon / Telegram</label><input class="inp" id="cabContact" required></div>
+              <div class="field"><label class="lbl">Kurs</label><select class="inp" id="cabCourse"><option>1-kurs</option><option>2-kurs</option><option>3-kurs</option><option>4-kurs</option><option>Magistr</option></select></div>
+            </div>
+            <div class="field"><label class="lbl">Universitet</label><input class="inp" id="cabUni" placeholder="Toshkent Menejment va Iqtisodiyot Instituti"></div>
+            <div class="grid2">
+              <div class="field"><label class="lbl">Fakultet</label><input class="inp" id="cabFac"></div>
+              <div class="field"><label class="lbl">Yo‘nalish</label><input class="inp" id="cabDir"></div>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Profilni saqlash</button>
+          </form>
+          <div>
+            <h3 style="margin-bottom:8px;color:var(--neon)">Xaridlarim & To‘lovlar tarixi</h3>
+            <div id="cabPurchases" style="max-height:280px;overflow-y:auto;margin-bottom:14px"></div>
+            <h3 style="margin-bottom:8px;color:var(--neon)">Test tarixi</h3>
+            <div id="cabTests" style="max-height:180px;overflow-y:auto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>© EDUProjects PRO · Ultimate Student Platform · Muallif: Fattoxov Abdulloh · @abdulloh_20070804</footer>
   </main>
 </div>
 
@@ -264,11 +424,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;paddi
   <span>🎁</span><span id="giftFabLabel">Sovg‘a · 2 kun</span>
 </button>
 
-<nav class="m-nav">
-  <button class="on" onclick="scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-house"></i><span>Katalog</span></button>
-  <button onclick="openStudentsLounge()"><i class="fa-solid fa-users"></i><span>Talabalar</span></button>
-  <button onclick="openInboxModal()"><i class="fa-brands fa-telegram"></i><span>Chat</span></button>
-  <button onclick="openProfileModal('info')"><i class="fa-solid fa-user"></i><span>Profilim</span></button>
+<nav class="m-nav" id="mNav">
+  <button class="on" data-view="market"><i class="fa-solid fa-store"></i><span>Market</span></button>
+  <button data-view="agent"><i class="fa-solid fa-robot"></i><span>AI</span></button>
+  <button data-view="forum"><i class="fa-solid fa-comments"></i><span>Forum</span></button>
+  <button data-view="support"><i class="fa-solid fa-headset"></i><span>Chat</span></button>
+  <button data-view="cabinet"><i class="fa-solid fa-user"></i><span>Kabinet</span></button>
 </nav>
 <div id="toasts" aria-live="polite"></div>
 
@@ -279,256 +440,303 @@ const db = firebase.database();
 
 const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), fmt = n => Number(n || 0).toLocaleString('ru-RU');
 const ls = { get:(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v;}catch{return d;}}, set:(k,v)=>{try{localStorage.setItem(k,v);}catch{}} };
-const DEV_ID = ls.get('edu_dev_id', '') || (id => (ls.set('edu_dev_id', id), id))('dev_' + Math.random().toString(36).slice(2, 11));
+const DEV_ID = ls.get('edu_dev_id','') || (id => (ls.set('edu_dev_id',id),id))('dev_'+Math.random().toString(36).slice(2,11));
+const toast = (m,t='') => { const e=document.createElement('div'); e.className='toast '+t; e.textContent=m; $('toasts').appendChild(e); setTimeout(()=>{e.style.opacity='0';setTimeout(()=>e.remove(),280);},3400); };
+const modal = h => { const o=document.createElement('div'); o.className='overlay'; o.innerHTML=`<div class="modal">${h}</div>`; const close=()=>{o.remove();}; o.addEventListener('mousedown',e=>{if(e.target===o)close();}); document.body.appendChild(o); return{el:o.firstChild,close}; };
 
-let deferredPrompt = null;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; $('installBtn')?.classList.remove('hidden'); });
-async function installPwa(){ if(!deferredPrompt)return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; $('installBtn')?.classList.add('hidden'); }
-if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
-
-let LANG = ['uz','ru','en'].includes(ls.get('edu_lang','uz')) ? ls.get('edu_lang','uz') : 'uz';
-function setLang(l){ LANG=l; ls.set('edu_lang',l); document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('on',b.dataset.lang===l)); renderChips(); renderProjects(); }
-function applyTheme(t){ document.documentElement.dataset.theme=t; }
-applyTheme(ls.get('adm_theme',ls.get('edu_theme','dark')));
-function toast(msg,type=''){ const el=document.createElement('div'); el.className='toast '+type; el.textContent=msg; $('toasts').appendChild(el); setTimeout(()=>{el.style.opacity='0';setTimeout(()=>el.remove(),300);},3500); }
-function modal(html){ const ov=document.createElement('div'); ov.className='overlay'; ov.innerHTML=`<div class="modal" role="dialog" aria-modal="true">${html}</div>`; const close=()=>{ov.remove();document.removeEventListener('keydown',onEsc);}; const onEsc=e=>{if(e.key==='Escape')close();}; ov.addEventListener('mousedown',e=>{if(e.target===ov)close();}); document.addEventListener('keydown',onEsc); document.body.appendChild(ov); return{el:ov.firstChild,close}; }
-
-// Qor va 4 burchak NY
-let seasonRaf = 0;
-function initSeasonAtmosphere(){
-  const fxOff = ls.get('edu_season_fx','on') === 'off';
-  document.body.classList.toggle('no-fx', fxOff);
-  if($('fxLabel')) $('fxLabel').textContent = fxOff ? 'Qor: Off' : 'Qor';
-  const lights = $('nyLights');
-  if(lights) lights.innerHTML = Array.from({length:Math.min(36,Math.max(12,Math.floor(innerWidth/42)))},()=>'<span class="ny-bulb"></span>').join('');
-  const now=new Date(), ny=now.getMonth()===0&&now.getDate()<=12?now.getFullYear():now.getFullYear()+1, target=new Date(ny,0,1).getTime();
-  const tick=()=>{ if(!$('nyCountdown'))return; const d=target-Date.now(); $('nyCountdown').textContent=d<=0?`🎉 ${ny}`:`${Math.max(0,Math.floor(d/864e5))}d ${Math.max(0,Math.floor((d%864e5)/36e5))}h`; };
-  tick(); clearInterval(window.__nyInt); window.__nyInt=setInterval(tick,60000);
-  startSnowCanvas();
+// Navigatsiya
+let currentView = 'market';
+function switchView(v){
+  currentView = v;
+  document.querySelectorAll('main > section').forEach(s=>s.classList.add('hidden'));
+  $('view-'+v)?.classList.remove('hidden');
+  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(v==='cabinet') renderCabinet();
+  if(v==='forum') renderForum();
+  if(v==='support') renderAdminChat();
+  if(v==='agent') renderAiChat();
 }
-function toggleSeasonFx(){ ls.set('edu_season_fx',ls.get('edu_season_fx','on')==='off'?'on':'off'); initSeasonAtmosphere(); }
-function startSnowCanvas(){
-  cancelAnimationFrame(seasonRaf);
-  const c=$('seasonCanvas'); if(!c||document.hidden||document.body.classList.contains('no-fx')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const ctx=c.getContext('2d'); const resize=()=>{c.width=innerWidth;c.height=innerHeight;}; resize(); addEventListener('resize',resize,{passive:true});
-  const flakes=Array.from({length:innerWidth<640?36:75},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:1.5+Math.random()*3.4,vy:.7+Math.random()*1.5,vx:(Math.random()-.5)*.8,phase:Math.random()*Math.PI*2}));
-  const draw=()=>{ if(document.hidden)return; ctx.clearRect(0,0,c.width,c.height); for(const f of flakes){f.y+=f.vy;f.x+=f.vx+Math.sin(f.phase+=.02)*.45;if(f.y>c.height+12){f.y=-12;f.x=Math.random()*c.width;}if(f.x<-12)f.x=c.width+12;if(f.x>c.width+12)f.x=-12;ctx.globalAlpha=.82;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();} seasonRaf=requestAnimationFrame(draw); };
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+
+// Qor animatsiyasi
+let raf=0;
+function startSnow(){
+  cancelAnimationFrame(raf);
+  if(document.body.classList.contains('no-fx')) return;
+  const c=$('seasonCanvas'); if(!c)return; const ctx=c.getContext('2d');
+  const resize=()=>{c.width=innerWidth;c.height=innerHeight;}; resize(); addEventListener('resize',resize,{passive:true});
+  const flakes=Array.from({length:innerWidth<640?32:65},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:1.2+Math.random()*2.8,vy:.6+Math.random()*1.2,vx:(Math.random()-.5)*.7}));
+  const draw=()=>{ ctx.clearRect(0,0,c.width,c.height); for(const f of flakes){f.y+=f.vy;f.x+=f.vx;if(f.y>c.height)f.y=-8;if(f.x>c.width)f.x=0;if(f.x<0)f.x=c.width;ctx.globalAlpha=.7;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();} raf=requestAnimationFrame(draw); };
   draw();
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(seasonRaf);else startSnowCanvas();});
+function toggleFx(){ const off=!document.body.classList.contains('no-fx'); document.body.classList.toggle('no-fx',off); ls.set('edu_fx',off?'off':'on'); if(!off) startSnow(); }
+if(ls.get('edu_fx','on')==='off') document.body.classList.add('no-fx'); else startSnow();
 
-// Har kuni har xil Premium paketi
-const dayStamp = (ts=Date.now()) => new Date(ts).toISOString().slice(0,10);
-function getDailyPremium(basePrice=25000){
-  const key = dayStamp();
-  let h = 0; for(let i=0;i<key.length;i++) h=(h*33+key.charCodeAt(i))>>>0;
-  const plans = [
-    {name:'❄️ Qishki AI PRO', disc:20, quota:'25/kun', days:7},
-    {name:'⚡ Turbo AI PRO', disc:15, quota:'40/kun', days:14},
-    {name:'🎓 Akademik AI PRO', disc:30, quota:'Cheksiz', days:30},
-    {name:'👑 VIP AI PRO', disc:25, quota:'60/kun', days:15},
-    {name:'🚀 Master AI PRO', disc:35, quota:'Cheksiz', days:45}
-  ];
-  const pl = plans[h % plans.length];
-  const price = Math.max(5000, Math.round(Number(basePrice||25000) * (1 - pl.disc/100) / 1000) * 1000);
-  return { dayKey:key, title:`${pl.name} (${key})`, shortName:pl.name, discountPercent:pl.disc, quota:pl.quota, days:pl.days, price };
+// Kunlik Premium & Sovg‘a
+const dayStamp=(ts=Date.now())=>new Date(ts).toISOString().slice(0,10);
+function getDailyPremium(base=25000){
+  const k=dayStamp(); let h=0; for(let i=0;i<k.length;i++) h=(h*33+k.charCodeAt(i))>>>0;
+  const plans=[{name:'❄️ Qishki AI PRO',disc:20,quota:'25/kun',days:7},{name:'⚡ Turbo AI PRO',disc:15,quota:'40/kun',days:14},{name:'🎓 Akademik AI PRO',disc:30,quota:'Cheksiz',days:30},{name:'👑 VIP AI PRO',disc:25,quota:'60/kun',days:15},{name:'🚀 Master AI PRO',disc:35,quota:'Cheksiz',days:45}];
+  const pl=plans[h%plans.length];
+  return{...pl,dayKey:k,title:`${pl.name} (${k})`,price:Math.max(5000,Math.round(Number(base||25000)*(1-pl.disc/100)/1000)*1000)};
 }
-
-// 1 kunda 1 marta 🎁 Sovg‘a (2 kunlik chegirma)
-const GIFT_DAYS_MS = 2 * 864e5;
-const GIFT_KEY = 'edu_daily_gift_' + DEV_ID;
-const getGiftState = () => { try{return JSON.parse(localStorage.getItem(GIFT_KEY)||'{}');}catch{return{};} };
-const getActiveGift = () => { const g=getGiftState(); return (g.expiresAt && g.expiresAt>Date.now()) ? g : null; };
-const canClaimToday = () => getGiftState().claimedDay !== dayStamp();
+const GIFT_KEY='edu_daily_gift_'+DEV_ID;
+const getGift=()=>{try{return JSON.parse(localStorage.getItem(GIFT_KEY)||'{}');}catch{return{};}};
+const getActiveGift=()=>{const g=getGift();return g.expiresAt>Date.now()?g:null;};
 function syncGiftUi(){
-  const fab=$('giftFab'), lbl=$('giftFabLabel'); if(!fab||!lbl)return;
-  const active=getActiveGift();
-  if(active){ fab.classList.remove('claimed'); lbl.textContent=`-${active.percent}% (${Math.max(1,Math.ceil((active.expiresAt-Date.now())/36e5))}s)`; }
-  else if(canClaimToday()){ fab.classList.remove('claimed'); lbl.textContent='Sovg‘a · 2 kun'; }
-  else{ fab.classList.add('claimed'); lbl.textContent='Ertaga'; }
+  const a=getActiveGift(), can=getGift().claimedDay!==dayStamp(), f=$('giftFab'), l=$('giftFabLabel');
+  if(a){f.classList.remove('claimed');l.textContent=`-${a.percent}% (${Math.max(1,Math.ceil((a.expiresAt-Date.now())/36e5))}s)`;}
+  else if(can){f.classList.remove('claimed');l.textContent='Sovg‘a · 2 kun';}
+  else{f.classList.add('claimed');l.textContent='Ertaga';}
 }
 function openDailyGiftModal(){
-  const active=getActiveGift(), canClaim=canClaimToday();
-  const m=modal(`<div style="text-align:center;padding:6px 0"><div style="font-size:46px;margin-bottom:8px">🎁</div><h3 style="font-size:20px;margin-bottom:6px">Kunlik Sovg‘a · 2 kunlik chegirma</h3><p style="color:var(--muted);font-size:13px;margin-bottom:14px">Har 24 soatda 1 marta. Tushgan chegirma <b>48 soat (2 kun)</b> davomida to‘lovda avtomatik ishlaydi.</p>${active?`<div class="status-box st-ok">Faol chegirma: <b>-${active.percent}%</b> · Tugaydi: <b>${new Date(active.expiresAt).toLocaleString()}</b></div>`:''}${canClaim?`<button class="btn btn-primary btn-block" id="claimGiftBtn" type="button"><i class="fa-solid fa-gift"></i> Padarkani ochish</button>`:`<div class="status-box st-warn">Bugungi sovg‘a olingan. Ertaga yana urinib ko‘ring!</div>`}</div>`);
-  const btn=m.el.querySelector('#claimGiftBtn');
-  if(btn) btn.onclick=()=>{
-    const percent=[15,20,25,30][Math.floor(Math.random()*4)], now=Date.now();
-    const state={percent,claimedDay:dayStamp(now),claimedAt:now,expiresAt:now+GIFT_DAYS_MS};
-    localStorage.setItem(GIFT_KEY,JSON.stringify(state));
-    db.ref(`gift_claims/${DEV_ID}/${state.claimedDay}`).set(state).catch(()=>{});
-    syncGiftUi(); toast(`Tabriklaymiz! 2 kunlik -${percent}% chegirma 🎉`,'ok'); m.close(); openDailyGiftModal();
-  };
+  const a=getActiveGift(), can=getGift().claimedDay!==dayStamp();
+  const m=modal(`<div style="text-align:center"><div style="font-size:48px">🎁</div><h3 style="margin:8px 0">Kunlik Sovg‘a · 2 kunlik chegirma</h3><p style="color:var(--muted);font-size:13px;margin-bottom:14px">Har kuni 1 marta. Chegirma 48 soat to‘lovlarda avtomatik ishlaydi.</p>${a?`<div class="status-box st-ok">Faol: <b>-${a.percent}%</b> · Tugaydi: ${new Date(a.expiresAt).toLocaleString()}</div>`:''}${can?`<button class="btn btn-primary btn-block" id="claimBtn">Padarkani ochish</button>`:`<div class="status-box st-warn">Bugungi sovg‘a olingan.</div>`}</div>`);
+  const b=m.el.querySelector('#claimBtn');
+  if(b) b.onclick=()=>{const p=[15,20,25,30][Math.floor(Math.random()*4)],n=Date.now(),st={percent:p,claimedDay:dayStamp(n),claimedAt:n,expiresAt:n+2*864e5};localStorage.setItem(GIFT_KEY,JSON.stringify(st));db.ref(`gift_claims/${DEV_ID}/${st.claimedDay}`).set(st).catch(()=>{});syncGiftUi();toast(`Tabriklaymiz! -${p}% chegirma 🎉`,'ok');m.close();};
 }
-setInterval(syncGiftUi,60000); syncGiftUi();
+syncGiftUi();
 
 // Profil
-const DEFAULT_PROFILE={name:'',contact:'',faculty:'Kompyuter injiniringi',course:'2-kurs',avatar:'',lang:'uz',createdAt:0};
-let profile={...DEFAULT_PROFILE,...JSON.parse(ls.get('edu_profile','{}'))};
-const avatarHtml=p=>p.avatar?`<img src="${esc(p.avatar)}" style="width:100%;height:100%;object-fit:cover;display:block">`:(p.name||'T').trim().charAt(0).toUpperCase();
-function syncProfileUI(){const has=!!(profile.name&&profile.name.trim());$('hdrName').textContent=has?profile.name.split(' ')[0]:'Profilim';$('sideName').textContent=has?profile.name:'Mehmon talaba';$('sideMeta').textContent=has?`${profile.course||''} · ${profile.faculty||''}`:'Profil yaratish uchun bosing';$('hdrAvatar').innerHTML=avatarHtml(profile);$('sideAvatar').innerHTML=avatarHtml(profile);}
-function compressAvatar(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),max=256;let w=img.width,h=img.height;if(w>h){if(w>max){h=Math.round(h*max/w);w=max;}}else{if(h>max){w=Math.round(w*max/h);h=max;}}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);res(c.toDataURL('image/jpeg',.78));};img.onerror=rej;img.src=r.result;};r.onerror=rej;r.readAsDataURL(file);});}
-async function saveProfileData(next,showToast=true){profile={...DEFAULT_PROFILE,...profile,...next,lang:LANG,updatedAt:Date.now()};if(!profile.createdAt)profile.createdAt=Date.now();ls.set('edu_profile',JSON.stringify(profile));syncProfileUI();db.ref('profiles/'+DEV_ID).update({name:profile.name||'',contact:profile.contact||'',faculty:profile.faculty||'',course:profile.course||'',avatar:profile.avatar||'',lang:LANG,updatedAt:profile.updatedAt}).catch(()=>{});if(showToast)toast('Profil saqlandi ✅','ok');}
-function openProfileModal(initialTab='info'){
-  let tab=initialTab,draftAvatar=profile.avatar||''; const m=modal('');
-  const draw=()=>{
-    const isDark=document.documentElement.dataset.theme==='dark',fxOff=ls.get('edu_season_fx','on')==='off';
-    m.el.innerHTML=`<div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><div class="avatar-lg">${draftAvatar?`<img src="${esc(draftAvatar)}" style="width:100%;height:100%;object-fit:cover">`:esc((profile.name||'T').charAt(0).toUpperCase())}</div><div><h3>${esc(profile.name||'Profilim')}</h3><div style="font-size:12px;color:var(--muted)">${esc(profile.contact||'—')} · <span class="mono">${DEV_ID}</span></div></div></div><div class="tabs"><button class="tab-btn ${tab==='info'?'on':''}" data-tab="info">Profil</button><button class="tab-btn ${tab==='edit'?'on':''}" data-tab="edit">Tahrir</button><button class="tab-btn ${tab==='settings'?'on':''}" data-tab="settings">Nastroyka</button></div><div id="tabInfo" class="${tab==='info'?'':'hidden'}"><div class="status-box st-ok">${esc(profile.faculty||'—')} · ${esc(profile.course||'—')}</div><button class="btn btn-primary" id="goEditBtn">Rasm / Ma'lumot</button></div><form id="tabEdit" class="${tab==='edit'?'':'hidden'}"><div class="field"><label class="lbl">Rasm</label><input type="file" id="avFile" accept="image/*" class="inp"></div><div class="field"><label class="lbl">Ism-familiya</label><input class="inp" id="pName" required value="${esc(profile.name)}"></div><div class="field"><label class="lbl">Telegram / Telefon</label><input class="inp" id="pContact" required value="${esc(profile.contact)}"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="field"><label class="lbl">Kurs</label><select class="inp" id="pCourse">${['1-kurs','2-kurs','3-kurs','4-kurs','Magistr'].map(c=>`<option ${profile.course===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="field"><label class="lbl">Yo'nalish</label><input class="inp" id="pFaculty" value="${esc(profile.faculty)}"></div></div><button type="submit" class="btn btn-primary btn-block">Saqlash</button></form><div id="tabSettings" class="${tab==='settings'?'':'hidden'}"><label class="switch"><input type="checkbox" id="stDark" ${isDark?'checked':''}> Tungi rejim</label><label class="switch"><input type="checkbox" id="stFx" ${!fxOff?'checked':''}> 4 burchak Yangi yil & Qor</label></div>`;
-    m.el.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;draw();});
-    const goEdit=m.el.querySelector('#goEditBtn');if(goEdit)goEdit.onclick=()=>{tab='edit';draw();};
-    const avFile=m.el.querySelector('#avFile');if(avFile)avFile.onchange=async e=>{const f=e.target.files[0];if(f){draftAvatar=await compressAvatar(f);draw();}};
-    const ef=m.el.querySelector('#tabEdit');if(ef)ef.onsubmit=async e=>{e.preventDefault();await saveProfileData({name:m.el.querySelector('#pName').value.trim(),contact:m.el.querySelector('#pContact').value.trim(),course:m.el.querySelector('#pCourse').value,faculty:m.el.querySelector('#pFaculty').value.trim(),avatar:draftAvatar});m.close();};
-    const sd=m.el.querySelector('#stDark');if(sd)sd.onchange=()=>{applyTheme(sd.checked?'dark':'light');ls.set('edu_theme',sd.checked?'dark':'light');};
-    const sf=m.el.querySelector('#stFx');if(sf)sf.onchange=()=>{ls.set('edu_season_fx',sf.checked?'on':'off');initSeasonAtmosphere();};
-  };
-  draw();
+let profile={name:'',username:'',email:'',contact:'',uni:'Toshkent Menejment va Iqtisodiyot Instituti',faculty:'Kompyuter injiniringi',direction:'Kompyuter injiniringi',course:'2-kurs',avatar:'',...JSON.parse(ls.get('edu_profile','{}'))};
+function syncProfileUI(){
+  const av=profile.avatar?`<img src="${esc(profile.avatar)}">`:esc((profile.name||'T').trim().charAt(0).toUpperCase());
+  $('hdrAvatar').innerHTML=av; $('sideAvatar').innerHTML=av;
+  $('hdrName').textContent=profile.name?profile.name.split(' ')[0]:'Kabinet';
+  $('sideName').textContent=profile.name||'Mehmon talaba';
+  $('sideMeta').textContent=profile.name?`${profile.course} · ${profile.faculty}`:'Profilni to‘ldiring';
 }
+async function saveProfile(next){
+  profile={...profile,...next,updatedAt:Date.now()};
+  ls.set('edu_profile',JSON.stringify(profile)); syncProfileUI();
+  await db.ref('profiles/'+DEV_ID).update(profile).catch(()=>{});
+}
+function renderCabinet(){
+  $('cabName').value=profile.name||''; $('cabUser').value=profile.username||''; $('cabEmail').value=profile.email||'';
+  $('cabContact').value=profile.contact||''; $('cabCourse').value=profile.course||'2-kurs';
+  $('cabUni').value=profile.uni||''; $('cabFac').value=profile.faculty||''; $('cabDir').value=profile.direction||'';
+  const buys=myPurchases();
+  $('cabPurchases').innerHTML=buys.length?buys.map(p=>`<div class="status-box ${p.status==='approved'?'st-ok':(p.status==='pending'?'st-warn':'st-bad')}" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><b>${esc(p.premiumPlan||(p.isAiPremium?'👑 AI PRO':(S.projects[p.projectId]?.title||'Loyiha')))}</b><div style="font-size:11px">${esc(p.status)} · ${fmt(p.paidAmount)} UZS</div></div>${p.status==='approved'&&!p.isAiPremium?`<button class="btn btn-ok btn-sm" onclick="downloadProject('${esc(p.projectId)}')">Yuklash</button>`:''}</div>`).join(''):'<div style="color:var(--muted);font-size:12.5px">Xaridlar yo‘q.</div>';
+  const tests=JSON.parse(ls.get('edu_tests','[]'));
+  $('cabTests').innerHTML=tests.length?tests.slice(-6).reverse().map(t=>`<div class="status-box st-ok" style="padding:8px 10px"><b>${esc(t.topic)}</b> — ${t.score}/${t.total} (${t.pct}%)</div>`).join(''):'<div style="color:var(--muted);font-size:12.5px">Hali test ishlanmagan.</div>';
+}
+$('cabAvatar').onchange=async e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const r=new FileReader(); r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=240;c.height=240;c.getContext('2d').drawImage(img,0,0,240,240);saveProfile({avatar:c.toDataURL('image/jpeg',.78)});toast('Rasm yangilandi','ok');};img.src=r.result;};r.readAsDataURL(f);
+};
+$('cabForm').onsubmit=async e=>{
+  e.preventDefault();
+  await saveProfile({name:$('cabName').value.trim(),username:$('cabUser').value.trim(),email:$('cabEmail').value.trim(),contact:$('cabContact').value.trim(),course:$('cabCourse').value,uni:$('cabUni').value.trim(),faculty:$('cabFac').value.trim(),direction:$('cabDir').value.trim()});
+  toast('Profil saqlandi ✅','ok');
+};
 
-// Katalog va Firebase
+// Firebase State
 const S={projects:{},purchases:{},orders:{},support:{},messages:{},forum:{},settings:{},cards:{},promos:{},reviews:{}};
-let activeCat='__ALL__', favs=new Set(JSON.parse(ls.get('edu_favs','[]'))), lastForumSendAt=0;
-const toggleFav=(id,e)=>{e.stopPropagation();favs.has(id)?favs.delete(id):favs.add(id);ls.set('edu_favs',JSON.stringify([...favs]));$('stFav').textContent=favs.size;renderProjects();};
+let activeCat='__ALL__', activeRoom='Umumiy', activeThread='user_'+DEV_ID, favs=new Set(JSON.parse(ls.get('edu_favs','[]')));
 const myPurchases=()=>Object.entries(S.purchases).map(([id,v])=>({id,...v})).filter(p=>p.deviceId===DEV_ID).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
 const isBought=pid=>myPurchases().find(p=>p.projectId===pid&&p.status==='approved');
 const isPending=pid=>myPurchases().find(p=>p.projectId===pid&&p.status==='pending');
 const isPro=()=>myPurchases().some(p=>p.isAiPremium&&p.status==='approved'&&(!p.expiresAt||p.expiresAt>Date.now()));
 
 function getCover(p){
-  if(p.coverData)return p.coverData;
-  const c=document.createElement('canvas');c.width=960;c.height=540;const ctx=c.getContext('2d');
-  const g=ctx.createLinearGradient(0,0,960,540);g.addColorStop(0,'#0f172a');g.addColorStop(1,'#312e81');ctx.fillStyle=g;ctx.fillRect(0,0,960,540);
-  ctx.fillStyle='#818cf8';ctx.font='700 22px system-ui';ctx.fillText('EDUPROJECTS · '+String(p.category||'LOYIHA').toUpperCase(),88,114);
-  ctx.fillStyle='#f8fafc';ctx.font='800 42px system-ui';ctx.fillText(String(p.title||'Loyiha').slice(0,44),88,210);
+  if(p.coverData) return p.coverData;
+  const c=document.createElement('canvas');c.width=800;c.height=450;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,800,450);g.addColorStop(0,'#0f172a');g.addColorStop(1,'#4c1d95');x.fillStyle=g;x.fillRect(0,0,800,450);
+  x.fillStyle='#38bdf8';x.font='700 20px system-ui';x.fillText('EDUPROJECTS PRO · '+String(p.category||'LOYIHA').toUpperCase(),50,80);
+  x.fillStyle='#fff';x.font='800 34px system-ui';x.fillText(String(p.title||'Loyiha').slice(0,36),50,150);
   return c.toDataURL('image/jpeg',.72);
 }
 
 function updateHeader(){
   const dp=getDailyPremium(S.settings.ai_price||25000);
-  if($('dailyProCard')) $('dailyProCard').innerHTML=`<b>${esc(dp.shortName)}</b> · -${dp.discountPercent}%<br><span class="mono">${fmt(dp.price)} UZS</span> · ${dp.days} kun · ${dp.quota}`;
-  const pill=$('aiPill');
-  pill.className='pill pro';
-  pill.innerHTML=isPro()?'<i class="fa-solid fa-crown"></i> AI PRO':`<i class="fa-solid fa-crown"></i> ${dp.shortName.split(' ')[0]} · ${fmt(dp.price)}`;
+  $('dailyProCard').innerHTML=`<b>${esc(dp.name)}</b> · -${dp.disc}%<br><span class="mono">${fmt(dp.price)} UZS</span> · ${dp.days} kun · ${dp.quota}`;
+  $('aiPill').innerHTML=isPro()?'<i class="fa-solid fa-crown"></i> AI PRO':`<i class="fa-solid fa-crown"></i> ${dp.name.split(' ')[0]} · ${fmt(dp.price)}`;
   $('announceBox').classList.toggle('hidden',!S.settings.announcement);
-  if(S.settings.announcement)$('announceTxt').textContent=S.settings.announcement;
+  if(S.settings.announcement) $('announceBox').textContent='📢 '+S.settings.announcement;
   $('maintBox').classList.toggle('hidden',!S.settings.maintenance);
   const tg=(S.settings.tg_support||'@abdulloh_20070804').replace(/^@/,'');
-  if($('tgSupportLink')){$('tgSupportLink').href=`https://t.me/${tg}`;$('tgSupportLink').innerHTML=`<i class="fa-brands fa-telegram"></i> @${tg}`;}
-  updateChatBadge();
+  $('tgSupportLink').href='https://t.me/'+tg; $('tgSupportLink').innerHTML=`<i class="fa-brands fa-telegram"></i> @${tg}`;
+  let unread=0; myThreads().forEach(t=>{unread+=Object.values(S.messages[t.id]||{}).filter(m=>m.sender==='admin'&&!m.seenByUser).length;});
+  $('hdrChatBadge').textContent=unread; $('hdrChatBadge').classList.toggle('hidden',unread===0);
 }
 
-function myThreads(){
-  const list=[{id:'user_'+DEV_ID,label:'💬 Admin Chat'}];
-  Object.entries(S.orders).filter(([,o])=>o.deviceId===DEV_ID).forEach(([id,o])=>list.push({id:'order_'+id,label:'📦 '+String(o.topic||'Zakaz').slice(0,22)}));
-  Object.entries(S.support).filter(([,s])=>s.deviceId===DEV_ID).forEach(([id,s])=>list.push({id:'support_'+id,label:'🎧 '+String(s.message||'Support').slice(0,22)}));
-  return list;
+function renderChips(){
+  const all=Object.values(S.projects).filter(p=>!p.hidden);
+  $('stCount').textContent=all.length; $('stFav').textContent=favs.size;
+  const cats=['__ALL__','__FAV__',...new Set(all.map(p=>p.category||'Boshqa'))];
+  $('catChips').innerHTML=cats.map(c=>`<button class="chip ${activeCat===c?'on':''}" data-cat="${esc(c)}">${c==='__ALL__'?'Hammasi':(c==='__FAV__'?'❤️ Sevimlilar':esc(c))}</button>`).join('');
+  $('catChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderChips();renderProjects();});
 }
-function updateChatBadge(){
-  let unread=0;
-  myThreads().forEach(th=>{ unread+=Object.values(S.messages[th.id]||{}).filter(m=>m.sender==='admin'&&!m.seenByUser).length; });
-  const b=$('hdrChatBadge'); if(!b)return;
-  b.textContent=unread; b.classList.toggle('hidden',unread===0);
-}
-
-function renderChips(){const all=Object.values(S.projects).filter(p=>!p.hidden);$('stCount').textContent=all.length;$('stFav').textContent=favs.size;const cats=['__ALL__','__FAV__',...new Set(all.map(p=>p.category||'Boshqa'))];$('catChips').innerHTML=cats.map(c=>`<button class="chip ${activeCat===c?'on':''}" data-cat="${esc(c)}">${c==='__ALL__'?'Hammasi':(c==='__FAV__'?'❤ Sevimlilar':esc(c))}</button>`).join('');$('catChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderChips();renderProjects();});}
 function renderProjects(){
-  const q=($('searchInp').value||'').toLowerCase().trim(),sort=$('sortSel').value,course=$('courseFilter').value,fmtSel=$('formatFilter').value,maxP=Number($('maxPriceInp').value||0);
-  let list=Object.entries(S.projects).map(([id,v])=>({id,...v})).filter(p=>!p.hidden).filter(p=>activeCat==='__ALL__'?true:(activeCat==='__FAV__'?favs.has(p.id):(p.category||'Boshqa')===activeCat)).filter(p=>!course||String(p.course||'')===course).filter(p=>!fmtSel||String(p.format||'').toUpperCase()===fmtSel).filter(p=>!maxP||Number(p.price||0)<=maxP).filter(p=>`${p.title} ${p.description} ${p.category}`.toLowerCase().includes(q));
-  if(sort==='cheap')list.sort((a,b)=>Number(a.price||0)-Number(b.price||0));else if(sort==='exp')list.sort((a,b)=>Number(b.price||0)-Number(a.price||0));else list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-  if(!list.length){$('projGrid').innerHTML=`<div class="empty">Mos loyihalar topilmadi.</div>`;return;}
-  $('projGrid').innerHTML=list.map(p=>{
-    const ok=isBought(p.id),pend=isPending(p.id);
-    const btn=ok?`<button class="btn btn-ok btn-sm" data-dl="${esc(p.id)}"><i class="fa-solid fa-download"></i> Yuklash</button>`:(pend?`<button class="btn btn-ghost btn-sm" disabled>Tekshirilmoqda</button>`:`<button class="btn btn-primary btn-sm" data-buy="${esc(p.id)}">Sotib olish</button>`);
-    return `<div class="card"><div class="cover-wrap" data-pv="${esc(p.id)}"><img src="${esc(getCover(p))}" alt="${esc(p.title)}" loading="lazy"><button class="fav-btn ${favs.has(p.id)?'on':''}" data-fav="${esc(p.id)}"><i class="fa-${favs.has(p.id)?'solid':'regular'} fa-heart"></i></button><span class="cat-badge">${esc(p.category||'Loyiha')}</span></div><div class="card-body"><div class="meta-tags">${p.course?`<span>${esc(p.course)}</span>`:''}${p.format?`<span>${esc(p.format)}</span>`:''}</div><div class="card-title" data-pv="${esc(p.id)}">${esc(p.title)}</div><div class="card-desc">${esc(p.description||'Tayyor akademik hujjat.')}</div><div class="card-foot"><div class="price">${fmt(p.price)} <small style="font-size:11px;color:var(--muted)">UZS</small></div>${btn}</div></div></div>`;
-  }).join('');
-  $('projGrid').querySelectorAll('[data-pv]').forEach(el=>el.onclick=()=>openPreview(el.dataset.pv));
-  $('projGrid').querySelectorAll('[data-fav]').forEach(el=>el.onclick=e=>toggleFav(el.dataset.fav,e));
-  $('projGrid').querySelectorAll('[data-dl]').forEach(el=>el.onclick=()=>downloadProject(el.dataset.dl));
-  $('projGrid').querySelectorAll('[data-buy]').forEach(el=>el.onclick=()=>openPayModal(el.dataset.buy,false));
+  const q=($('searchInp').value||'').toLowerCase().trim(), sort=$('sortSel').value, course=$('courseFilter').value, fmtSel=$('formatFilter').value, maxP=Number($('maxPriceInp').value||0);
+  let list=Object.entries(S.projects).map(([id,v])=>({id,...v})).filter(p=>!p.hidden)
+    .filter(p=>activeCat==='__ALL__'?true:(activeCat==='__FAV__'?favs.has(p.id):(p.category||'Boshqa')===activeCat))
+    .filter(p=>!course||p.course===course).filter(p=>!fmtSel||String(p.format||'').toUpperCase()===fmtSel)
+    .filter(p=>!maxP||Number(p.price||0)<=maxP).filter(p=>`${p.title} ${p.description} ${p.category} ${p.author||''}`.toLowerCase().includes(q));
+  if(sort==='cheap') list.sort((a,b)=>Number(a.price||0)-Number(b.price||0));
+  else if(sort==='exp') list.sort((a,b)=>Number(b.price||0)-Number(a.price||0));
+  else if(sort==='rate') list.sort((a,b)=>Number(b.rating||4.9)-Number(a.rating||4.9));
+  else list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  $('projGrid').innerHTML=list.length?list.map(p=>{
+    const ok=isBought(p.id), pend=isPending(p.id);
+    const btn=ok?`<button class="btn btn-ok btn-sm p-dl" data-id="${esc(p.id)}">Yuklash</button>`:(pend?`<button class="btn btn-ghost btn-sm" disabled>Tekshirilmoqda</button>`:`<button class="btn btn-primary btn-sm p-buy" data-id="${esc(p.id)}">Sotib olish</button>`);
+    return `<div class="card"><div class="cover-wrap p-pv" data-id="${esc(p.id)}"><img src="${esc(getCover(p))}" alt="${esc(p.title)}" loading="lazy">${p.discount?`<span class="disc-badge">-${esc(p.discount)}%</span>`:''}<button class="fav-btn ${favs.has(p.id)?'on':''} p-fav" data-id="${esc(p.id)}"><i class="fa-${favs.has(p.id)?'solid':'regular'} fa-heart"></i></button><span class="cat-badge">${esc(p.category||'Loyiha')}</span></div><div class="card-body"><div class="meta-tags">${p.course?`<span>${esc(p.course)}</span>`:''}${p.format?`<span>${esc(p.format)}</span>`:''}<span>★ ${esc(p.rating||'4.9')}</span></div><div class="card-title p-pv" data-id="${esc(p.id)}">${esc(p.title)}</div><div class="card-desc">${esc(p.description||'Tayyor akademik loyiha.')}</div><div class="card-foot"><div class="price">${fmt(p.price)} <small style="font-size:10px;color:var(--muted)">UZS</small></div>${btn}</div></div></div>`;
+  }).join(''):'<div class="status-box st-warn" style="grid-column:1/-1;text-align:center">Mos loyihalar topilmadi.</div>';
+  $('projGrid').querySelectorAll('.p-pv').forEach(el=>el.onclick=()=>openPreview(el.dataset.id));
+  $('projGrid').querySelectorAll('.p-fav').forEach(el=>el.onclick=e=>{e.stopPropagation();const id=el.dataset.id;favs.has(id)?favs.delete(id):favs.add(id);ls.set('edu_favs',JSON.stringify([...favs]));$('stFav').textContent=favs.size;renderProjects();});
+  $('projGrid').querySelectorAll('.p-buy').forEach(el=>el.onclick=()=>openPayModal(el.dataset.id,false));
+  $('projGrid').querySelectorAll('.p-dl').forEach(el=>el.onclick=()=>downloadProject(el.dataset.id));
 }
 
 function openPreview(pid){
-  const p={id:pid,...S.projects[pid]},ok=isBought(pid),revs=Object.values(S.reviews[pid]||{}).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-  const m=modal(`<img src="${esc(getCover(p))}" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:14px"><h3 style="font-size:18px;margin-bottom:4px">${esc(p.title)}</h3><p style="color:var(--muted);font-size:13px;margin-bottom:12px">${esc(p.description||'')}</p><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div class="price">${fmt(p.price)} UZS</div>${ok?`<button class="btn btn-ok" id="pvDl">Yuklash</button>`:`<button class="btn btn-primary" id="pvBuy">Sotib olish</button>`}</div><h4 style="font-size:13px;margin-bottom:8px">Izohlar (${revs.length})</h4>${revs.map(r=>`<div class="review-item"><b>${esc(r.author||'Talaba')}</b> · ★${esc(r.rating||5)}<div>${esc(r.text)}</div></div>`).join('')}<form id="revForm" style="display:flex;gap:8px;margin-top:8px"><select id="revRate" class="inp" style="width:82px"><option>5</option><option>4</option><option>3</option></select><input id="revTxt" class="inp" placeholder="Izoh..." required><button class="btn btn-ghost btn-sm" type="submit">OK</button></form>`);
-  const b=m.el.querySelector('#pvBuy');if(b)b.onclick=()=>{m.close();openPayModal(pid,false);};
-  const d=m.el.querySelector('#pvDl');if(d)d.onclick=()=>downloadProject(pid);
+  const p={id:pid,...S.projects[pid]}, ok=isBought(pid), revs=Object.values(S.reviews[pid]||{}).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  const m=modal(`<img src="${esc(getCover(p))}" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:14px"><h3 style="font-size:20px;margin-bottom:6px">${esc(p.title)}</h3><div class="meta-tags" style="margin-bottom:10px"><span>${esc(p.category||'')}</span><span>${esc(p.course||'')}</span><span>${esc(p.format||'')}</span><span>Muallif: ${esc(p.author||'EDUProjects')}</span></div><p style="color:#cbd5e1;font-size:13px;margin-bottom:14px">${esc(p.description||'')}</p><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div class="price">${fmt(p.price)} UZS</div>${ok?`<button class="btn btn-ok" id="pvDl">Yuklab olish</button>`:`<button class="btn btn-primary" id="pvBuy">Sotib olish</button>`}</div><h4 style="margin-bottom:8px">Sharhlar (${revs.length})</h4>${revs.map(r=>`<div class="status-box" style="background:rgba(255,255,255,.04);border:1px solid var(--border)"><b>${esc(r.author||'Talaba')}</b> · ★${esc(r.rating||5)}<div>${esc(r.text)}</div></div>`).join('')}<form id="revForm" style="display:flex;gap:8px;margin-top:8px"><select id="revRate" class="inp" style="width:76px"><option>5</option><option>4</option><option>3</option></select><input id="revTxt" class="inp" placeholder="Sharh yozing..." required><button class="btn btn-primary btn-sm" type="submit">OK</button></form>`);
+  m.el.querySelector('#pvBuy')?.addEventListener('click',()=>{m.close();openPayModal(pid,false);});
+  m.el.querySelector('#pvDl')?.addEventListener('click',()=>downloadProject(pid));
   m.el.querySelector('#revForm').onsubmit=async e=>{e.preventDefault();await db.ref('reviews/'+pid).push({author:profile.name||'Talaba',rating:Number(m.el.querySelector('#revRate').value),text:m.el.querySelector('#revTxt').value.trim(),createdAt:Date.now()});m.close();openPreview(pid);};
 }
 
 function openPayModal(pid,isAi=false){
-  if(S.settings.maintenance)return toast('Texnik ishlar ketmoqda','warn');
+  if(S.settings.maintenance) return toast('Texnik ishlar ketmoqda','warn');
   const dp=getDailyPremium(S.settings.ai_price||25000);
   const p=isAi?{title:dp.title,price:dp.price,days:dp.days}:{...S.projects[pid],days:30};
-  if(!p)return;
-  const base=Number(p.price||0),activeGift=getActiveGift(),giftDisc=activeGift?Math.round(base*(Number(activeGift.percent||0)/100)):0,initAmt=Math.max(0,base-giftDisc);
-  const cards=Object.entries(S.cards||{}).map(([id,v])=>({id,...v}));
-  const m=modal(`<h3>To'lov: ${esc(p.title)}</h3>${isAi?`<div class="status-box st-ok">⚡ Bugungi paket: ${esc(dp.quota)} · ${dp.days} kun</div>`:''}${activeGift?`<div class="status-box st-ok">🎁 2 kunlik sovg‘a chegirmani qo‘llandi: -${activeGift.percent}% (-${fmt(giftDisc)} UZS)</div>`:''}${cards.length?cards.map(c=>`<div class="pay-card"><div><div style="font-size:11px;color:var(--accent);font-weight:800">${esc(c.bank||'Karta')}</div><div class="mono" style="font-weight:800">${esc(c.number)}</div><div style="font-size:12px;color:var(--muted)">${esc(c.holder)}</div></div><button class="btn btn-ghost btn-sm copy-card" data-num="${esc(String(c.number||'').replace(/\s/g,''))}">Copy</button></div>`).join(''):'<div class="status-box st-warn">Admin hali plastik karta kiritmagan.</div>'}<form id="payForm"><div class="field"><label class="lbl">Promo-kod</label><div style="display:flex;gap:8px"><input class="inp" id="promoInp"><button type="button" class="btn btn-ghost" id="promoBtn">Qo'llash</button></div><div id="promoMsg" style="font-size:12px;margin-top:4px"></div></div><div class="field"><label class="lbl">Ism-familiya</label><input class="inp" id="stName" required value="${esc(profile.name||'')}"></div><div class="field"><label class="lbl">Telegram / Telefon</label><input class="inp" id="stContact" required value="${esc(profile.contact||'')}"></div><div class="field"><label class="lbl">Summa (UZS)</label><input class="inp" id="paidAmt" type="number" required value="${initAmt}"></div><div class="field"><label class="lbl">Chek rasmi</label><input class="inp" id="rcFile" type="file" accept="image/*" required></div><button type="submit" class="btn btn-primary btn-block" id="paySubmit">Yuborish</button></form>`);
-  m.el.querySelectorAll('.copy-card').forEach(btn=>btn.onclick=()=>{navigator.clipboard?.writeText(btn.dataset.num||'');toast('Karta raqami nusxalandi','ok');});
-  const g=k=>m.el.querySelector('#'+k);
-  g('promoBtn').onclick=()=>{const pr=S.promos[g('promoInp').value.trim().toUpperCase()];if(!pr||pr.active===false){g('promoMsg').innerHTML=`<span style="color:var(--bad)">Kod topilmadi</span>`;return;}const disc=pr.type==='percent'?Math.round(base*(Number(pr.value||0)/100)):Number(pr.value||0);g('paidAmt').value=Math.max(0,base-giftDisc-disc);g('promoMsg').innerHTML=`<span style="color:var(--ok)">-${fmt(disc)} UZS</span>`;};
-  g('payForm').onsubmit=async e=>{
-    e.preventDefault();const f=g('rcFile').files[0];if(!f)return;const btn=g('paySubmit');btn.disabled=true;
+  const base=Number(p.price||0), gift=getActiveGift(), gDisc=gift?Math.round(base*(gift.percent/100)):0, initAmt=Math.max(0,base-gDisc);
+  const cards=Object.values(S.cards||{});
+  const m=modal(`<h3>To‘lov: ${esc(p.title)}</h3>${gift?`<div class="status-box st-ok">🎁 2 kunlik chegirma: -${gift.percent}% (-${fmt(gDisc)} UZS)</div>`:''}${cards.length?cards.map(c=>`<div class="pay-card"><div><div style="font-size:11px;color:var(--neon);font-weight:800">${esc(c.bank||'Karta')}</div><div class="mono" style="font-weight:800">${esc(c.number)}</div><div style="font-size:12px;color:var(--muted)">${esc(c.holder)}</div></div><button class="btn btn-ghost btn-sm cp" data-n="${esc(String(c.number||'').replace(/\s/g,''))}">Copy</button></div>`).join(''):'<div class="status-box st-warn">Admin hali plastik karta kiritmagan.</div>'}<form id="payForm"><div class="field"><label class="lbl">Promo-kod</label><div style="display:flex;gap:8px"><input class="inp" id="promoInp"><button type="button" class="btn btn-ghost" id="promoBtn">Qo‘llash</button></div><div id="promoMsg" style="font-size:12px;margin-top:4px"></div></div><div class="grid2"><div class="field"><label class="lbl">Ism-familiya</label><input class="inp" id="stName" required value="${esc(profile.name||'')}"></div><div class="field"><label class="lbl">Telefon / Telegram</label><input class="inp" id="stContact" required value="${esc(profile.contact||'')}"></div></div><div class="field"><label class="lbl">Summa (UZS)</label><input class="inp" id="paidAmt" type="number" required value="${initAmt}"></div><div class="field"><label class="lbl">Elektron chek rasmi</label><input class="inp" id="rcFile" type="file" accept="image/*" required></div><button class="btn btn-primary btn-block" type="submit">To‘lovni yuborish</button></form>`);
+  m.el.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{navigator.clipboard?.writeText(b.dataset.n);toast('Nusxalandi ✅','ok');});
+  m.el.querySelector('#promoBtn').onclick=()=>{const pr=S.promos[m.el.querySelector('#promoInp').value.trim().toUpperCase()];if(!pr||pr.active===false){m.el.querySelector('#promoMsg').innerHTML='<span style="color:var(--bad)">Kod topilmadi</span>';return;}const d=pr.type==='percent'?Math.round(base*(Number(pr.value)/100)):Number(pr.value);m.el.querySelector('#paidAmt').value=Math.max(0,base-gDisc-d);m.el.querySelector('#promoMsg').innerHTML=`<span style="color:var(--ok)">-${fmt(d)} UZS</span>`;};
+  m.el.querySelector('#payForm').onsubmit=async e=>{
+    e.preventDefault(); const f=m.el.querySelector('#rcFile').files[0]; if(!f)return;
     const dataUrl=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f);});
-    const name=g('stName').value.trim(),contact=g('stContact').value.trim(),amt=Number(g('paidAmt').value);
-    await saveProfileData({name,contact},false);
-    const id=db.ref('purchases').push().key;
-    await db.ref().update({['purchases/'+id]:{deviceId:DEV_ID,projectId:isAi?null:pid,isAiPremium:isAi,premiumPlan:isAi?dp.title:null,premiumDays:isAi?dp.days:null,studentName:name,studentContact:contact,paidAmount:amt,status:'pending',createdAt:Date.now()},['receipts/'+id]:{data:dataUrl,name:f.name}});
-    toast('Chek yuborildi ✅','ok');m.close();
+    const id=db.ref('purchases').push().key, orderNo='EP-'+String(Date.now()).slice(-6);
+    await saveProfile({name:m.el.querySelector('#stName').value.trim(),contact:m.el.querySelector('#stContact').value.trim()});
+    await db.ref().update({['purchases/'+id]:{orderNo,deviceId:DEV_ID,projectId:isAi?null:pid,isAiPremium:isAi,premiumPlan:isAi?dp.title:null,premiumDays:isAi?dp.days:null,studentName:profile.name,studentContact:profile.contact,paidAmount:Number(m.el.querySelector('#paidAmt').value),status:'pending',createdAt:Date.now()},['receipts/'+id]:{data:dataUrl,name:f.name}});
+    toast(`Chek yuborildi! Buyurtma: ${orderNo} ✅`,'ok'); m.close();
   };
 }
 const openProModal=()=>openPayModal(null,true);
-
-function openInboxModal(initialThread='user_'+DEV_ID){
-  let currentThread=initialThread; const m=modal('');
-  const render=()=>{
-    const threads=myThreads();
-    const entries=Object.entries(S.messages[currentThread]||{});
-    entries.forEach(([mid,msg])=>{if(msg.sender==='admin'&&!msg.seenByUser)db.ref(`messages/${currentThread}/${mid}`).update({seenByUser:true}).catch(()=>{});});
-    const msgs=entries.map(([id,v])=>({id,...v})).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
-    m.el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap"><h3>Telegram Chat · Admin</h3><a class="btn btn-ghost btn-sm" href="https://t.me/abdulloh_20070804" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> @abdulloh_20070804</a></div><div class="chat-wrap"><div class="thread-list">${threads.map(th=>{const u=Object.values(S.messages[th.id]||{}).filter(x=>x.sender==='admin'&&!x.seenByUser).length;return`<button class="thread-item ${th.id===currentThread?'on':''}" data-th="${esc(th.id)}">${esc(th.label)} ${u?`<span class="badge-dot">${u}</span>`:''}</button>`;}).join('')}</div><div><div class="chat-box" id="uChatBox">${msgs.length?msgs.map(x=>`<div class="msg ${x.sender==='user'?'user':'admin'}"><div>${esc(x.text)}</div><small><span>${x.sender==='admin'?'Admin':'Siz'} · ${new Date(x.createdAt||0).toLocaleTimeString()}</span><span>${x.sender==='user'?(x.seenByAdmin?'✓✓':'✓'):''}</span></small></div>`).join(''):'<div style="color:var(--muted);font-size:12px">Hali xabar yo‘q.</div>'}</div><form id="uChatForm" style="display:flex;gap:8px"><input class="inp" id="uChatInp" placeholder="Xabar yozing..." required><button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i></button></form></div></div>`;
-    m.el.querySelectorAll('.thread-item').forEach(b=>b.onclick=()=>{currentThread=b.dataset.th;render();});
-    const box=m.el.querySelector('#uChatBox');if(box)box.scrollTop=box.scrollHeight;
-    m.el.querySelector('#uChatForm').onsubmit=async e=>{e.preventDefault();const inp=m.el.querySelector('#uChatInp');const text=inp.value.trim();if(!text)return;await db.ref('messages/'+currentThread).push({sender:'user',author:profile.name||'Talaba',text,createdAt:Date.now(),seenByAdmin:false,seenByUser:true});inp.value='';};
-  };
-  render(); window.__refreshUserChat=()=>{if(document.body.contains(m.el))render();};
-  const orig=m.close; m.close=()=>{delete window.__refreshUserChat;orig();};
-}
-
-function openStudentsLounge(){
-  const m=modal('');
-  const render=()=>{
-    const msgs=Object.entries(S.forum||{}).map(([id,v])=>({id,...v})).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).slice(-80);
-    m.el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap"><div><h3>🎓 Talabalar Chati</h3><div style="font-size:12px;color:var(--muted)">O‘zaro suhbat va tajriba almashish</div></div><button class="btn btn-ghost btn-sm" id="goAdminChat">Admin Chat</button></div><div class="chat-box" id="loungeBox">${msgs.length?msgs.map(x=>{const mine=x.senderId===DEV_ID;return`<div class="msg ${mine?'user':'admin'}"><div style="font-size:11px;font-weight:800;opacity:.85;margin-bottom:2px">${esc(x.author||'Talaba')} ${x.course?`· ${esc(x.course)}`:''}</div><div>${esc(x.text)}</div><small><span>${new Date(x.createdAt||0).toLocaleTimeString()}</span></small></div>`;}).join(''):'<div style="color:var(--muted);font-size:12px">Birinchi bo‘lib yozing!</div>'}</div><form id="loungeForm" style="display:flex;gap:8px"><input class="inp" id="loungeInp" maxlength="500" placeholder="Guruhga xabar yozing..." required><button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i></button></form>`;
-    m.el.querySelector('#goAdminChat').onclick=()=>{m.close();openInboxModal();};
-    const box=m.el.querySelector('#loungeBox');if(box)box.scrollTop=box.scrollHeight;
-    m.el.querySelector('#loungeForm').onsubmit=async e=>{e.preventDefault();const now=Date.now();if(now-lastForumSendAt<2000)return toast('Biroz kutib turing','warn');const inp=m.el.querySelector('#loungeInp');const text=inp.value.trim();if(!text)return;lastForumSendAt=now;await db.ref('forum_messages').push({senderId:DEV_ID,author:(profile.name&&profile.name.trim())||'Talaba',course:profile.course||'',text,createdAt:now});inp.value='';};
-  };
-  render(); window.__refreshLounge=()=>{if(document.body.contains(m.el))render();};
-  const orig=m.close; m.close=()=>{delete window.__refreshLounge;orig();};
-}
-
 async function downloadProject(pid){const d=(await db.ref('project_files/'+pid).once('value')).val();if(!d)return toast('Fayl topilmadi','err');if(d.url)return window.open(d.url,'_blank','noopener');if(d.data){const a=document.createElement('a');a.href=d.data;a.download=d.name||'project';a.click();}}
-function openMyPurchases(){const list=myPurchases();const m=modal(`<h3>Xaridlarim</h3><div style="font-size:12px;color:var(--muted);margin-bottom:10px">ID: <span class="mono">${DEV_ID}</span></div>${list.length?list.map(p=>`<div class="status-box ${p.status==='approved'?'st-ok':(p.status==='pending'?'st-warn':'st-bad')}" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><b>${esc(p.premiumPlan||(p.isAiPremium?'👑 AI PRO':(S.projects[p.projectId]?.title||'Project')))}</b><div style="font-size:11.5px">${esc(p.status)} · ${fmt(p.paidAmount)} UZS</div></div><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm pur-chat">Chat</button>${p.status==='approved'&&!p.isAiPremium?`<button class="btn btn-ok btn-sm pur-dl" data-pid="${esc(p.projectId)}">Yuklash</button>`:''}</div></div>`).join(''):'<div>Xaridlar yo‘q.</div>'}`);m.el.querySelectorAll('.pur-chat').forEach(b=>b.onclick=()=>{m.close();openInboxModal('user_'+DEV_ID);});m.el.querySelectorAll('.pur-dl').forEach(b=>b.onclick=()=>downloadProject(b.dataset.pid));}
-function openOrderModal(){const m=modal(`<h3>Shaxsiy zakaz</h3><form id="ordForm"><div class="field"><label class="lbl">Ism-familiya</label><input class="inp" id="oName" required value="${esc(profile.name||'')}"></div><div class="field"><label class="lbl">Telegram / Telefon</label><input class="inp" id="oCont" required value="${esc(profile.contact||'')}"></div><div class="field"><label class="lbl">Mavzu</label><textarea class="inp" id="oTopic" rows="3" required></textarea></div><button type="submit" class="btn btn-primary btn-block">Yuborish</button></form>`);m.el.querySelector('#ordForm').onsubmit=async e=>{e.preventDefault();const name=m.el.querySelector('#oName').value.trim(),contact=m.el.querySelector('#oCont').value.trim(),topic=m.el.querySelector('#oTopic').value.trim();await saveProfileData({name,contact},false);const id=db.ref('orders').push().key;await db.ref('orders/'+id).set({deviceId:DEV_ID,studentName:name,studentContact:contact,topic,lang:LANG,status:'new',createdAt:Date.now()});await db.ref('messages/order_'+id).push({sender:'user',author:name,text:'Zakaz: '+topic,createdAt:Date.now(),seenByAdmin:false,seenByUser:true});toast('Zakaz yuborildi ✅','ok');m.close();openInboxModal('order_'+id);};}
-function openSupportDesk(){const m=modal(`<h3>Yordam / Support</h3><p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Telegram: <a href="https://t.me/abdulloh_20070804" target="_blank" rel="noopener">@abdulloh_20070804</a></p><form id="supForm"><div class="field"><label class="lbl">Ism-familiya</label><input class="inp" id="sName" required value="${esc(profile.name||'')}"></div><div class="field"><label class="lbl">Telegram / Telefon</label><input class="inp" id="sCont" required value="${esc(profile.contact||'')}"></div><div class="field"><label class="lbl">Savol / Muammo</label><textarea class="inp" id="sMsg" rows="3" required></textarea></div><button class="btn btn-primary btn-block" type="submit">Yuborish</button></form>`);m.el.querySelector('#supForm').onsubmit=async e=>{e.preventDefault();const name=m.el.querySelector('#sName').value.trim(),contact=m.el.querySelector('#sCont').value.trim(),message=m.el.querySelector('#sMsg').value.trim();const id=db.ref('support').push().key;await db.ref('support/'+id).set({deviceId:DEV_ID,studentName:name,studentContact:contact,message,status:'open',createdAt:Date.now()});await db.ref('messages/support_'+id).push({sender:'user',author:name,text:message,createdAt:Date.now(),seenByAdmin:false,seenByUser:true});toast('Murojaat yuborildi ✅','ok');m.close();openInboxModal('support_'+id);};}
-function openAiTool(tool){modal(`<h3>AI ${esc(tool)}</h3><div class="field"><textarea class="inp" id="aiPrompt" rows="3" placeholder="Mavzu..."></textarea></div><button class="btn btn-primary btn-block" onclick="runAi('${esc(tool)}')">Yaratish</button><div id="aiOut" style="margin-top:12px;white-space:pre-wrap"></div>`);}
-async function runAi(tool){const q=document.querySelector('#aiPrompt')?.value.trim(),out=document.querySelector('#aiOut');if(!q)return;out.textContent='Tayyorlanmoqda...';try{const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool,prompt:q,lang:LANG,deviceId:DEV_ID})});const d=await r.json();out.textContent=d.text||d.result||d.error||'—';}catch{out.textContent='Xatolik';}}
 
-syncProfileUI(); initSeasonAtmosphere(); setLang(LANG); updateHeader();
+// AI Backend Helper (API kalit frontendda saqlanmaydi)
+async function callAi(tool, prompt){
+  try{
+    const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool,prompt,lang:'uz',deviceId:DEV_ID})});
+    const d=await r.json();
+    if(d.text||d.result) return d.text||d.result;
+    return d.error||'AI javob qaytarmadi.';
+  }catch{return 'Server (/api/ai) bilan bog‘lanishda xatolik yuz berdi. Backend ishlayotganini tekshiring.';}
+}
+
+// AI Super Agent
+let aiChats=JSON.parse(ls.get('edu_ai_chats','[]')), curAiIdx=0, aiAttachedText='';
+function ensureAiChat(){if(!aiChats.length)aiChats=[{title:'Yangi suhbat',msgs:[]}];}
+function newAiChat(){aiChats.unshift({title:'Yangi suhbat '+(aiChats.length+1),msgs:[]});curAiIdx=0;saveAiChats();renderAiChat();}
+function clearAiHistory(){aiChats=[{title:'Yangi suhbat',msgs:[]}];curAiIdx=0;saveAiChats();renderAiChat();}
+function saveAiChats(){ls.set('edu_ai_chats',JSON.stringify(aiChats.slice(0,20)));}
+function renderAiChat(){
+  ensureAiChat();
+  $('aiHistList').innerHTML=aiChats.map((c,i)=>`<button class="nav-btn ${i===curAiIdx?'on':''}" onclick="curAiIdx=${i};renderAiChat()" style="padding:8px;font-size:12px"><i class="fa-regular fa-message"></i> ${esc(c.title.slice(0,20))}</button>`).join('');
+  const msgs=aiChats[curAiIdx].msgs;
+  $('aiChatBox').innerHTML=msgs.length?msgs.map((m,i)=>`<div class="msg ${m.role==='user'?'user':'ai'}"><div>${esc(m.text)}</div><small><span>${m.role==='user'?'Siz':'AI Agent'}</span>${m.role==='ai'?`<button onclick="navigator.clipboard?.writeText(aiChats[curAiIdx].msgs[${i}].text);toast('Nusxalandi','ok')" style="color:var(--neon)">Copy</button>`:''}</small></div>`).join(''):'<div style="color:var(--muted);font-size:13px">Savolingizni yozing yoki fayl biriktiring.</div>';
+  $('aiChatBox').scrollTop=$('aiChatBox').scrollHeight;
+}
+$('aiAttach').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('aiAttachLbl').textContent='Biriktirildi: '+f.name;if(f.type.startsWith('text/'))aiAttachedText=await f.text();else aiAttachedText='[Biriktirilgan fayl: '+f.name+']';};
+$('aiAgentForm').onsubmit=async e=>{
+  e.preventDefault(); ensureAiChat();
+  const q=$('aiAgentInp').value.trim(); if(!q)return;
+  const full=aiAttachedText?`${q}\n\n${aiAttachedText.slice(0,2000)}`:q;
+  aiChats[curAiIdx].msgs.push({role:'user',text:q}); if(aiChats[curAiIdx].msgs.length===1)aiChats[curAiIdx].title=q.slice(0,24);
+  $('aiAgentInp').value=''; aiAttachedText=''; $('aiAttachLbl').textContent=''; renderAiChat();
+  const ans=await callAi('agent',full);
+  aiChats[curAiIdx].msgs.push({role:'ai',text:ans}); saveAiChats(); renderAiChat();
+};
+
+// AI Referat, Slayd, Test, PDF, Konspekt
+async function generateReferat(){
+  const t=$('refTopic').value.trim(); if(!t)return toast('Mavzu kiriting','warn');
+  $('referatOut').textContent='Referat tayyorlanmoqda...';
+  $('referatOut').textContent=await callAi('writer',`Mavzu: ${t}. Fan: ${$('refSubject').value}. Til: ${$('refLang').value}. Hajm: ${$('refPages').value} bet. Tuzilishi: Reja, Kirish, Asosiy qism, Xulosa, Foydalanilgan adabiyotlar.`);
+}
+async function generateSlides(){
+  const t=$('slTopic').value.trim(), n=Number($('slCount').value||8), th=$('slTheme').value;
+  if(!t)return toast('Mavzu kiriting','warn');
+  const bg=th==='royal'?'linear-gradient(135deg,#1e1b4b,#581c87)':(th==='ocean'?'linear-gradient(135deg,#082f49,#1d4ed8)':'linear-gradient(135deg,#0f172a,#312e81)');
+  $('slidesOut').innerHTML='<div style="color:var(--muted)">Slaydlar yaratilmoqda...</div>';
+  const txt=await callAi('slides',`Mavzu: ${t}. ${n} ta slayd reja va qisqa matn tuz.`);
+  const parts=txt.split(/\n{2,}/).filter(Boolean).slice(0,n);
+  $('slidesOut').innerHTML=(parts.length?parts:[`${t} — Kirish`,'Asosiy tushunchalar','Tahlil','Xulosa']).map((p,i)=>`<div class="slide-card" style="background:${bg}"><h4>Slayd ${i+1} · ${esc(t)}</h4><p>${esc(p.slice(0,220))}</p><small style="color:rgba(255,255,255,.6)">EDUProjects PRO · 16:9</small></div>`).join('');
+}
+async function generateTest(){
+  const t=$('testTopic').value.trim(), n=Number($('testCount').value||10);
+  if(!t)return toast('Mavzu kiriting','warn');
+  $('testOut').innerHTML='<div class="status-box st-warn">Test tuzilmoqda...</div>';
+  const qs=Array.from({length:Math.min(n,20)},(_,i)=>({q:`${i+1}. ${t} bo‘yicha asosiy tushuncha qaysi?`,opts:['Variant A (to‘g‘ri)','Variant B','Variant C','Variant D'],a:0}));
+  $('testOut').innerHTML=`<form id="quizForm">${qs.map((x,i)=>`<div class="panel" style="padding:12px;margin-bottom:8px"><b>${esc(x.q)}</b><div style="margin-top:6px;display:grid;gap:4px">${x.opts.map((o,j)=>`<label style="font-size:12.5px"><input type="radio" name="q${i}" value="${j}"> ${esc(o)}</label>`).join('')}</div></div>`).join('')}<button class="btn btn-ok" type="submit">Natijani tekshirish</button></form>`;
+  $('quizForm').onsubmit=e=>{
+    e.preventDefault(); let score=0; qs.forEach((x,i)=>{const v=document.querySelector(`input[name=q${i}]:checked`)?.value;if(Number(v)===x.a)score++;});
+    const pct=Math.round(score/qs.length*100), hist=JSON.parse(ls.get('edu_tests','[]')); hist.push({topic:t,score,total:qs.length,pct,date:Date.now()}); ls.set('edu_tests',JSON.stringify(hist.slice(-30)));
+    toast(`Natija: ${score}/${qs.length} (${pct}%)`,'ok');
+  };
+}
+async function analyzePdf(){
+  const f=$('pdfFile').files[0]; if(!f)return toast('Fayl tanlang','warn');
+  $('pdfOut').textContent='Tahlil qilinmoqda...';
+  const q=$('pdfQ').value.trim()||'Qisqa mazmun va asosiy nuqtalarni chiqar';
+  $('pdfOut').textContent=await callAi('summary',`Fayl: ${f.name} (${Math.round(f.size/1024)} KB). Vazifa: ${q}`);
+}
+async function generateKonspekt(){
+  const v=$('konInp').value.trim(); if(!v)return toast('Mavzu yoki matn kiriting','warn');
+  $('konOut').textContent='Konspekt yaratilmoqda...';
+  $('konOut').textContent=await callAi('summary',`Quyidagi mavzu/matndan tuzilgan konspekt, muhim tushunchalar va formulalar tayyorla:\n${v}`);
+}
+function exportDocx(id,name){const html=`<html><meta charset="utf-8"><body>${esc($(id).innerText).replace(/\n/g,'<br>')}</body></html>`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'application/msword'}));a.download=name;a.click();}
+function printSection(id){const w=window.open('','_blank');w.document.write(`<html><head><title>EDUProjects PRO</title></head><body style="font-family:sans-serif;padding:24px;white-space:pre-wrap">${$(id).innerHTML}</body></html>`);w.document.close();w.print();}
+
+// Forum
+const ROOMS=['Umumiy','1-kurs','2-kurs','3-kurs','4-kurs','Dasturlash'];
+function renderForum(){
+  $('forumRooms').innerHTML=ROOMS.map(r=>`<button class="chip ${activeRoom===r?'on':''}" onclick="activeRoom='${r}';renderForum()">${r}</button>`).join('');
+  const q=($('forumSearch').value||'').toLowerCase().trim();
+  const msgs=Object.entries(S.forum||{}).map(([id,v])=>({id,...v})).filter(m=>(m.room||'Umumiy')===activeRoom).filter(m=>!q||`${m.text} ${m.author}`.toLowerCase().includes(q)).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).slice(-80);
+  $('loungeBox').innerHTML=msgs.length?msgs.map(x=>`<div class="msg ${x.senderId===DEV_ID?'user':'admin'}"><div style="font-size:11px;font-weight:800;opacity:.85">${esc(x.author||'Talaba')} ${x.course?`· ${esc(x.course)}`:''}</div><div>${esc(x.text)}</div><small><span>${new Date(x.createdAt||0).toLocaleTimeString()}</span></small></div>`).join(''):'<div style="color:var(--muted);font-size:12.5px">Bu xonada hali xabar yo‘q.</div>';
+  $('loungeBox').scrollTop=$('loungeBox').scrollHeight;
+}
+let lastFS=0;
+$('loungeForm').onsubmit=async e=>{
+  e.preventDefault(); if(Date.now()-lastFS<2000)return toast('Biroz kutib turing','warn');
+  const t=$('loungeInp').value.trim(); if(!t)return; lastFS=Date.now();
+  await db.ref('forum_messages').push({senderId:DEV_ID,author:profile.name||'Talaba',course:profile.course||'',room:activeRoom,text:t,createdAt:Date.now()});
+  $('loungeInp').value='';
+};
+
+// Admin Chat / Orders / Support
+function myThreads(){
+  const list=[{id:'user_'+DEV_ID,label:'💬 Admin Chat'}];
+  Object.entries(S.orders).filter(([,o])=>o.deviceId===DEV_ID).forEach(([id,o])=>list.push({id:'order_'+id,label:'📦 '+String(o.topic||'Zakaz').slice(0,20)}));
+  Object.entries(S.support).filter(([,s])=>s.deviceId===DEV_ID).forEach(([id,s])=>list.push({id:'support_'+id,label:'🎧 '+String(s.message||'Support').slice(0,20)}));
+  return list;
+}
+function renderAdminChat(){
+  const ths=myThreads();
+  $('supThreads').innerHTML=ths.map(t=>`<button class="nav-btn ${t.id===activeThread?'on':''}" style="padding:8px;font-size:12px" onclick="activeThread='${t.id}';renderAdminChat()">${esc(t.label)}</button>`).join('');
+  const entries=Object.entries(S.messages[activeThread]||{}).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));
+  entries.forEach(([mid,msg])=>{if(msg.sender==='admin'&&!msg.seenByUser)db.ref(`messages/${activeThread}/${mid}`).update({seenByUser:true}).catch(()=>{});});
+  $('uChatBox').innerHTML=entries.length?entries.map(([,x])=>`<div class="msg ${x.sender==='user'?'user':'admin'}"><div>${esc(x.text)}</div><small><span>${x.sender==='admin'?'Admin':'Siz'} · ${new Date(x.createdAt||0).toLocaleTimeString()}</span></small></div>`).join(''):'<div style="color:var(--muted);font-size:12.5px">Xabar yo‘q.</div>';
+  $('uChatBox').scrollTop=$('uChatBox').scrollHeight;
+}
+$('uChatForm').onsubmit=async e=>{e.preventDefault();const t=$('uChatInp').value.trim();if(!t)return;await db.ref('messages/'+activeThread).push({sender:'user',author:profile.name||'Talaba',text:t,createdAt:Date.now(),seenByAdmin:false,seenByUser:true});$('uChatInp').value='';};
+function openOrderModal(){const m=modal(`<h3>Shaxsiy zakaz</h3><form id="of"><div class="field"><label class="lbl">Ism-familiya</label><input class="inp" id="oN" required value="${esc(profile.name)}"></div><div class="field"><label class="lbl">Aloqa</label><input class="inp" id="oC" required value="${esc(profile.contact)}"></div><div class="field"><label class="lbl">Mavzu va talablar</label><textarea class="inp" id="oT" rows="3" required></textarea></div><button class="btn btn-primary btn-block" type="submit">Yuborish</button></form>`);m.el.querySelector('#of').onsubmit=async e=>{e.preventDefault();const id=db.ref('orders').push().key,topic=m.el.querySelector('#oT').value.trim();await db.ref('orders/'+id).set({deviceId:DEV_ID,studentName:m.el.querySelector('#oN').value.trim(),studentContact:m.el.querySelector('#oC').value.trim(),topic,status:'new',createdAt:Date.now()});await db.ref('messages/order_'+id).push({sender:'user',text:'Zakaz: '+topic,createdAt:Date.now(),seenByAdmin:false,seenByUser:true});activeThread='order_'+id;toast('Zakaz yuborildi ✅','ok');m.close();switchView('support');};}
+function openSupportModal(){const m=modal(`<h3>Yangi murojaat</h3><form id="sf"><div class="field"><label class="lbl">Ism</label><input class="inp" id="sN" required value="${esc(profile.name)}"></div><div class="field"><label class="lbl">Aloqa</label><input class="inp" id="sC" required value="${esc(profile.contact)}"></div><div class="field"><label class="lbl">Savol</label><textarea class="inp" id="sM" rows="3" required></textarea></div><button class="btn btn-primary btn-block" type="submit">Yuborish</button></form>`);m.el.querySelector('#sf').onsubmit=async e=>{e.preventDefault();const id=db.ref('support').push().key,msg=m.el.querySelector('#sM').value.trim();await db.ref('support/'+id).set({deviceId:DEV_ID,studentName:m.el.querySelector('#sN').value.trim(),studentContact:m.el.querySelector('#sC').value.trim(),message:msg,status:'open',createdAt:Date.now()});await db.ref('messages/support_'+id).push({sender:'user',text:msg,createdAt:Date.now(),seenByAdmin:false,seenByUser:true});activeThread='support_'+id;toast('Murojaat yuborildi ✅','ok');m.close();switchView('support');};}
+
+// Realtime Sync
+syncProfileUI(); updateHeader();
 db.ref('projects').on('value',s=>{S.projects=s.val()||{};renderChips();renderProjects();});
-db.ref('purchases').on('value',s=>{S.purchases=s.val()||{};updateHeader();renderProjects();});
-db.ref('orders').on('value',s=>{S.orders=s.val()||{};updateChatBadge();});
-db.ref('support').on('value',s=>{S.support=s.val()||{};updateChatBadge();});
-db.ref('forum_messages').on('value',s=>{S.forum=s.val()||{};if(window.__refreshLounge)window.__refreshLounge();});
-db.ref('messages').on('value',s=>{
-  const prev=S.messages; S.messages=s.val()||{}; updateChatBadge();
-  myThreads().forEach(th=>{
-    const oldMsgs=Object.values(prev[th.id]||{}), newMsgs=Object.values(S.messages[th.id]||{});
-    if(newMsgs.length>oldMsgs.length){
-      const last=newMsgs[newMsgs.length-1];
-      if(last&&last.sender==='admin') toast(`Admin javob berdi: ${last.text.slice(0,55)}`,'ok');
-    }
-  });
-  if(window.__refreshUserChat) window.__refreshUserChat();
-});
+db.ref('purchases').on('value',s=>{S.purchases=s.val()||{};updateHeader();renderProjects();if(currentView==='cabinet')renderCabinet();});
+db.ref('orders').on('value',s=>{S.orders=s.val()||{};updateHeader();if(currentView==='support')renderAdminChat();});
+db.ref('support').on('value',s=>{S.support=s.val()||{};updateHeader();if(currentView==='support')renderAdminChat();});
+db.ref('forum_messages').on('value',s=>{S.forum=s.val()||{};if(currentView==='forum')renderForum();});
+db.ref('messages').on('value',s=>{S.messages=s.val()||{};updateHeader();if(currentView==='support')renderAdminChat();});
 db.ref('settings').on('value',s=>{S.settings=s.val()||{};S.cards=S.settings.cards||{};S.promos=S.settings.promos||{};updateHeader();});
 db.ref('reviews').on('value',s=>{S.reviews=s.val()||{};renderProjects();});
 </script>
